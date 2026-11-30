@@ -551,14 +551,19 @@ class _ProfileScreenState extends State<ProfileScreen>
     return Container(
       padding: const EdgeInsets.all(18),
       decoration: BoxDecoration(
-        color: AppTheme.pureWhite,
+        color: AppTheme.softMustardYellow,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppTheme.surfaceBorder, width: 1.2),
+        border: Border.all(color: Colors.white, width: 2.0),
         boxShadow: const [
           BoxShadow(
-            color: Color(0x0C000000),
+            color: Color(0x18000000),
+            blurRadius: 14,
+            offset: Offset(0, 4),
+          ),
+          BoxShadow(
+            color: Color(0x33F8D366),
             blurRadius: 10,
-            offset: Offset(0, 3),
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -589,27 +594,34 @@ class _ProfileScreenState extends State<ProfileScreen>
                             username,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: TextStyle(
+                            style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              fontSize: 19,
-                              fontWeight: FontWeight.w800,
-                              color: AppTheme.textPrimary,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w900,
+                              color: Color(0xFF1E172E),
                             ),
                           ),
                         ),
-                        const SizedBox(width: 4),
+                        const SizedBox(width: 6),
                         GestureDetector(
                           onTap: _showEditUsernameDialog,
                           child: Container(
                             padding: const EdgeInsets.all(5),
                             decoration: BoxDecoration(
-                              color: AppTheme.secondarySurface,
+                              color: Colors.white,
                               shape: BoxShape.circle,
-                              border: Border.all(color: AppTheme.surfaceBorder),
+                              border: Border.all(color: Colors.white),
+                              boxShadow: const [
+                                BoxShadow(
+                                  color: Color(0x14000000),
+                                  blurRadius: 4,
+                                  offset: Offset(0, 1),
+                                ),
+                              ],
                             ),
                             child: const Icon(
                               Icons.edit_rounded,
-                              color: AppTheme.goldHighlight,
+                              color: Color(0xFFB45309),
                               size: 14,
                             ),
                           ),
@@ -622,19 +634,24 @@ class _ProfileScreenState extends State<ProfileScreen>
                     GestureDetector(
                       onTap: () => AvatarSelectionSheet.show(context, username: username),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3.5),
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: AppTheme.secondarySurface,
+                          color: Colors.white,
                           borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: AppTheme.blueAccent.withValues(alpha: 0.4),
-                          ),
+                          border: Border.all(color: Colors.white),
+                          boxShadow: const [
+                            BoxShadow(
+                              color: Color(0x14000000),
+                              blurRadius: 4,
+                              offset: Offset(0, 1),
+                            ),
+                          ],
                         ),
-                        child: Row(
+                        child: const Row(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            Icon(Icons.photo_camera_rounded, size: 12, color: AppTheme.textPrimary),
-                            const SizedBox(width: 4),
+                            Icon(Icons.photo_camera_rounded, size: 12, color: Color(0xFF1E172E)),
+                            SizedBox(width: 5),
                             Flexible(
                               child: Text(
                                 'Change Avatar',
@@ -642,9 +659,9 @@ class _ProfileScreenState extends State<ProfileScreen>
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  color: AppTheme.textPrimary,
-                                  fontSize: 10.5,
-                                  fontWeight: FontWeight.w700,
+                                  color: Color(0xFF1E172E),
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w800,
                                 ),
                               ),
                             ),
@@ -657,7 +674,7 @@ class _ProfileScreenState extends State<ProfileScreen>
               ),
             ],
           ),
-          SizedBox(height: 14),
+          const SizedBox(height: 14),
 
           // Player ID, Coins, and Account Link status pills
           Wrap(
@@ -667,13 +684,18 @@ class _ProfileScreenState extends State<ProfileScreen>
             children: [
               // PB-ID Pill
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                 decoration: BoxDecoration(
-                  color: AppTheme.secondarySurface,
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(
-                    color: AppTheme.softMustardYellow,
-                  ),
+                  border: Border.all(color: Colors.white),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: Color(0x14000000),
+                      blurRadius: 4,
+                      offset: Offset(0, 1),
+                    ),
+                  ],
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -690,7 +712,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                       }(),
                       style: const TextStyle(
                         fontFamily: AppTheme.fontFamily,
-                        color: Color(0xFFB45309),
+                        color: Color(0xFF78350F),
                         fontSize: 12,
                         fontWeight: FontWeight.w800,
                         letterSpacing: 0.6,
@@ -719,24 +741,31 @@ class _ProfileScreenState extends State<ProfileScreen>
                   }
                 },
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4.5),
+                  padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
                   decoration: BoxDecoration(
-                    color: AppTheme.secondarySurface,
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: AppTheme.surfaceBorder),
+                    border: Border.all(color: Colors.white),
+                    boxShadow: const [
+                      BoxShadow(
+                        color: Color(0x14000000),
+                        blurRadius: 4,
+                        offset: Offset(0, 1),
+                      ),
+                    ],
                   ),
-                  child: Row(
+                  child: const Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(Icons.copy_rounded, size: 12, color: AppTheme.mutedText),
+                      Icon(Icons.copy_rounded, size: 12, color: Color(0xFF475569)),
                       SizedBox(width: 4),
                       Text(
                         'Copy ID',
                         style: TextStyle(
                           fontFamily: AppTheme.fontFamily,
-                          color: AppTheme.mutedText,
+                          color: Color(0xFF475569),
                           fontSize: 11,
-                          fontWeight: FontWeight.w600,
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
                     ],
@@ -751,16 +780,18 @@ class _ProfileScreenState extends State<ProfileScreen>
                   return GestureDetector(
                     onTap: () => _showAuthModal(context),
                     child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: isLoggedIn
-                            ? const Color(0xFF065F46).withValues(alpha: 0.4)
-                            : AppTheme.blueAccent.withValues(alpha: 0.2),
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: isLoggedIn ? const Color(0xFF10B981) : AppTheme.blueAccent,
-                          width: 1,
-                        ),
+                        border: Border.all(color: Colors.white),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x14000000),
+                            blurRadius: 4,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -768,16 +799,16 @@ class _ProfileScreenState extends State<ProfileScreen>
                           Icon(
                             isLoggedIn ? Icons.verified_user_rounded : Icons.link_rounded,
                             size: 13,
-                            color: isLoggedIn ? const Color(0xFF10B981) : AppTheme.blueAccent,
+                            color: isLoggedIn ? const Color(0xFF047857) : AppTheme.arcadeRed,
                           ),
                           const SizedBox(width: 4),
                           Text(
                             isLoggedIn ? 'Registered' : 'Link Account',
                             style: TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              color: isLoggedIn ? const Color(0xFF10B981) : AppTheme.blueAccent,
+                              color: isLoggedIn ? const Color(0xFF047857) : AppTheme.arcadeRed,
                               fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                         ],
@@ -795,32 +826,36 @@ class _ProfileScreenState extends State<ProfileScreen>
                   return GestureDetector(
                     onTap: () => AgeVerificationDialog.show(context),
                     child: Container(
-                      margin: const EdgeInsets.only(left: 6),
-                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
+                      margin: const EdgeInsets.only(left: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: AppTheme.cardBackground,
+                        color: Colors.white,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(
-                          color: isVerified ? AppTheme.goldHighlight : AppTheme.surfaceBorder,
-                          width: 1,
-                        ),
+                        border: Border.all(color: Colors.white),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x14000000),
+                            blurRadius: 4,
+                            offset: Offset(0, 1),
+                          ),
+                        ],
                       ),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Icon(
-                            isVerified ? Icons.verified_user_rounded : Icons.shield_outlined,
+                          const Icon(
+                            Icons.verified_user_rounded,
                             size: 13,
-                            color: isVerified ? AppTheme.goldHighlight : AppTheme.mutedText,
+                            color: Color(0xFFB45309),
                           ),
                           const SizedBox(width: 4),
                           Text(
-                            isVerified ? 'Age $age (Verified)' : 'Verify Age',
-                            style: TextStyle(
+                            isVerified && age != null ? 'Age $age (Verified)' : 'Verify Age',
+                            style: const TextStyle(
                               fontFamily: AppTheme.fontFamily,
-                              color: isVerified ? AppTheme.goldHighlight : AppTheme.mutedText,
+                              color: Color(0xFF78350F),
                               fontSize: 11,
-                              fontWeight: FontWeight.w700,
+                              fontWeight: FontWeight.w800,
                             ),
                           ),
                         ],

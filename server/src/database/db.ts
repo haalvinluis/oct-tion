@@ -60,6 +60,42 @@ export function fisherYatesShuffle<T>(array: T[]): T[] {
   return result;
 }
 
+/**
+ * Normalizes character display name to remove awkward version/form tags in parentheses
+ * e.g. "Thor (Stormbreaker)", "Thor (God of Thunder)", "Thor (Mjolnir)" -> "Thor"
+ * "Iron Man (Tony Stark)", "Iron Man (Mark 50)" -> "Iron Man"
+ * "Spider-Man (Peter Parker)" -> "Spider-Man"
+ * "Naruto Uzumaki (Six Paths)" -> "Naruto Uzumaki"
+ * "Goku (Ultra Instinct)" -> "Goku"
+ * "Vegeta (Super Saiyan)" -> "Vegeta"
+ */
+export function getCanonicalCharacterName(displayName: string): { baseName: string; cleanDisplayName: string } {
+  const trimmed = displayName.trim();
+  const parenMatch = trimmed.match(/^([^(]+?)\s*\((.+?)\)$/);
+  if (!parenMatch) {
+    let base = trimmed.toLowerCase();
+    if (base.startsWith('son ')) {
+      base = base.substring(4).trim();
+    }
+    return { baseName: base, cleanDisplayName: trimmed };
+  }
+
+  const mainPart = parenMatch[1].trim();
+  const subPart = parenMatch[2].trim();
+
+  // If mainPart has at least 2 characters, it is the canonical entity name (e.g. Thor, Iron Man, Spider-Man, Naruto Uzumaki)
+  if (mainPart.length >= 2) {
+    let base = mainPart.toLowerCase();
+    if (base.startsWith('son ')) {
+      base = base.substring(4).trim();
+    }
+    return { baseName: base, cleanDisplayName: mainPart };
+  }
+
+  // Fallback for single-letter titles e.g. "A (4th Raikage)"
+  return { baseName: trimmed.toLowerCase(), cleanDisplayName: trimmed };
+}
+
 export class CharacterDatabase {
   private static instance: CharacterDatabase;
   private categoriesMap: Map<string, CategoryInfo> = new Map();
@@ -521,59 +557,62 @@ export class CharacterDatabase {
     _previousSequenceIds?: string[],
     minPowerfulCount: number = 0
   ): CharacterRecord[] {
-    const eligible = this.getEligibleRecordsForCategory(categoryId);
+    const rawEligible = this.getEligibleRecordsForCategory(categoryId);
 
-    if (eligible.length === 0) {
+    if (rawEligible.length === 0) {
       throw new Error(`No eligible records found in category "${categoryId}".`);
+    }
+
+    // Step 1: Deduplicate variants/weapons/forms so each character entity appears as exactly ONE canonical version
+    // e.g. "Thor (Stormbreaker)", "Thor (Mjolnir)", "Thor (Rune King)" -> single canonical "Thor"
+    const canonicalMap = new Map<string, CharacterRecord>();
+    for (const record of rawEligible) {
+      const { baseName, cleanDisplayName } = getCanonicalCharacterName(record.displayName);
+      const existing = canonicalMap.get(baseName);
+      if (!existing || record.powerPoints > existing.powerPoints) {
+        canonicalMap.set(baseName, {
+          ...record,
+          displayName: cleanDisplayName,
+        });
+      }
+    }
+    const deduplicated = Array.from(canonicalMap.values());
+
+    // Step 2: Prioritize prominent, iconic characters recognizable to Gen Z
+    // Sort deduplicated characters by prominence/power so top characters (Naruto, Sasuke, Kakashi, Itachi, Thor, Iron Man, Spider-Man, Messi, Ronaldo, Kohli, etc.) take priority over obscure filler ninjas/side characters
+    const sortedByProminence = [...deduplicated].sort((a, b) => b.powerPoints - a.powerPoints);
+
+    // Filter candidate pool to top prominent pool
+    let candidatePool: CharacterRecord[];
+    if (deduplicated.length > count) {
+      const prominentPoolSize = Math.max(count, Math.min(deduplicated.length, Math.ceil(count * 1.35)));
+      candidatePool = sortedByProminence.slice(0, prominentPoolSize);
+    } else {
+      candidatePool = sortedByProminence;
     }
 
     let selectedSubset: CharacterRecord[] = [];
 
     if (minPowerfulCount > 0 && count > 0) {
-      // 1. Identify powerful character tier (powerPoints >= 93 or top percentile of the category)
-      const sortedByPower = [...eligible].sort((a, b) => b.powerPoints - a.powerPoints);
-      const maxPower = sortedByPower[0]?.powerPoints ?? 100;
-      const powerThreshold = Math.max(93, maxPower - 5);
-
-      const powerfulPool = eligible.filter((r) => r.powerPoints >= powerThreshold);
-      const effectivePowerfulPool = powerfulPool.length >= minPowerfulCount
-        ? powerfulPool
-        : sortedByPower.slice(0, Math.max(minPowerfulCount, Math.ceil(eligible.length * 0.3)));
-
-      const targetPowerfulCount = Math.min(minPowerfulCount, count, effectivePowerfulPool.length);
-
-      // Randomly pick targetPowerfulCount distinct characters from the powerful pool
-      const shuffledPowerful = fisherYatesShuffle(effectivePowerfulPool);
-      const chosenPowerful = shuffledPowerful.slice(0, targetPowerfulCount);
+      const targetPowerfulCount = Math.min(minPowerfulCount, count, candidatePool.length);
+      const powerfulTier = candidatePool.slice(0, Math.max(targetPowerfulCount, Math.ceil(candidatePool.length * 0.4)));
+      const chosenPowerful = fisherYatesShuffle(powerfulTier).slice(0, targetPowerfulCount);
       const chosenIds = new Set(chosenPowerful.map((p) => p.id));
 
-      // Randomly pick remaining (count - targetPowerfulCount) from the rest of the pool
-      const remainingPool = eligible.filter((r) => !chosenIds.has(r.id));
+      const remainingPool = candidatePool.filter((p) => !chosenIds.has(p.id));
       const remainingNeeded = count - targetPowerfulCount;
-
-      let chosenRemaining: CharacterRecord[] = [];
-      if (remainingPool.length >= remainingNeeded) {
-        chosenRemaining = fisherYatesShuffle(remainingPool).slice(0, remainingNeeded);
-      } else {
-        const poolShuffle = fisherYatesShuffle(eligible.filter((r) => !chosenIds.has(r.id)));
-        chosenRemaining = poolShuffle.slice(0, remainingNeeded);
-      }
+      const chosenRemaining = fisherYatesShuffle(remainingPool).slice(0, remainingNeeded);
 
       selectedSubset = [...chosenPowerful, ...chosenRemaining];
     } else {
-      if (eligible.length >= count) {
-        const poolShuffle = fisherYatesShuffle(eligible);
-        selectedSubset = poolShuffle.slice(0, count);
-      } else {
-        selectedSubset = fisherYatesShuffle(eligible);
-      }
+      selectedSubset = fisherYatesShuffle(candidatePool).slice(0, count);
     }
 
-    // Fallback if cycling needed
+    // Fallback if cycling needed (only when count > deduplicated pool)
     if (selectedSubset.length < count) {
       let cycle = 1;
       while (selectedSubset.length < count) {
-        const round = fisherYatesShuffle(eligible).map((r, i) => ({
+        const round = fisherYatesShuffle(deduplicated).map((r, i) => ({
           ...r,
           id: cycle === 1 ? r.id : `${r.id}_c${cycle}_${i}`,
         }));
@@ -583,7 +622,7 @@ export class CharacterDatabase {
       selectedSubset = selectedSubset.slice(0, count);
     }
 
-    // Step 2: Randomize the bidding appearance order so powerful characters appear completely randomly
+    // Step 3: Randomize the bidding appearance order with Fisher-Yates so appearance is fair and unpredictable
     const randomizedQueue = fisherYatesShuffle(selectedSubset);
 
     // Track latest sequence for category telemetry

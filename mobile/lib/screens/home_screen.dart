@@ -94,19 +94,19 @@ class _HomeScreenState extends State<HomeScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppTheme.pureWhite,
+        color: AppTheme.softMustardYellow,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: AppTheme.goldBorder, width: 1.5),
-        boxShadow: [
-          const BoxShadow(
-            color: Color(0x0E000000),
+        border: Border.all(color: Colors.white, width: 2.0),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x18000000),
             blurRadius: 18,
             offset: Offset(0, 6),
           ),
           BoxShadow(
-            color: AppTheme.softMustardYellow.withValues(alpha: 0.18),
+            color: Color(0x33F8D366),
             blurRadius: 12,
-            offset: const Offset(0, 2),
+            offset: Offset(0, 2),
           ),
         ],
       ),
@@ -123,7 +123,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppTheme.softMustardYellow.withValues(alpha: 0.25),
+                    Colors.white.withValues(alpha: 0.35),
                     Colors.transparent,
                   ],
                 ),
@@ -145,11 +145,18 @@ class _HomeScreenState extends State<HomeScreen> {
                       children: [
                         // Badge
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4.5),
                           decoration: BoxDecoration(
-                            color: AppTheme.secondarySurface,
+                            color: Colors.white,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: AppTheme.softMustardYellow, width: 1),
+                            border: Border.all(color: Colors.white, width: 1),
+                            boxShadow: const [
+                              BoxShadow(
+                                color: Color(0x10000000),
+                                blurRadius: 4,
+                                offset: Offset(0, 1),
+                              ),
+                            ],
                           ),
                           child: const Row(
                             mainAxisSize: MainAxisSize.min,
@@ -160,7 +167,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                 'ONLINE ARENA',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  color: Color(0xFFB45309),
+                                  color: Color(0xFF78350F),
                                   fontSize: 9.5,
                                   fontWeight: FontWeight.w800,
                                   letterSpacing: 0.8,
@@ -171,23 +178,24 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 10),
 
-                        Text(
+                        const Text(
                           'OCT-TION Arena',
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            color: AppTheme.textPrimary,
+                            color: Color(0xFF1E172E),
                             fontSize: 21,
                             fontWeight: FontWeight.w900,
                             letterSpacing: -0.3,
                           ),
                         ),
                         const SizedBox(height: 4),
-                        Text(
+                        const Text(
                           'Bid, win authentic cards, up to 8 players.',
                           style: TextStyle(
                             fontFamily: AppTheme.fontFamily,
-                            color: AppTheme.textSecondary,
+                            color: Color(0xFF475569),
                             fontSize: 12,
+                            fontWeight: FontWeight.w600,
                             height: 1.3,
                           ),
                         ),
@@ -201,13 +209,14 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: 72,
                     height: 72,
                     decoration: BoxDecoration(
-                      color: AppTheme.secondarySurface,
+                      color: Colors.white,
                       shape: BoxShape.circle,
-                      border: Border.all(color: AppTheme.softMustardYellow, width: 2),
-                      boxShadow: [
+                      border: Border.all(color: Colors.white, width: 2),
+                      boxShadow: const [
                         BoxShadow(
-                          color: AppTheme.softMustardYellow.withValues(alpha: 0.3),
-                          blurRadius: 14,
+                          color: Color(0x18000000),
+                          blurRadius: 12,
+                          offset: Offset(0, 3),
                         ),
                       ],
                     ),
