@@ -30,7 +30,7 @@ class SettingsService extends ChangeNotifier {
   bool _confirmLeaveMatch = true;
 
   // Display & Accessibility Settings
-  ThemeMode _themeMode = ThemeMode.system;
+  ThemeMode _themeMode = ThemeMode.light;
   double _textScale = 1.0; // 0.85, 1.0, 1.15, 1.30
 
   // Getters
@@ -63,6 +63,8 @@ class SettingsService extends ChangeNotifier {
         _themeMode = ThemeMode.dark;
       } else if (modeStr == 'system') {
         _themeMode = ThemeMode.system;
+      } else {
+        _themeMode = ThemeMode.light;
       }
       _textScale = prefs.getDouble(_keyTextScale) ?? 1.0;
       _masterSound = prefs.getBool(_keyMasterSound) ?? true;

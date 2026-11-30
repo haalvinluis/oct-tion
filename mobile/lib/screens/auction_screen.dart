@@ -527,49 +527,114 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           child: Scaffold(
             backgroundColor: AppTheme.mainBackground,
             body: SafeArea(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
+              child: Stack(
                 children: [
-                  // 1. TOP HORIZONTAL HUD BAR (isolated repaint boundary)
-                  RepaintBoundary(
-                    child: _buildTopHorizontalHUD(state),
-                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      // 1. TOP HORIZONTAL HUD BAR (isolated repaint boundary)
+                      RepaintBoundary(
+                        child: _buildTopHorizontalHUD(state),
+                      ),
 
-                  // 2. HORIZONTAL PLAYER ROSTER STRIP (compact, scrollable, speaking indicator)
-                  RepaintBoundary(
-                    child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
-                  ),
+                      // 2. HORIZONTAL PLAYER ROSTER STRIP (compact, scrollable, speaking indicator)
+                      RepaintBoundary(
+                        child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
+                      ),
 
-                  // 3. CENTER STAGE: CHARACTER AUCTION CARD
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                      child: RepaintBoundary(
-                        child: _buildCenterCharacterRevealArea(
-                          state,
-                          currentItem,
-                          currentBid,
-                          leadingBidderName,
-                          isLeading,
-                          hasPassed,
+                      // 3. CENTER STAGE: CHARACTER AUCTION CARD
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                          child: RepaintBoundary(
+                            child: _buildCenterCharacterRevealArea(
+                              state,
+                              currentItem,
+                              currentBid,
+                              leadingBidderName,
+                              isLeading,
+                              hasPassed,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
+
+                      // 4. BOTTOM LIVE BIDDING CONSOLE
+                      RepaintBoundary(
+                        child: _buildBiddingControlPanel(
+                          isBiddingOpen: isBiddingOpen,
+                          hasPassed: hasPassed,
+                          isLeading: isLeading,
+                          canAffordBid: canAffordBid,
+                          myRemainingBudget: myRemainingBudget,
+                          effectiveNextBid: effectiveNextBid,
+                          isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
+                          myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
+                          charactersPerPlayer: state?.charactersPerPlayer ?? 4,
+                        ),
+                      ),
+                    ],
                   ),
 
-                  // 4. BOTTOM LIVE BIDDING CONSOLE
-                  RepaintBoundary(
-                    child: _buildBiddingControlPanel(
-                      isBiddingOpen: isBiddingOpen,
-                      hasPassed: hasPassed,
-                      isLeading: isLeading,
-                      canAffordBid: canAffordBid,
-                      myRemainingBudget: myRemainingBudget,
-                      effectiveNextBid: effectiveNextBid,
-                      isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
-                      myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
-                      charactersPerPlayer: state?.charactersPerPlayer ?? 4,
-                    ),
+                  // Centered Reconnecting Loading Indicator
+                  ValueListenableBuilder<bool>(
+                    valueListenable: SocketService.instance.isReconnectingNotifier,
+                    builder: (context, isReconnecting, _) {
+                      if (!isReconnecting) return const SizedBox.shrink();
+                      return Positioned.fill(
+                        child: Container(
+                          color: Colors.black.withValues(alpha: 0.65),
+                          alignment: Alignment.center,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 36),
+                            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+                            decoration: BoxDecoration(
+                              color: const Color(0xFF1E172E),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(color: const Color(0xFFEF4444), width: 1.8),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.6),
+                                  blurRadius: 24,
+                                  spreadRadius: 4,
+                                ),
+                              ],
+                            ),
+                            child: const Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                SizedBox(
+                                  width: 44,
+                                  height: 44,
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 3.5,
+                                    color: Color(0xFFEF4444),
+                                  ),
+                                ),
+                                SizedBox(height: 18),
+                                Text(
+                                  'Reconnecting...',
+                                  style: TextStyle(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 16,
+                                  ),
+                                ),
+                                SizedBox(height: 8),
+                                Text(
+                                  'Please wait while connection is restored',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: Colors.white70,
+                                    fontSize: 12,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ],
               ),
@@ -644,7 +709,95 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ],
             ),
           ),
+          // Total Match Countdown Badge
+          if ((state?.totalMatchSecondsRemaining ?? 0) > 0) ...[
+            const SizedBox(width: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+              decoration: BoxDecoration(
+                color: AppTheme.cardBackground,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppTheme.goldBorder.withValues(alpha: 0.6)),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  const Icon(Icons.hourglass_top_rounded, color: AppTheme.accent, size: 12),
+                  const SizedBox(width: 3),
+                  Text(
+                    '${((state!.totalMatchSecondsRemaining) ~/ 60).toString().padLeft(2, '0')}:${((state.totalMatchSecondsRemaining) % 60).toString().padLeft(2, '0')}',
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.bold,
+                      color: AppTheme.accent,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
           const Spacer(),
+
+          // Connection / Reconnecting / Low Net Status Pill
+          ValueListenableBuilder<bool>(
+            valueListenable: SocketService.instance.isReconnectingNotifier,
+            builder: (context, isReconnecting, _) {
+              if (isReconnecting) {
+                return Container(
+                  margin: const EdgeInsets.only(right: 6),
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.red.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(6),
+                    border: Border.all(color: Colors.redAccent, width: 1),
+                  ),
+                  child: const Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SizedBox(
+                        width: 9,
+                        height: 9,
+                        child: CircularProgressIndicator(strokeWidth: 1.5, color: Colors.redAccent),
+                      ),
+                      SizedBox(width: 4),
+                      Text(
+                        'Reconnecting',
+                        style: TextStyle(color: Colors.redAccent, fontSize: 9, fontWeight: FontWeight.bold),
+                      ),
+                    ],
+                  ),
+                );
+              }
+              return ValueListenableBuilder<bool>(
+                valueListenable: SocketService.instance.isLowInternetNotifier,
+                builder: (context, isLow, _) {
+                  if (isLow) {
+                    return Container(
+                      margin: const EdgeInsets.only(right: 6),
+                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: Colors.amber.withValues(alpha: 0.2),
+                        borderRadius: BorderRadius.circular(6),
+                        border: Border.all(color: Colors.amber, width: 1),
+                      ),
+                      child: const Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Icon(Icons.wifi_2_bar_rounded, color: Colors.amber, size: 12),
+                          SizedBox(width: 3),
+                          Text(
+                            'Slow Net',
+                            style: TextStyle(color: Colors.amber, fontSize: 9, fontWeight: FontWeight.bold),
+                          ),
+                        ],
+                      ),
+                    );
+                  }
+                  return const SizedBox.shrink();
+                },
+              );
+            },
+          ),
 
           // Countdown Timer with Urgency Pulse
           AnimatedBuilder(

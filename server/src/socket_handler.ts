@@ -49,6 +49,11 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
     const effectiveId = (socket as any).authenticatedProfileId || (socket as any).guestPlayerId || socket.id;
     FriendsManager.getInstance().registerUserSocket(effectiveId, socket.id);
 
+    // Ping check for connection latency monitoring
+    socket.on('ping_check', (_data, ack) => {
+      if (typeof ack === 'function') ack({ ok: true, ts: Date.now() });
+    });
+
     // Client requests category catalog list & counts
     socket.on('get_categories', (data, ack) => {
       const rateCheck = SecurityMiddleware.checkGeneralApiLimit(socket.id, 60, 10000);
@@ -707,7 +712,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         const { roomCode } = data || {};
         if (roomCode) {
           const normalizedCode = roomCode.trim().toUpperCase();
-          const { roomState, leftPlayerId, newHostId, isDisbanded, disbandReason } = roomManager.leaveRoom(socket.id, normalizedCode);
+          const { roomState, leftPlayerId, leftPlayerName, newHostId, isDisbanded, disbandReason } = roomManager.leaveRoom(socket.id, normalizedCode);
           await socket.leave(normalizedCode);
 
           if (isDisbanded) {
@@ -717,7 +722,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
             });
             io.in(normalizedCode).socketsLeave(normalizedCode);
           } else if (roomState) {
-            io.to(roomState.roomCode).emit('player_left', { playerId: leftPlayerId, roomState });
+            io.to(roomState.roomCode).emit('player_left', { playerId: leftPlayerId, playerName: leftPlayerName, roomState });
             if (newHostId) {
               const newHost = roomState.players.find((p) => p.id === newHostId);
               io.to(roomState.roomCode).emit('host_changed', {
@@ -816,8 +821,9 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
+        const effectiveId = getEffectivePlayerId();
         const { queryPlayerId } = data || {};
-        const res = FriendsManager.getInstance().searchPlayerByPublicId(socket.id, queryPlayerId);
+        const res = FriendsManager.getInstance().searchPlayerByPublicId(effectiveId, queryPlayerId);
         if (typeof ack === 'function') ack(res);
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -833,13 +839,16 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
+        const effectiveId = getEffectivePlayerId();
         const { targetPlayerId } = data || {};
-        const res = FriendsManager.getInstance().sendFriendRequest(socket.id, targetPlayerId);
+        const res = FriendsManager.getInstance().sendFriendRequest(effectiveId, targetPlayerId);
         if (res.success && res.receiverInternalId) {
           const targetSocketId = FriendsManager.getInstance().getSocketIdForUser(res.receiverInternalId);
           if (targetSocketId) {
             io.to(targetSocketId).emit('new_notification', {
               type: 'FRIEND_REQUEST',
+              title: 'New Friend Request',
+              message: res.request ? `${res.request.senderUsername} sent you a friend request.` : 'New friend request received.',
               request: res.request,
             });
           }
@@ -859,12 +868,15 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
-        const res = FriendsManager.getInstance().respondToFriendRequest(socket.id, requestId, action);
+        const effectiveId = getEffectivePlayerId();
+        const res = FriendsManager.getInstance().respondToFriendRequest(effectiveId, requestId, action);
         if (res.success && res.senderInternalId && action === 'ACCEPT') {
           const senderSocketId = FriendsManager.getInstance().getSocketIdForUser(res.senderInternalId);
           if (senderSocketId) {
             io.to(senderSocketId).emit('new_notification', {
               type: 'FRIEND_ACCEPTED',
+              title: 'Friend Request Accepted',
+              message: res.request ? `${res.request.receiverUsername} accepted your friend request.` : 'Friend request accepted.',
               request: res.request,
             });
           }
@@ -883,7 +895,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           if (typeof ack === 'function') ack({ success: false, error: 'Request ID is required.' });
           return;
         }
-        const res = FriendsManager.getInstance().cancelFriendRequest(socket.id, requestId);
+        const effectiveId = getEffectivePlayerId();
+        const res = FriendsManager.getInstance().cancelFriendRequest(effectiveId, requestId);
         if (typeof ack === 'function') ack(res);
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -898,7 +911,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           if (typeof ack === 'function') ack({ success: false, error: 'Target Player ID is required.' });
           return;
         }
-        const res = FriendsManager.getInstance().removeFriend(socket.id, targetPlayerId);
+        const effectiveId = getEffectivePlayerId();
+        const res = FriendsManager.getInstance().removeFriend(effectiveId, targetPlayerId);
         if (typeof ack === 'function') ack(res);
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -908,8 +922,9 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
     // Get list of friends with presence and room status
     socket.on('get_friends_list', (_data, ack) => {
       try {
+        const effectiveId = getEffectivePlayerId();
         const friends = FriendsManager.getInstance().getFriendsList(
-          socket.id,
+          effectiveId,
           (id) => roomManager.getPlayerRoom(id)?.roomCode
         );
         if (typeof ack === 'function') ack({ success: true, friends });
@@ -921,7 +936,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
     // Get incoming and outgoing friend requests
     socket.on('get_friend_requests', (_data, ack) => {
       try {
-        const { incoming, outgoing } = FriendsManager.getInstance().getFriendRequests(socket.id);
+        const effectiveId = getEffectivePlayerId();
+        const { incoming, outgoing } = FriendsManager.getInstance().getFriendRequests(effectiveId);
         if (typeof ack === 'function') ack({ success: true, incoming, outgoing });
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -945,7 +961,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
-        const res = FriendsManager.getInstance().inviteFriendsToRoom(socket.id, roomCode, friendPublicIds, roomManager);
+        const effectiveId = getEffectivePlayerId();
+        const res = FriendsManager.getInstance().inviteFriendsToRoom(effectiveId, roomCode, friendPublicIds, roomManager);
         if (res.success && res.invitedPlayers) {
           for (const inv of res.invitedPlayers) {
             const targetSocketId = FriendsManager.getInstance().getSocketIdForUser(inv.id);
@@ -978,8 +995,9 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
+        const effectiveId = getEffectivePlayerId();
         const res = FriendsManager.getInstance().createRoomInviteLink(
-          socket.id,
+          effectiveId,
           roomCode,
           roomManager,
           maxUses,
@@ -999,7 +1017,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           if (typeof ack === 'function') ack({ success: false, error: 'Room code is required.' });
           return;
         }
-        const res = FriendsManager.getInstance().revokeRoomInvitations(socket.id, roomCode, roomManager);
+        const effectiveId = getEffectivePlayerId();
+        const res = FriendsManager.getInstance().revokeRoomInvitations(effectiveId, roomCode, roomManager);
         if (typeof ack === 'function') ack(res);
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -1071,7 +1090,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
     // Get all user notifications
     socket.on('get_notifications', (_data, ack) => {
       try {
-        const notifications = FriendsManager.getInstance().getNotifications(socket.id);
+        const effectiveId = getEffectivePlayerId();
+        const notifications = FriendsManager.getInstance().getNotifications(effectiveId);
         if (typeof ack === 'function') ack({ success: true, notifications });
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -1086,7 +1106,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           if (typeof ack === 'function') ack({ success: false, error: 'Notification ID is required.' });
           return;
         }
-        const success = FriendsManager.getInstance().markNotificationRead(socket.id, notificationId);
+        const effectiveId = getEffectivePlayerId();
+        const success = FriendsManager.getInstance().markNotificationRead(effectiveId, notificationId);
         if (typeof ack === 'function') ack({ success });
       } catch (err: any) {
         if (typeof ack === 'function') ack({ success: false, error: err.message });
@@ -1534,11 +1555,12 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         if (res.isGracePeriod) {
           io.to(res.roomCode).emit('player_disconnected', {
             playerId: res.leftPlayerId,
+            playerName: res.leftPlayerName,
             sessionToken: res.sessionToken,
             roomState: res.roomState,
           });
         } else {
-          io.to(res.roomCode).emit('player_left', { playerId: res.leftPlayerId, roomState: res.roomState });
+          io.to(res.roomCode).emit('player_left', { playerId: res.leftPlayerId, playerName: res.leftPlayerName, roomState: res.roomState });
           if (res.newHostId) {
             const newHost = res.roomState.players.find((p) => p.id === res.newHostId);
             io.to(res.roomCode).emit('host_changed', {

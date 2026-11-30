@@ -22,6 +22,8 @@ class PurchasedItemModel {
 
 class PlayerModel {
   final String id;
+  final String? profileId;
+  final String? publicPlayerId;
   final String? sessionToken;
   final String name;
   final bool isHost;
@@ -34,6 +36,8 @@ class PlayerModel {
 
   const PlayerModel({
     required this.id,
+    this.profileId,
+    this.publicPlayerId,
     this.sessionToken,
     required this.name,
     this.isHost = false,
@@ -48,6 +52,8 @@ class PlayerModel {
   factory PlayerModel.fromJson(Map<String, dynamic> json) {
     return PlayerModel(
       id: json['id'] ?? '',
+      profileId: json['profileId']?.toString(),
+      publicPlayerId: json['publicPlayerId']?.toString(),
       sessionToken: json['sessionToken'],
       name: json['name'] ?? 'Player',
       isHost: json['isHost'] ?? false,

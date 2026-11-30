@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../models/player_model.dart';
+import '../services/socket_service.dart';
 
 class PlayerTile extends StatelessWidget {
   final PlayerModel? player;
@@ -292,7 +293,7 @@ class PlayerTile extends StatelessWidget {
                 ),
               )
             // Non-host viewing other players: mic indicator
-            else if (!effectiveMe)
+            else if (!effectiveMe) ...[
               Padding(
                 padding: const EdgeInsets.only(right: 4),
                 child: Icon(
@@ -305,6 +306,51 @@ class PlayerTile extends StatelessWidget {
                   size: 18,
                 ),
               ),
+              IconButton(
+                icon: const Icon(
+                  Icons.person_add_alt_1_rounded,
+                  color: AppTheme.accent,
+                  size: 20,
+                ),
+                tooltip: 'Add Friend',
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                constraints: const BoxConstraints(),
+                onPressed: () async {
+                  try {
+                    final targetId = (player!.publicPlayerId != null && player!.publicPlayerId!.isNotEmpty)
+                        ? player!.publicPlayerId!
+                        : ((player!.profileId != null && player!.profileId!.isNotEmpty)
+                            ? player!.profileId!
+                            : player!.name);
+                    final res = await SocketService.instance.sendFriendRequest(targetId);
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          behavior: SnackBarBehavior.floating,
+                          backgroundColor: res['success'] == true ? const Color(0xFF1E172E) : Colors.redAccent,
+                          content: Text(
+                            res['success'] == true
+                                ? 'Friend request sent to ${player!.name}!'
+                                : (res['error'] ?? 'Could not send friend request.'),
+                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                          ),
+                          duration: const Duration(seconds: 2),
+                        ),
+                      );
+                    }
+                  } catch (e) {
+                    if (context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Error: $e'),
+                          backgroundColor: Colors.redAccent,
+                        ),
+                      );
+                    }
+                  }
+                },
+              ),
+            ],
 
             if (player?.isReady == true && !effectiveHost)
               const Padding(

@@ -84,21 +84,31 @@ export class FriendsManager {
     queryPlayerId: string
   ): { success: boolean; error?: string; player?: PublicPlayerSearchDTO } {
     if (!queryPlayerId || typeof queryPlayerId !== 'string') {
-      return { success: false, error: 'Player ID is required.' };
+      return { success: false, error: 'Player ID or username is required.' };
     }
 
-    const cleanQuery = queryPlayerId.trim().toUpperCase();
-
-    // Validate format (e.g. PB-XXXXXX or minimum 4 chars)
-    if (cleanQuery.length < 4 || cleanQuery.length > 16) {
-      return { success: false, error: 'Invalid Player ID format.' };
+    const rawTrimmed = queryPlayerId.trim();
+    if (rawTrimmed.length < 2 || rawTrimmed.length > 32) {
+      return { success: false, error: 'Invalid Player ID or username format.' };
     }
 
-    const targetProfile = ProfileManager.getInstance().getProfileByPublicId(cleanQuery);
+    const cleanQuery = rawTrimmed.toUpperCase();
+
+    let targetProfile = ProfileManager.getInstance().getProfileByPublicId(cleanQuery);
+    if (!targetProfile) {
+      const userDto = ProfileManager.getInstance().getProfileByUsername(rawTrimmed);
+      if (userDto) {
+        targetProfile = ProfileManager.getInstance().getProfileById(userDto.id);
+      }
+    }
+    if (!targetProfile) {
+      targetProfile = ProfileManager.getInstance().getProfileById(rawTrimmed);
+    }
+
     if (!targetProfile) {
       return {
         success: false,
-        error: `No player found with Player ID "${cleanQuery}". Please verify and try again.`,
+        error: `No player found matching "${rawTrimmed}". Please verify and try again.`,
       };
     }
 
@@ -257,10 +267,19 @@ export class FriendsManager {
     autoAccepted?: boolean;
   } {
     const senderProfile = ProfileManager.getInstance().getOrCreateProfile(senderId);
-    const targetProfile = ProfileManager.getInstance().getProfileByPublicId(targetPublicId);
+    let targetProfile = ProfileManager.getInstance().getProfileByPublicId(targetPublicId);
+    if (!targetProfile) {
+      const userDto = ProfileManager.getInstance().getProfileByUsername(targetPublicId);
+      if (userDto) {
+        targetProfile = ProfileManager.getInstance().getProfileById(userDto.id);
+      }
+    }
+    if (!targetProfile) {
+      targetProfile = ProfileManager.getInstance().getProfileById(targetPublicId);
+    }
 
     if (!targetProfile) {
-      return { success: false, error: `Player ID "${targetPublicId}" not found.` };
+      return { success: false, error: `Player "${targetPublicId}" not found.` };
     }
 
     if (senderProfile.id === targetProfile.id || senderProfile.publicPlayerId === targetProfile.publicPlayerId) {

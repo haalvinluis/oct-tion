@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../models/room_model.dart';
 import '../models/auction_state_model.dart';
 import '../models/friend_model.dart';
 import '../config/app_config.dart';
+import '../theme/app_theme.dart';
+import '../main.dart';
 import 'auth_service.dart';
 
 class SocketService {
@@ -19,8 +22,13 @@ class SocketService {
   io.Socket? _socket;
   String _serverUrl = AppConfig.defaultServerUrl;
   int _fallbackAttemptIndex = 0;
+  Timer? _pingTimer;
 
   final ValueNotifier<bool> isConnectedNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isReconnectingNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<bool> isLowInternetNotifier = ValueNotifier<bool>(false);
+  final ValueNotifier<int> pingLatencyNotifier = ValueNotifier<int>(0);
+  final ValueNotifier<String?> playerLeftNotifier = ValueNotifier<String?>(null);
   final ValueNotifier<RoomModel?> currentRoomNotifier = ValueNotifier<RoomModel?>(null);
   Function(String reason)? onRoomDisbanded;
   final ValueNotifier<AuctionStateModel?> auctionNotifier = ValueNotifier<AuctionStateModel?>(null);
@@ -114,8 +122,10 @@ class SocketService {
     _socket!.onConnect((_) {
       debugPrint('[SocketService] Connected to server: $_serverUrl (ID: ${_socket!.id})');
       isConnectedNotifier.value = true;
+      isReconnectingNotifier.value = false;
       errorNotifier.value = null;
       _fallbackAttemptIndex = 0;
+      _startPingMonitor();
       fetchNotifications();
       getCoinBalance();
       getPlayerProfile().then((prof) {
@@ -143,19 +153,48 @@ class SocketService {
       }).catchError((_) {});
     });
 
+    _socket!.on('reconnecting', (_) {
+      isReconnectingNotifier.value = true;
+    });
+
+    _socket!.on('reconnect_attempt', (_) {
+      isReconnectingNotifier.value = true;
+    });
+
+    _socket!.on('reconnect', (_) {
+      isReconnectingNotifier.value = false;
+      isConnectedNotifier.value = true;
+    });
+
     _socket!.on('new_notification', (data) {
       debugPrint('[SocketService] New in-app notification: $data');
       fetchNotifications();
+      if (data is Map) {
+        final title = data['title']?.toString() ?? 'New Notification';
+        final message = data['message']?.toString() ??
+            (data['type'] == 'FRIEND_REQUEST'
+                ? 'You received a new friend request!'
+                : (data['type'] == 'FRIEND_ACCEPTED'
+                    ? 'Your friend request was accepted!'
+                    : 'New notification received.'));
+        _showInAppNotificationBanner(title, message, data['type']?.toString());
+      }
     });
 
     _socket!.onDisconnect((_) {
       debugPrint('[SocketService] Disconnected from server');
       isConnectedNotifier.value = false;
+      if (currentRoomCode != null) {
+        isReconnectingNotifier.value = true;
+      }
     });
 
     _socket!.onConnectError((err) {
       debugPrint('[SocketService] Connection error to $_serverUrl: $err');
       isConnectedNotifier.value = false;
+      if (currentRoomCode != null) {
+        isReconnectingNotifier.value = true;
+      }
       errorNotifier.value = 'Cannot connect to server at $_serverUrl';
       if (!kReleaseMode && _fallbackAttemptIndex < AppConfig.localFallbackCandidates.length) {
         final nextCandidate = AppConfig.localFallbackCandidates[_fallbackAttemptIndex];
@@ -195,6 +234,22 @@ class SocketService {
       if (data != null && data['roomState'] != null) {
         currentRoomNotifier.value = RoomModel.fromJson(data['roomState']);
       }
+      final pName = (data is Map && data['playerName'] != null)
+          ? data['playerName'].toString()
+          : 'A player';
+      playerLeftNotifier.value = '$pName left the room';
+      _showSwipeablePlayerLeftNotice('$pName left the room');
+    });
+
+    _socket!.on('player_disconnected', (data) {
+      if (data != null && data['roomState'] != null) {
+        currentRoomNotifier.value = RoomModel.fromJson(data['roomState']);
+      }
+      final pName = (data is Map && data['playerName'] != null)
+          ? data['playerName'].toString()
+          : 'A player';
+      playerLeftNotifier.value = '$pName disconnected';
+      _showSwipeablePlayerLeftNotice('$pName disconnected');
     });
 
     _socket!.on('host_changed', (data) {
@@ -1445,6 +1500,120 @@ class SocketService {
       const Duration(seconds: 8),
       onTimeout: () => {'success': false, 'error': 'Purchase timed out.'},
     );
+  }
+
+  void _startPingMonitor() {
+    _pingTimer?.cancel();
+    _pingTimer = Timer.periodic(const Duration(seconds: 4), (_) {
+      if (_socket != null && _socket!.connected) {
+        final start = DateTime.now().millisecondsSinceEpoch;
+        _socket!.emitWithAck('ping_check', {}, ack: (_) {
+          final latency = DateTime.now().millisecondsSinceEpoch - start;
+          pingLatencyNotifier.value = latency;
+          isLowInternetNotifier.value = latency > 320;
+        });
+      }
+    });
+  }
+
+  void _showInAppNotificationBanner(String title, String message, String? type) {
+    try {
+      final context = AuctionGameApp.navigatorKey.currentContext;
+      if (context != null) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            dismissDirection: DismissDirection.horizontal,
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            backgroundColor: const Color(0xFF1E172E),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: BorderSide(
+                color: type == 'FRIEND_REQUEST' ? AppTheme.accent : AppTheme.primary,
+                width: 1.5,
+              ),
+            ),
+            content: Row(
+              children: [
+                Icon(
+                  type == 'FRIEND_REQUEST' ? Icons.person_add_rounded : Icons.notifications_active_rounded,
+                  color: type == 'FRIEND_REQUEST' ? AppTheme.accent : AppTheme.primary,
+                  size: 22,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        title,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: 13,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        message,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: Colors.white70, fontSize: 11),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            duration: const Duration(seconds: 4),
+          ),
+        );
+      }
+    } catch (_) {}
+  }
+
+  void _showSwipeablePlayerLeftNotice(String message) {
+    try {
+      final context = AuctionGameApp.navigatorKey.currentContext;
+      if (context != null) {
+        ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            behavior: SnackBarBehavior.floating,
+            dismissDirection: DismissDirection.horizontal,
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+            backgroundColor: const Color(0xFF1E172E),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: Color(0xFFEF4444), width: 1.5),
+            ),
+            content: Row(
+              children: [
+                const Icon(Icons.exit_to_app_rounded, color: Color(0xFFEF4444), size: 22),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    message,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                      fontSize: 13,
+                    ),
+                  ),
+                ),
+                const Text(
+                  'Swipe',
+                  style: TextStyle(color: Colors.white38, fontSize: 10),
+                ),
+              ],
+            ),
+            duration: const Duration(seconds: 4),
+          ),
+        );
+      }
+    } catch (_) {}
   }
 
   /// Retrieves the list of characters unlocked by a player

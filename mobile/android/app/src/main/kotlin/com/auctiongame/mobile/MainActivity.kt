@@ -20,6 +20,7 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 import java.util.Collections
 import java.util.concurrent.ConcurrentHashMap
+import java.util.concurrent.ConcurrentLinkedQueue
 import java.util.concurrent.LinkedBlockingQueue
 
 class MainActivity : FlutterActivity() {
@@ -128,9 +129,10 @@ class MainActivity : FlutterActivity() {
                     result.success(true)
                 }
                 "playVoiceChunk" -> {
+                    val playerId = call.argument<String>("playerId") ?: "peer"
                     val chunkBase64 = call.argument<String>("chunk")
                     if (chunkBase64 != null) {
-                        playVoicePcmChunk(chunkBase64)
+                        playVoicePcmChunk(playerId, chunkBase64)
                     }
                     result.success(true)
                 }
@@ -321,10 +323,11 @@ class MainActivity : FlutterActivity() {
         }.start()
     }
 
-    // ==================== Real-Time Voice Chat Engine ====================
+    // ==================== Real-Time Multi-Speaker Voice Chat Engine ====================
     private val VOICE_SAMPLE_RATE = 16000
-    private val VOICE_FRAME_SIZE = 640 // 40ms frame at 16kHz mono 16-bit
-    private val voicePlaybackQueue = LinkedBlockingQueue<ByteArray>(50)
+    private val VOICE_FRAME_SIZE = 320 // 20ms frame at 16kHz mono 16-bit
+    private val speakerStreams = ConcurrentHashMap<String, ConcurrentLinkedQueue<ShortArray>>()
+    private val speakerLastActive = ConcurrentHashMap<String, Long>()
     private var playbackThread: Thread? = null
     @Volatile
     private var isPlaybackRunning: Boolean = false
@@ -343,7 +346,7 @@ class MainActivity : FlutterActivity() {
                     AudioFormat.CHANNEL_OUT_MONO,
                     AudioFormat.ENCODING_PCM_16BIT
                 )
-                val bufSize = Math.max(minBuf, VOICE_FRAME_SIZE * 8 * 2)
+                val bufSize = Math.max(minBuf, VOICE_FRAME_SIZE * 4 * 2)
 
                 val attributes = AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_VOICE_COMMUNICATION)
@@ -366,10 +369,49 @@ class MainActivity : FlutterActivity() {
                 voicePlaybackTrack = track
                 track.play()
 
+                val mixedBuffer = ShortArray(VOICE_FRAME_SIZE)
+                val nowFrames = ArrayList<ShortArray>(8)
+
                 while (isPlaybackRunning && isAppForeground) {
-                    val pcmBytes = voicePlaybackQueue.poll(200, java.util.concurrent.TimeUnit.MILLISECONDS)
-                    if (pcmBytes != null && track.state == AudioTrack.STATE_INITIALIZED) {
-                        track.write(pcmBytes, 0, pcmBytes.size)
+                    nowFrames.clear()
+                    val now = System.currentTimeMillis()
+
+                    // Collect next 20ms frame from each active speaker
+                    val iterator = speakerStreams.entries.iterator()
+                    while (iterator.hasNext()) {
+                        val entry = iterator.next()
+                        val queue = entry.value
+                        val frame = queue.poll()
+                        if (frame != null) {
+                            nowFrames.add(frame)
+                            speakerLastActive[entry.key] = now
+                        } else {
+                            val last = speakerLastActive[entry.key] ?: 0L
+                            if (now - last > 3000L && queue.isEmpty()) {
+                                iterator.remove()
+                                speakerLastActive.remove(entry.key)
+                            }
+                        }
+                    }
+
+                    if (nowFrames.isNotEmpty() && track.state == AudioTrack.STATE_INITIALIZED) {
+                        // Mix all active speakers together with saturation clamping
+                        for (i in 0 until VOICE_FRAME_SIZE) {
+                            var sum = 0
+                            for (fIdx in 0 until nowFrames.size) {
+                                val f = nowFrames[fIdx]
+                                if (i < f.size) {
+                                    sum += f[i]
+                                }
+                            }
+                            mixedBuffer[i] = sum.coerceIn(-32768, 32767).toShort()
+                        }
+                        track.write(mixedBuffer, 0, VOICE_FRAME_SIZE)
+                    } else {
+                        // Small sleep when silence to avoid CPU churn
+                        try {
+                            Thread.sleep(10)
+                        } catch (_: Exception) {}
                     }
                 }
                 track.stop()
@@ -432,7 +474,7 @@ class MainActivity : FlutterActivity() {
                             byteBuffer[i * 2 + 1] = ((sample shr 8) and 0xFF).toByte()
                         }
                         val rms = Math.sqrt(sum / read)
-                        if (rms > 70) {
+                        if (rms > 30) {
                             val base64Chunk = Base64.encodeToString(byteBuffer, 0, read * 2, Base64.NO_WRAP)
                             mainHandler.post {
                                 if (isCapturingVoice && isAppForeground) {
@@ -466,19 +508,35 @@ class MainActivity : FlutterActivity() {
         } catch (_: Exception) {}
     }
 
-    private fun playVoicePcmChunk(chunkBase64: String) {
+    private fun playVoicePcmChunk(playerId: String, chunkBase64: String) {
         if (!isAppForeground) return
         try {
             val pcmBytes = Base64.decode(chunkBase64, Base64.NO_WRAP)
+            val shortCount = pcmBytes.size / 2
+            val shorts = ShortArray(shortCount)
+            for (i in 0 until shortCount) {
+                val low = pcmBytes[i * 2].toInt() and 0xFF
+                val high = pcmBytes[i * 2 + 1].toInt()
+                shorts[i] = ((high shl 8) or low).toShort()
+            }
+
+            val queue = speakerStreams.getOrPut(playerId) { ConcurrentLinkedQueue() }
+            // Strict low-latency cap: if buffer exceeds 3 frames (60ms), drop older frames immediately!
+            while (queue.size >= 3) {
+                queue.poll()
+            }
+            queue.offer(shorts)
+            speakerLastActive[playerId] = System.currentTimeMillis()
+
             ensurePlaybackThreadRunning()
-            voicePlaybackQueue.offer(pcmBytes)
         } catch (_: Exception) {}
     }
 
     private fun stopAllVoice() {
         stopVoiceRecording()
         isPlaybackRunning = false
-        voicePlaybackQueue.clear()
+        speakerStreams.clear()
+        speakerLastActive.clear()
         try {
             voicePlaybackTrack?.let {
                 it.stop()

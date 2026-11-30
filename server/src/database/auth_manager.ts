@@ -319,6 +319,13 @@ export class AuthManager {
       }
     }
 
+    if (requestedUsername && requestedUsername.trim().length > 0) {
+      const cleanU = requestedUsername.trim();
+      if (!ProfileManager.getInstance().isUsernameAvailable(cleanU)) {
+        throw new Error(`Username "${cleanU}" is already taken. Please choose another username.`);
+      }
+    }
+
     const accountId = 'acc_' + randomBytes(16).toString('hex');
     const profileId = 'usr_' + randomBytes(16).toString('hex');
     const passwordHash = await this.hashPassword(password);

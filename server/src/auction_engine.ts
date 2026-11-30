@@ -48,6 +48,9 @@ export class AuctionEngine {
   public players: Map<string, InternalPlayer> = new Map();
   public charactersPerPlayer: number = 4;
   public startingBudget: number = 1000;
+  public totalMatchDurationSec: number = 0;
+  public totalMatchSecondsRemaining: number = 0;
+  public matchDeadline: number = 0;
 
   private io: Server;
   private timerHandle: NodeJS.Timeout | null = null;
@@ -76,6 +79,9 @@ export class AuctionEngine {
     this.turnDeadline = Date.now() + timerDuration * 1000;
     this.charactersPerPlayer = charactersPerPlayer;
     this.startingBudget = startingBudget;
+    this.totalMatchDurationSec = Math.max(60, totalItems * timerDuration);
+    this.totalMatchSecondsRemaining = this.totalMatchDurationSec;
+    this.matchDeadline = Date.now() + this.totalMatchDurationSec * 1000;
 
     // Guarantee at least N powerful characters based on active players in room (e.g. 2 players -> at least 2; 3 players -> at least 3)
     const minPowerfulCount = Math.max(initialPlayers.length, 2);
@@ -222,7 +228,20 @@ export class AuctionEngine {
       const remainingMs = this.turnDeadline - now;
       const remainingSec = Math.max(0, Math.ceil(remainingMs / 1000));
       this.timerSecondsRemaining = remainingSec;
+
+      if (this.matchDeadline > 0) {
+        const matchRemainingMs = this.matchDeadline - now;
+        this.totalMatchSecondsRemaining = Math.max(0, Math.ceil(matchRemainingMs / 1000));
+      }
+
       this.broadcastAuctionState();
+
+      if (this.matchDeadline > 0 && (this.totalMatchSecondsRemaining <= 0 || now >= this.matchDeadline)) {
+        this.stopTimer();
+        this.currentItemIndex = this.items.length;
+        this.advanceToNextItem();
+        return;
+      }
 
       if (remainingSec <= 0 || now >= this.turnDeadline) {
         this.stopTimer();
@@ -668,6 +687,8 @@ export class AuctionEngine {
       auctionQueue: this.cachedAuctionQueue,
       charactersPerPlayer: this.charactersPerPlayer,
       startingBudget: this.startingBudget,
+      totalMatchDurationSec: this.totalMatchDurationSec,
+      totalMatchSecondsRemaining: this.totalMatchSecondsRemaining,
     };
   }
 

@@ -133,6 +133,7 @@ export interface PlayerDTO {
   purchasedItems?: { itemName: string; price: number; powerPoints?: number }[];
   isConnected?: boolean;
   profileId?: string;
+  publicPlayerId?: string;
   winStreak?: number;
 }
 
@@ -185,6 +186,8 @@ export interface AuctionStateDTO {
   auctionQueue?: CharacterItemDTO[];
   charactersPerPlayer?: number;
   startingBudget?: number;
+  totalMatchDurationSec?: number;
+  totalMatchSecondsRemaining?: number;
 }
 
 export interface StandingsRecordDTO {

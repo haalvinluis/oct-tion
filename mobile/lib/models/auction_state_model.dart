@@ -106,6 +106,8 @@ class AuctionStateModel {
   final List<AuctionItemModel> auctionQueue;
   final int charactersPerPlayer;
   final int startingBudget;
+  final int totalMatchDurationSec;
+  final int totalMatchSecondsRemaining;
 
   const AuctionStateModel({
     required this.roomCode,
@@ -126,6 +128,8 @@ class AuctionStateModel {
     this.auctionQueue = const [],
     this.charactersPerPlayer = 4,
     this.startingBudget = 1000,
+    this.totalMatchDurationSec = 0,
+    this.totalMatchSecondsRemaining = 0,
   });
 
   factory AuctionStateModel.fromJson(dynamic rawJson) {
@@ -191,6 +195,8 @@ class AuctionStateModel {
       auctionQueue: queueList,
       charactersPerPlayer: (json['charactersPerPlayer'] as num?)?.toInt() ?? 4,
       startingBudget: (json['startingBudget'] as num?)?.toInt() ?? 1000,
+      totalMatchDurationSec: (json['totalMatchDurationSec'] as num?)?.toInt() ?? 0,
+      totalMatchSecondsRemaining: (json['totalMatchSecondsRemaining'] as num?)?.toInt() ?? 0,
     );
   }
 }

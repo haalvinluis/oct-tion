@@ -237,7 +237,10 @@ class VoiceChatService {
       }
 
       try {
-        _voiceChannel.invokeMethod('playVoiceChunk', {'chunk': chunk});
+        _voiceChannel.invokeMethod('playVoiceChunk', {
+          'playerId': fromPlayerId,
+          'chunk': chunk,
+        });
       } catch (_) {}
     });
   }

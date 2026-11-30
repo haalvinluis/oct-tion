@@ -68,6 +68,7 @@ export function toRoomStateDTO(room: RoomState): RoomStateDTO {
     players: room.players.map((p) => ({
       id: p.id,
       profileId: p.profileId,
+      publicPlayerId: p.profileId ? ProfileManager.getInstance().getPublicPlayerId(p.profileId) : undefined,
       sessionToken: p.sessionToken,
       name: p.name,
       isHost: p.isHost,
@@ -289,6 +290,7 @@ export class RoomManager {
   ): {
     roomState: RoomStateDTO | null;
     leftPlayerId: string;
+    leftPlayerName?: string;
     newHostId?: string;
     isDisbanded?: boolean;
     disbandReason?: string;
@@ -347,10 +349,10 @@ export class RoomManager {
       if (room.players.length === 0) {
         if (room.auctionEngine) room.auctionEngine.destroy();
         this.rooms.delete(normalizedCode);
-        return { roomState: null, leftPlayerId: removedPlayer.id };
+        return { roomState: null, leftPlayerId: removedPlayer.id, leftPlayerName: removedPlayer.name };
       }
 
-      return { roomState: toRoomStateDTO(room), leftPlayerId: removedPlayer.id };
+      return { roomState: toRoomStateDTO(room), leftPlayerId: removedPlayer.id, leftPlayerName: removedPlayer.name };
     }
 
     // Match is in progress (NOT lobby)
@@ -394,16 +396,16 @@ export class RoomManager {
     if (!hasAnyConnected) {
       if (room.auctionEngine) room.auctionEngine.destroy();
       this.rooms.delete(normalizedCode);
-      return { roomState: null, leftPlayerId: player.id };
+      return { roomState: null, leftPlayerId: player.id, leftPlayerName: player.name };
     }
 
-    return { roomState: toRoomStateDTO(room), leftPlayerId: player.id, newHostId };
+    return { roomState: toRoomStateDTO(room), leftPlayerId: player.id, leftPlayerName: player.name, newHostId };
   }
 
   public handleDisconnect(
     socketId: string,
     gracePeriodMs: number = 30000
-  ): { roomCode: string; roomState: RoomStateDTO | null; leftPlayerId: string; newHostId?: string; sessionToken?: string; isGracePeriod?: boolean } | null {
+  ): { roomCode: string; roomState: RoomStateDTO | null; leftPlayerId: string; leftPlayerName?: string; newHostId?: string; sessionToken?: string; isGracePeriod?: boolean } | null {
     const roomCode = this.socketToRoom.get(socketId);
     if (!roomCode) {
       return null;
@@ -451,6 +453,7 @@ export class RoomManager {
       roomCode,
       roomState: toRoomStateDTO(room),
       leftPlayerId: player.id,
+      leftPlayerName: player.name,
       sessionToken: player.sessionToken,
       isGracePeriod: true,
     };
