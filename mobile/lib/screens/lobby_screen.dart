@@ -75,6 +75,9 @@ class _LobbyScreenState extends State<LobbyScreen> {
   void dispose() {
     SocketService.instance.auctionNotifier.removeListener(_onAuctionStateChanged);
     SocketService.instance.onRoomDisbanded = null;
+    if (!_hasNavigatedToAuction) {
+      VoiceChatService.instance.leaveVoiceChat();
+    }
     super.dispose();
   }
 

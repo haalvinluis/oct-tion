@@ -325,7 +325,7 @@ class MainActivity : FlutterActivity() {
 
     // ==================== Real-Time Multi-Speaker Voice Chat Engine ====================
     private val VOICE_SAMPLE_RATE = 16000
-    private val VOICE_FRAME_SIZE = 320 // 20ms frame at 16kHz mono 16-bit
+    private val VOICE_FRAME_SIZE = 640 // 40ms frame at 16kHz mono 16-bit PCM for ultra-smooth transmission
     private val speakerStreams = ConcurrentHashMap<String, ConcurrentLinkedQueue<ShortArray>>()
     private val speakerLastActive = ConcurrentHashMap<String, Long>()
     private var playbackThread: Thread? = null
@@ -366,6 +366,13 @@ class MainActivity : FlutterActivity() {
                     .setTransferMode(AudioTrack.MODE_STREAM)
                     .build()
 
+                // Minimize hardware buffer latency on Android API 24+
+                if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.N) {
+                    try {
+                        track.setBufferSizeInFrames(VOICE_FRAME_SIZE * 3)
+                    } catch (_: Exception) {}
+                }
+
                 voicePlaybackTrack = track
                 track.play()
 
@@ -376,7 +383,7 @@ class MainActivity : FlutterActivity() {
                     nowFrames.clear()
                     val now = System.currentTimeMillis()
 
-                    // Collect next 20ms frame from each active speaker
+                    // Collect next 40ms frame from each active speaker
                     val iterator = speakerStreams.entries.iterator()
                     while (iterator.hasNext()) {
                         val entry = iterator.next()
@@ -395,8 +402,10 @@ class MainActivity : FlutterActivity() {
                     }
 
                     if (nowFrames.isNotEmpty() && track.state == AudioTrack.STATE_INITIALIZED) {
-                        // Mix all active speakers together with saturation clamping
-                        for (i in 0 until VOICE_FRAME_SIZE) {
+                        val frameLen = nowFrames[0].size
+                        val mixBuf = if (frameLen == VOICE_FRAME_SIZE) mixedBuffer else ShortArray(frameLen)
+                        // Mix all active speakers together with clean saturation clamping
+                        for (i in 0 until frameLen) {
                             var sum = 0
                             for (fIdx in 0 until nowFrames.size) {
                                 val f = nowFrames[fIdx]
@@ -404,13 +413,13 @@ class MainActivity : FlutterActivity() {
                                     sum += f[i]
                                 }
                             }
-                            mixedBuffer[i] = sum.coerceIn(-32768, 32767).toShort()
+                            mixBuf[i] = sum.coerceIn(-32768, 32767).toShort()
                         }
-                        track.write(mixedBuffer, 0, VOICE_FRAME_SIZE)
+                        track.write(mixBuf, 0, frameLen)
                     } else {
                         // Small sleep when silence to avoid CPU churn
                         try {
-                            Thread.sleep(10)
+                            Thread.sleep(8)
                         } catch (_: Exception) {}
                     }
                 }
@@ -443,15 +452,42 @@ class MainActivity : FlutterActivity() {
             )
             val bufferSize = Math.max(minBuf, VOICE_FRAME_SIZE * 4)
 
-            val record = AudioRecord(
-                MediaRecorder.AudioSource.VOICE_COMMUNICATION,
-                VOICE_SAMPLE_RATE,
-                AudioFormat.CHANNEL_IN_MONO,
-                AudioFormat.ENCODING_PCM_16BIT,
-                bufferSize
-            )
+            // Try hardware Voice Communication source first (AEC + noise cancellation)
+            var record: AudioRecord? = null
+            try {
+                val candidate = AudioRecord(
+                    MediaRecorder.AudioSource.VOICE_COMMUNICATION,
+                    VOICE_SAMPLE_RATE,
+                    AudioFormat.CHANNEL_IN_MONO,
+                    AudioFormat.ENCODING_PCM_16BIT,
+                    bufferSize
+                )
+                if (candidate.state == AudioRecord.STATE_INITIALIZED) {
+                    record = candidate
+                } else {
+                    candidate.release()
+                }
+            } catch (_: Exception) {}
 
-            if (record.state != AudioRecord.STATE_INITIALIZED) {
+            // Fallback to standard MIC source if VOICE_COMMUNICATION is not supported by hardware
+            if (record == null) {
+                try {
+                    val candidate = AudioRecord(
+                        MediaRecorder.AudioSource.MIC,
+                        VOICE_SAMPLE_RATE,
+                        AudioFormat.CHANNEL_IN_MONO,
+                        AudioFormat.ENCODING_PCM_16BIT,
+                        bufferSize
+                    )
+                    if (candidate.state == AudioRecord.STATE_INITIALIZED) {
+                        record = candidate
+                    } else {
+                        candidate.release()
+                    }
+                } catch (_: Exception) {}
+            }
+
+            if (record == null || record.state != AudioRecord.STATE_INITIALIZED) {
                 return false
             }
 
@@ -474,7 +510,8 @@ class MainActivity : FlutterActivity() {
                             byteBuffer[i * 2 + 1] = ((sample shr 8) and 0xFF).toByte()
                         }
                         val rms = Math.sqrt(sum / read)
-                        if (rms > 30) {
+                        // Gentle threshold (rms > 8.0) ensures soft speech is never cut off
+                        if (rms > 8.0) {
                             val base64Chunk = Base64.encodeToString(byteBuffer, 0, read * 2, Base64.NO_WRAP)
                             mainHandler.post {
                                 if (isCapturingVoice && isAppForeground) {
@@ -521,8 +558,9 @@ class MainActivity : FlutterActivity() {
             }
 
             val queue = speakerStreams.getOrPut(playerId) { ConcurrentLinkedQueue() }
-            // Strict low-latency cap: if buffer exceeds 3 frames (60ms), drop older frames immediately!
-            while (queue.size >= 3) {
+            // Dynamic jitter queue: up to 6 frames buffer (~240ms) absorbs network jitter without dropping speech.
+            // Discard older frames if network lags severely to prevent latency buildup.
+            while (queue.size >= 6) {
                 queue.poll()
             }
             queue.offer(shorts)
