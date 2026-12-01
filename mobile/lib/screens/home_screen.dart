@@ -1,4 +1,8 @@
+import 'dart:convert';
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart';
+import '../config/app_config.dart';
 import '../theme/app_theme.dart';
 import '../services/audio_service.dart';
 import '../services/settings_service.dart';
@@ -23,10 +27,57 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   final SettingsService _settings = SettingsService();
 
+  static const int _currentVersionCode = 2057;
+  static bool _checkedUpdateThisSession = false;
+
   @override
   void initState() {
     super.initState();
     _settings.addListener(_onThemeChanged);
+    if (!_checkedUpdateThisSession) {
+      _checkedUpdateThisSession = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) => _checkForAppUpdate());
+    }
+  }
+
+  Future<void> _checkForAppUpdate() async {
+    try {
+      final client = HttpClient()..connectionTimeout = const Duration(seconds: 4);
+      final uri = Uri.parse('${AppConfig.defaultServerUrl}/api/app-version');
+      final req = await client.getUrl(uri);
+      final res = await req.close();
+      if (res.statusCode != 200) return;
+      final body = await res.transform(utf8.decoder).join();
+      final data = jsonDecode(body) as Map<String, dynamic>;
+      final latestCode = (data['latestVersionCode'] as num?)?.toInt() ?? 0;
+      final apkUrl = data['apkUrl']?.toString() ?? '';
+      final notes = data['releaseNotes']?.toString() ?? 'A new update is available!';
+      if (latestCode > _currentVersionCode && apkUrl.isNotEmpty && mounted) {
+        showDialog(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: const Text('Update Available!'),
+            content: Text(notes),
+            actions: [
+              TextButton(
+                onPressed: () => Navigator.pop(ctx),
+                child: const Text('Later'),
+              ),
+              ElevatedButton(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  final url = Uri.parse(apkUrl);
+                  if (await canLaunchUrl(url)) {
+                    await launchUrl(url, mode: LaunchMode.externalApplication);
+                  }
+                },
+                child: const Text('Update Now'),
+              ),
+            ],
+          ),
+        );
+      }
+    } catch (_) {}
   }
 
   void _onThemeChanged() {

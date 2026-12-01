@@ -66,6 +66,19 @@ app.get('/health', (_req: Request, res: Response) => {
   });
 });
 
+app.get('/api/app-version', (_req: Request, res: Response) => {
+  res.json({
+    latestVersionCode: Number(process.env.LATEST_VERSION_CODE || 2056),
+    latestVersionName: process.env.LATEST_VERSION_NAME || '1.0.0',
+    apkUrl:
+      process.env.LATEST_APK_URL ||
+      'https://github.com/haalvinluis/oct-tion/releases/latest/download/OCT-TION.apk',
+    releaseNotes:
+      process.env.LATEST_RELEASE_NOTES ||
+      'New categories, match timer options, QR room join, and performance improvements!',
+  });
+});
+
 app.get('/api/status', (_req: Request, res: Response) => {
   const db = DatabasePool.getInstance();
   res.json({
@@ -75,6 +88,19 @@ app.get('/api/status', (_req: Request, res: Response) => {
     googleAuthReady: true,
     googleClientIdConfigured: !!process.env.GOOGLE_CLIENT_ID,
     timestamp: new Date().toISOString(),
+  });
+});
+
+app.get('/api/app-version', (_req: Request, res: Response) => {
+  res.json({
+    latestVersionCode: Number(process.env.LATEST_VERSION_CODE || 2056),
+    latestVersionName: process.env.LATEST_VERSION_NAME || '1.0.0',
+    apkUrl:
+      process.env.LATEST_APK_URL ||
+      'https://github.com/haalvinluis/oct-tion/releases/latest/download/OCT-TION.apk',
+    releaseNotes:
+      process.env.LATEST_RELEASE_NOTES ||
+      'New categories, match timer options, QR room join, and performance improvements!',
   });
 });
 
