@@ -208,7 +208,9 @@ export class ProfileManager {
           };
           this.profilesMap.set(profile.id, profile);
           this.publicPlayerIdToIdMap.set(profile.publicPlayerId, profile.id);
-          this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+          if (!this.isGuestProfileId(profile.id)) {
+            this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+          }
         }
       }
     } catch (err: any) {
@@ -263,7 +265,9 @@ export class ProfileManager {
         };
         this.profilesMap.set(profile.id, profile);
         this.publicPlayerIdToIdMap.set(profile.publicPlayerId, profile.id);
-        this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+        if (!this.isGuestProfileId(profile.id)) {
+          this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+        }
       }
 
       // If fresh database, migrate existing local cached profiles into PostgreSQL automatically
@@ -334,7 +338,9 @@ export class ProfileManager {
       };
       this.profilesMap.set(profile.id, profile);
       this.publicPlayerIdToIdMap.set(profile.publicPlayerId, profile.id);
-      this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+      if (!this.isGuestProfileId(profile.id)) {
+        this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+      }
       return profile;
     } catch (err: any) {
       console.error(`[ProfileManager] Error loading profile ${playerId} from database:`, err.message);
@@ -467,10 +473,16 @@ export class ProfileManager {
 
     this.profilesMap.set(playerId, profile);
     this.publicPlayerIdToIdMap.set(publicPlayerId, playerId);
-    this.usernameToIdMap.set(username.toLowerCase(), playerId);
+    if (!this.isGuestProfileId(playerId)) {
+      this.usernameToIdMap.set(username.toLowerCase(), playerId);
+    }
     this.saveProfileToDatabase(profile);
     this.saveOfflineCache();
     return profile;
+  }
+
+  private isGuestProfileId(playerId: string): boolean {
+    return playerId.startsWith('pb_guest_');
   }
 
   public isUsernameAvailable(username: string, currentUserId?: string): boolean {
@@ -479,7 +491,7 @@ export class ProfileManager {
     if (!/^[a-zA-Z0-9_]+$/.test(clean)) return false;
 
     const existingId = this.usernameToIdMap.get(clean.toLowerCase());
-    if (!existingId) return true;
+    if (!existingId || this.isGuestProfileId(existingId)) return true;
     return existingId === currentUserId;
   }
 
@@ -508,7 +520,9 @@ export class ProfileManager {
       profile.avatarText = clean.substring(0, 2).toUpperCase();
     }
 
-    this.usernameToIdMap.set(clean.toLowerCase(), playerId);
+    if (!this.isGuestProfileId(playerId)) {
+      this.usernameToIdMap.set(clean.toLowerCase(), playerId);
+    }
     this.saveProfileToDatabase(profile);
     this.saveOfflineCache();
     return { success: true, profile };
