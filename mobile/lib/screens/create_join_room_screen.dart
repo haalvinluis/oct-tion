@@ -59,6 +59,9 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
   static const List<int> supportedTimerDurations = [10, 15, 20, 30, 45, 60, 90, 120];
   int _selectedTimerDuration = 15;
 
+  static const List<int> supportedMatchDurations = [10, 15, 20, 30, 45, 60];
+  int _selectedMatchDurationMinutes = 20;
+
   bool _isLoading = false;
 
   @override
@@ -129,6 +132,7 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
         maxPlayers: _selectedMaxPlayers,
         startingBudget: _selectedStartingBudget,
         charactersPerPlayer: _itemsPerPlayer,
+        matchDurationMinutes: _selectedMatchDurationMinutes,
       );
 
       if (!mounted) return;
@@ -1056,6 +1060,67 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
                 ),
               ),
           ],
+        ),
+        const SizedBox(height: 16),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              'TOTAL MATCH TIME',
+              style: TextStyle(
+                fontSize: 11,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 1.1,
+                color: AppTheme.mutedText,
+              ),
+            ),
+            Text(
+              '$_selectedMatchDurationMinutes mins',
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w900,
+                color: AppTheme.trueChampagneGold,
+              ),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            children: [
+              for (final mins in supportedMatchDurations)
+                GestureDetector(
+                  onTap: () => setState(() => _selectedMatchDurationMinutes = mins),
+                  child: Container(
+                    margin: const EdgeInsets.only(right: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: _selectedMatchDurationMinutes == mins
+                          ? const Color(0xFFF8D366)
+                          : AppTheme.cardBackground,
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(
+                        color: _selectedMatchDurationMinutes == mins
+                            ? Colors.white
+                            : AppTheme.surfaceBorder,
+                        width: _selectedMatchDurationMinutes == mins ? 2 : 1,
+                      ),
+                    ),
+                    child: Text(
+                      '${mins}m',
+                      style: TextStyle(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w900,
+                        color: _selectedMatchDurationMinutes == mins
+                            ? const Color(0xFF0F172A)
+                            : AppTheme.warmIvory,
+                      ),
+                    ),
+                  ),
+                ),
+            ],
+          ),
         ),
       ],
     );

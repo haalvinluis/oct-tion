@@ -274,7 +274,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
 
-        const { username, category, topic, gameMode, itemCount, timerDuration, maxPlayers, startingBudget, charactersPerPlayer } = data || {};
+        const { username, category, topic, gameMode, itemCount, timerDuration, maxPlayers, startingBudget, charactersPerPlayer, matchDurationMinutes } = data || {};
         if (!username || !category || !itemCount) {
           const errResponse = { success: false, error: 'Missing required create parameters.' };
           if (typeof ack === 'function') ack(errResponse);
@@ -345,7 +345,8 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           topic,
           parsedMaxPlayers,
           startingBudget,
-          charactersPerPlayer
+          charactersPerPlayer,
+          matchDurationMinutes
         );
 
         await socket.join(roomState.roomCode);

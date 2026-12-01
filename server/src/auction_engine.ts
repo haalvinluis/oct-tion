@@ -67,7 +67,8 @@ export class AuctionEngine {
     timerDuration: number = ITEM_TIMER_DURATION,
     previousSequenceIds?: string[],
     charactersPerPlayer: number = 4,
-    startingBudget: number = 1000
+    startingBudget: number = 1000,
+    matchDurationMinutes?: number
   ) {
     this.io = io;
     this.roomCode = roomCode;
@@ -79,7 +80,10 @@ export class AuctionEngine {
     this.turnDeadline = Date.now() + timerDuration * 1000;
     this.charactersPerPlayer = charactersPerPlayer;
     this.startingBudget = startingBudget;
-    this.totalMatchDurationSec = Math.max(60, totalItems * timerDuration);
+    this.totalMatchDurationSec =
+      matchDurationMinutes && matchDurationMinutes > 0
+        ? matchDurationMinutes * 60
+        : Math.max(60, totalItems * timerDuration);
     this.totalMatchSecondsRemaining = this.totalMatchDurationSec;
     this.matchDeadline = Date.now() + this.totalMatchDurationSec * 1000;
 

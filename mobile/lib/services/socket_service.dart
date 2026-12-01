@@ -611,6 +611,7 @@ class SocketService {
     int maxPlayers = 8,
     int startingBudget = 1000,
     int charactersPerPlayer = 4,
+    int? matchDurationMinutes,
   }) async {
     connect();
 

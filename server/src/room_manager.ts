@@ -51,6 +51,7 @@ export interface RoomState {
   auctionEngine?: AuctionEngine;
   startingBudget: number;
   charactersPerPlayer: number;
+  matchDurationMinutes?: number;
 }
 
 export function toRoomStateDTO(room: RoomState): RoomStateDTO {
@@ -110,7 +111,8 @@ export class RoomManager {
     topic?: string,
     maxPlayers: number = DEFAULT_MAX_PLAYERS,
     startingBudget: number = 1000,
-    charactersPerPlayer: number = 4
+    charactersPerPlayer: number = 4,
+    matchDurationMinutes?: number
   ): { roomState: RoomStateDTO; player: Player } {
     const resolvedItemCount =
       itemCount !== undefined && itemCount !== null
@@ -637,7 +639,8 @@ export class RoomManager {
         room.timerDuration,
         undefined,
         room.charactersPerPlayer ?? 4,
-        room.startingBudget ?? 1000
+        room.startingBudget ?? 1000,
+        room.matchDurationMinutes
       );
     }
 
