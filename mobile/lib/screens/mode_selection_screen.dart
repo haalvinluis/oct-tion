@@ -84,7 +84,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
               // Level 1: Category Selection Header
               const SectionHeader(
                 title: '1. Select Category',
-                subtitle: 'Choose from 6 official OCT-TION universes',
+                subtitle: 'Choose from 9 official OCT-TION universes',
               ),
               const SizedBox(height: 12),
               _buildCategoryGrid(),

@@ -142,6 +142,9 @@ class CategoryModel {
     CategoryModel(id: 'cartoons', name: 'Cartoons', targetCount: 750),
     CategoryModel(id: 'superheroes', name: 'Superheroes', targetCount: 750),
     CategoryModel(id: 'marvel', name: 'Marvel', targetCount: 1050),
+    CategoryModel(id: 'indian_movies', name: 'Indian Movies', targetCount: 200),
+    CategoryModel(id: 'web_series', name: 'Web Series', targetCount: 100),
+    CategoryModel(id: 'video_games', name: 'Top Games', targetCount: 100),
     CategoryModel(id: 'other', name: 'Other', targetCount: 150),
   ];
 
@@ -198,6 +201,16 @@ class CategoryModel {
 
     // Other
     CategoryModel(id: 'other_anime', name: 'Other Anime', parentCategoryId: 'other', actualCount: 150, targetCount: 150),
+
+    // Indian Movie Characters
+    CategoryModel(id: 'top_villain', name: 'Top Villain', parentCategoryId: 'indian_movies', actualCount: 100, targetCount: 100),
+    CategoryModel(id: 'top_hero', name: 'Top Hero', parentCategoryId: 'indian_movies', actualCount: 100, targetCount: 100),
+
+    // Top Web Series
+    CategoryModel(id: 'web_series', name: 'Top Web Series', parentCategoryId: 'web_series', actualCount: 100, targetCount: 100),
+
+    // Top Game Characters
+    CategoryModel(id: 'video_games', name: 'Top Game Characters', parentCategoryId: 'video_games', actualCount: 100, targetCount: 100),
   ];
 
   /// Returns the parent category ID for a topic ID
@@ -240,6 +253,12 @@ class CategoryModel {
         return 'superheroes';
       case 'marvel':
         return 'marvel';
+      case 'indian_movies':
+        return 'top_villain';
+      case 'web_series':
+        return 'web_series';
+      case 'video_games':
+        return 'video_games';
       case 'other':
       default:
         return 'other_anime';
