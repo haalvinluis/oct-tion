@@ -2,6 +2,14 @@ import crypto from 'crypto';
 import { CharacterRecord, CategoryInfo } from './schema';
 import { DataImporter, ImportReport } from './importer';
 import {
+  RAW_TOP_VILLAIN_DATA,
+  RAW_TOP_HERO_DATA,
+} from './data/indian_movies';
+import {
+  RAW_WEB_SERIES_DATA,
+  RAW_VIDEO_GAMES_DATA,
+} from './data/entertainment';
+import {
   RAW_CRICKET_DATA,
   RAW_NARUTO_DATA,
   RAW_ONE_PIECE_DATA,
@@ -397,6 +405,44 @@ export class CharacterDatabase {
         scoringMethod: 'Cross-Anime Power Rating Scale (Normalized 0-100)',
         provenance: 'Official Anime Databooks & Canon Source Ratings',
       },
+
+      // 7. INDIAN MOVIE CHARACTERS (Kollywood 90s+)
+      {
+        id: 'top_villain',
+        name: 'Top Villain',
+        parentCategoryId: 'indian_movies',
+        targetCount: 100,
+        scoringMethod: 'Kollywood & Indian Cinema Iconic Antagonist Impact Rubric',
+        provenance: 'Kollywood & Pan-Indian Cinema Archives (1990s-Present)',
+      },
+      {
+        id: 'top_hero',
+        name: 'Top Hero',
+        parentCategoryId: 'indian_movies',
+        targetCount: 100,
+        scoringMethod: 'Kollywood & Indian Cinema Iconic Protagonist Impact Rubric',
+        provenance: 'Kollywood & Pan-Indian Cinema Archives (1990s-Present)',
+      },
+
+      // 8. TOP WEB SERIES CHARACTERS
+      {
+        id: 'web_series',
+        name: 'Top Web Series',
+        parentCategoryId: 'web_series',
+        targetCount: 100,
+        scoringMethod: 'Global Streaming Series Character Impact & Combat/Intellect Rubric',
+        provenance: 'Breaking Bad, GoT, BCS, Money Heist, Stranger Things, Squid Game, True Detective, The Boys, Peaky Blinders, Alice in Borderland, HotD, Dark',
+      },
+
+      // 9. TOP GAME CHARACTERS
+      {
+        id: 'video_games',
+        name: 'Top Game Characters',
+        parentCategoryId: 'video_games',
+        targetCount: 100,
+        scoringMethod: 'Iconic Video Game Protagonist & Boss Power Rubric',
+        provenance: 'GTA, RDR, Resident Evil, Witcher, TLOU, GoW, Elden Ring, Uncharted, Tomb Raider, AC, TWD, BioShock, Hitman',
+      },
     ];
 
     list.forEach((c) => this.categoriesMap.set(c.id, c));
@@ -415,6 +461,10 @@ export class CharacterDatabase {
     this.importCategoryData('superheroes', RAW_SUPERHEROES_DATA);
     this.importCategoryData('marvel_avengers', RAW_AVENGERS_DATA);
     this.importCategoryData('other_anime', RAW_OTHER_ANIME_DATA);
+    this.importCategoryData('top_villain', RAW_TOP_VILLAIN_DATA);
+    this.importCategoryData('top_hero', RAW_TOP_HERO_DATA);
+    this.importCategoryData('web_series', RAW_WEB_SERIES_DATA);
+    this.importCategoryData('video_games', RAW_VIDEO_GAMES_DATA);
 
     // 19 New topic datasets
     this.importCategoryData('bleach', RAW_BLEACH_DATA);
@@ -571,7 +621,9 @@ export class CharacterDatabase {
     }
 
     // Step 1: Deduplicate variants/weapons/forms so each character entity appears as exactly ONE canonical version
-    // e.g. "Thor (Stormbreaker)", "Thor (Mjolnir)", "Thor (Rune King)" -> single canonical "Thor"
+    // Preserve (Title) suffix for categories where the franchise/game/anime/movie name should appear beside the character name
+    const cleanCatId = CharacterDatabase.normalizeCategoryId(categoryId);
+    const preserveTitleInName = ['video_games', 'other_anime', 'web_series', 'top_villain', 'top_hero'].includes(cleanCatId);
     const canonicalMap = new Map<string, CharacterRecord>();
     for (const record of rawEligible) {
       const { baseName, cleanDisplayName } = getCanonicalCharacterName(record.displayName);
@@ -579,7 +631,7 @@ export class CharacterDatabase {
       if (!existing || record.powerPoints > existing.powerPoints) {
         canonicalMap.set(baseName, {
           ...record,
-          displayName: cleanDisplayName,
+          displayName: preserveTitleInName ? record.displayName : cleanDisplayName,
         });
       }
     }

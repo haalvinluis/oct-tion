@@ -256,7 +256,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             builder: (_) => LobbyScreen(
                               roomCode: room.roomCode,
                               category: room.category,
-                              itemCount: room.itemCount,
+                              itemCount: 50,
+                              username: 'Player',
                             ),
                           ),
                         );

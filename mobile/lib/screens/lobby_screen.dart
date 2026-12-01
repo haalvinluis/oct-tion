@@ -895,7 +895,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                     MaterialPageRoute(builder: (_) => const RoomQrScannerScreen()),
                                   );
                                   if (scannedCode != null && scannedCode.isNotEmpty && mounted) {
-                                    await SocketService.instance.joinRoom(scannedCode);
+                                    await SocketService.instance.joinRoom(
+                                      roomCode: scannedCode,
+                                      username: widget.username,
+                                    );
                                     if (!mounted) return;
                                     Navigator.pushReplacement(
                                       context,
@@ -904,6 +907,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                           roomCode: scannedCode,
                                           category: widget.category,
                                           itemCount: widget.itemCount,
+                                          username: widget.username,
                                         ),
                                       ),
                                     );
