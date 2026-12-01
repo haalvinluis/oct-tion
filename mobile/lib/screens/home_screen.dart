@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../services/audio_service.dart';
 import '../services/settings_service.dart';
+import '../services/socket_service.dart';
+import 'auction_screen.dart';
+import 'lobby_screen.dart';
 import '../widgets/home_header.dart';
 import '../widgets/powerbid_bottom_nav_bar.dart';
 import 'friends_screen.dart';
@@ -229,6 +232,74 @@ class _HomeScreenState extends State<HomeScreen> {
                 ],
               ),
               const SizedBox(height: 16),
+
+              // Rejoin Room button if player was disconnected from an active room
+              if (SocketService.instance.sessionToken != null &&
+                  SocketService.instance.currentRoomCode != null) ...[
+                GestureDetector(
+                  onTap: () async {
+                    final code = SocketService.instance.currentRoomCode!;
+                    try {
+                      final room = await SocketService.instance.reconnectRoom();
+                      if (!mounted) return;
+                      if (SocketService.instance.auctionNotifier.value != null) {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => AuctionScreen(categoryDisplayName: room.category),
+                          ),
+                        );
+                      } else {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => LobbyScreen(
+                              roomCode: room.roomCode,
+                              category: room.category,
+                              itemCount: room.itemCount,
+                            ),
+                          ),
+                        );
+                      }
+                    } catch (e) {
+                      if (!mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text('Could not rejoin room $code: $e'),
+                          backgroundColor: Colors.redAccent,
+                        ),
+                      );
+                    }
+                  },
+                  child: Container(
+                    width: double.infinity,
+                    margin: const EdgeInsets.only(bottom: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF10B981),
+                      borderRadius: BorderRadius.circular(14),
+                      border: Border.all(color: Colors.white, width: 1.5),
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        const Icon(Icons.refresh_rounded, color: Colors.white, size: 18),
+                        const SizedBox(width: 8),
+                        Text(
+                          'REJOIN ROOM (${SocketService.instance.currentRoomCode})',
+                          style: const TextStyle(
+                            fontFamily: AppTheme.fontFamily,
+                            color: Colors.white,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w900,
+                            letterSpacing: 0.6,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
 
               // Balanced 3D Red CTA Button with smooth elevation
               GestureDetector(

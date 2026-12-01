@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
+import '../widgets/qr_scanner_dialog.dart';
 import '../theme/app_theme.dart';
 import '../models/category_model.dart';
 import '../models/room_model.dart';
@@ -856,6 +857,58 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                 icon: const Icon(Icons.share_rounded, size: 16),
                                 label: const Text('Share Link', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                                 onPressed: () => _showShareInviteLinkSheet(context),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                                icon: const Icon(Icons.qr_code_rounded, size: 16),
+                                label: const Text('Room QR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                                onPressed: () {
+                                  showDialog(
+                                    context: context,
+                                    builder: (_) => RoomQrDialog(roomCode: widget.roomCode),
+                                  );
+                                },
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                style: OutlinedButton.styleFrom(
+                                  padding: const EdgeInsets.symmetric(vertical: 10),
+                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                                ),
+                                icon: const Icon(Icons.qr_code_scanner_rounded, size: 16),
+                                label: const Text('Scan QR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                                onPressed: () async {
+                                  final scannedCode = await Navigator.push<String>(
+                                    context,
+                                    MaterialPageRoute(builder: (_) => const RoomQrScannerScreen()),
+                                  );
+                                  if (scannedCode != null && scannedCode.isNotEmpty && mounted) {
+                                    await SocketService.instance.joinRoom(scannedCode);
+                                    if (!mounted) return;
+                                    Navigator.pushReplacement(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) => LobbyScreen(
+                                          roomCode: scannedCode,
+                                          category: widget.category,
+                                          itemCount: widget.itemCount,
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                },
                               ),
                             ),
                           ],

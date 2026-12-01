@@ -38,28 +38,25 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
   final TextEditingController _serverUrlController = TextEditingController();
   final SettingsService _settings = SettingsService();
 
-  // Part 2: Exactly 7 selectable max players options: 2, 3, 4, 5, 6, 7, 8
-  static const List<int> supportedMaxPlayers = [2, 3, 4, 5, 6, 7, 8];
+  static const List<int> supportedMaxPlayers = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
   int _selectedMaxPlayers = 4;
 
   // Starting Player Budget presets: ₹500, ₹1000, ₹2000, ₹3000, ₹5000, ₹10000
   static const List<int> supportedBudgets = [500, 1000, 2000, 3000, 5000, 10000];
   int _selectedStartingBudget = 1000;
 
-  // Characters quota per player: each player must buy 4, 5, or 6 characters
+  // Characters quota per player: each player can buy 4, 5, 6, 8, or 10 characters
+  static const List<int> supportedCharacterQuotas = [4, 5, 6, 8, 10];
   int _itemsPerPlayer = 4;
-  // Dynamic character pool rotating until all players get their squad:
-  // 4 characters -> 50 pool
-  // 5 characters -> 60 pool
-  // 6 characters -> 70 pool
   int get _selectedItemCount {
+    if (_itemsPerPlayer >= 10) return 100;
+    if (_itemsPerPlayer >= 8) return 90;
     if (_itemsPerPlayer == 6) return 70;
     if (_itemsPerPlayer == 5) return 60;
     return 50;
   }
 
-  // Part 2: Exactly 6 selectable duration options: 10s, 15s, 20s, 30s, 45s, 60s
-  static const List<int> supportedTimerDurations = [10, 15, 20, 30, 45, 60];
+  static const List<int> supportedTimerDurations = [10, 15, 20, 30, 45, 60, 90, 120];
   int _selectedTimerDuration = 15;
 
   bool _isLoading = false;
@@ -933,7 +930,7 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              for (final perPlayer in [4, 5, 6])
+              for (final perPlayer in supportedCharacterQuotas)
                 GestureDetector(
                   onTap: () {
                     setState(() {

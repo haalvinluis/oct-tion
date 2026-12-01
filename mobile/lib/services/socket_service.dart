@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -498,15 +499,33 @@ class SocketService {
     _socket!.emitWithAck(
       'get_match_history',
       {'playerId': playerId, 'limit': limit},
-      ack: (response) {
+      ack: (response) async {
         if (response != null && response['success'] == true && response['matchHistory'] is List) {
           final list = (response['matchHistory'] as List)
               .map((e) => Map<String, dynamic>.from(e as Map))
               .toList();
-          completer.complete(list);
-        } else {
-          completer.complete([]);
+          if (list.isNotEmpty) {
+            try {
+              final prefs = await SharedPreferences.getInstance();
+              await prefs.setString('cached_match_history_${playerId ?? "self"}', jsonEncode(list));
+            } catch (_) {}
+            completer.complete(list);
+            return;
+          }
         }
+        // Fallback to locally cached match history if server returned empty (e.g. after server restart)
+        try {
+          final prefs = await SharedPreferences.getInstance();
+          final cached = prefs.getString('cached_match_history_${playerId ?? "self"}');
+          if (cached != null && cached.isNotEmpty) {
+            final decoded = (jsonDecode(cached) as List)
+                .map((e) => Map<String, dynamic>.from(e as Map))
+                .toList();
+            completer.complete(decoded);
+            return;
+          }
+        } catch (_) {}
+        completer.complete([]);
       },
     );
 

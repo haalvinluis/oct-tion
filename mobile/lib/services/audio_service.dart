@@ -96,25 +96,10 @@ class AudioService with WidgetsBindingObserver {
     }
   }
 
-  /// Play short, premium UI button click sound
+  /// Button touch sound disabled per user preference (keeps optional light haptic feedback)
   void playButtonClick() {
     if (!_isForeground) return;
     final settings = SettingsService();
-    if (!settings.masterSound || !settings.buttonTouchSound || settings.masterVolume <= 0) {
-      return;
-    }
-
-    final now = DateTime.now();
-    final lastPlayed = _lastPlayedMap[SfxType.buttonClick];
-    if (lastPlayed != null && now.difference(lastPlayed).inMilliseconds < 100) {
-      return;
-    }
-    _lastPlayedMap[SfxType.buttonClick] = now;
-
-    try {
-      _soundChannel.invokeMethod('playSound', {'sound': 'click'});
-    } catch (_) {}
-
     if (settings.vibrationEnabled) {
       HapticFeedback.lightImpact();
     }

@@ -656,8 +656,10 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
         color: AppTheme.secondaryBackground,
         border: Border(bottom: BorderSide(color: AppTheme.surfaceBorder, width: 1)),
       ),
-      child: Row(
-        children: [
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
           // Leave Match Button
           InkWell(
             onTap: () async {
@@ -922,6 +924,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
             },
           ),
         ],
+      ),
       ),
     );
   }

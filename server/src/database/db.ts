@@ -70,7 +70,14 @@ export function fisherYatesShuffle<T>(array: T[]): T[] {
  * "Vegeta (Super Saiyan)" -> "Vegeta"
  */
 export function getCanonicalCharacterName(displayName: string): { baseName: string; cleanDisplayName: string } {
-  const trimmed = displayName.trim();
+  let trimmed = displayName.trim();
+
+  // Strip " - Form" or ": Form" suffixes so variations never repeat
+  const dashSplit = trimmed.split(/\s+[-–:]\s+/);
+  if (dashSplit.length > 1 && dashSplit[0].trim().length >= 2) {
+    trimmed = dashSplit[0].trim();
+  }
+
   const parenMatch = trimmed.match(/^([^(]+?)\s*\((.+?)\)$/);
   if (!parenMatch) {
     let base = trimmed.toLowerCase();

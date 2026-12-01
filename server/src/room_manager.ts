@@ -5,7 +5,7 @@ import { RoomStateDTO, GameMode } from './shared/socket_events';
 import { CharacterDatabase } from './database/db';
 import { ProfileManager } from './database/profile_manager';
 
-export const SUPPORTED_TIMER_DURATIONS = [5, 10, 15, 20, 30, 45, 60] as const;
+export const SUPPORTED_TIMER_DURATIONS = [5, 10, 15, 20, 30, 45, 60, 90, 120] as const;
 export type SupportedTimerDuration = (typeof SUPPORTED_TIMER_DURATIONS)[number];
 export const DEFAULT_TIMER_DURATION: SupportedTimerDuration = 15;
 
@@ -13,7 +13,7 @@ export const SUPPORTED_ITEM_COUNTS = [4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 
 export type SupportedItemCount = number;
 export const DEFAULT_ITEM_COUNT: number = 8;
 
-export const SUPPORTED_MAX_PLAYERS = [2, 3, 4, 5, 6, 7, 8] as const;
+export const SUPPORTED_MAX_PLAYERS = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] as const;
 export type SupportedMaxPlayers = (typeof SUPPORTED_MAX_PLAYERS)[number];
 export const DEFAULT_MAX_PLAYERS: SupportedMaxPlayers = 8;
 
