@@ -630,8 +630,29 @@ export class AuctionEngine {
 
   public updatePlayers(updatedPlayersList: PlayerDTO[]): void {
     const newPlayerMap = new Map<string, InternalPlayer>();
+    const existingBySession = new Map<string, InternalPlayer>();
+    for (const existingPlayer of this.players.values()) {
+      if (existingPlayer.sessionToken) {
+        existingBySession.set(existingPlayer.sessionToken, existingPlayer);
+      }
+    }
+
     updatedPlayersList.forEach((p) => {
-      const existing = this.players.get(p.id);
+      const existing =
+        this.players.get(p.id) ||
+        (p.sessionToken ? existingBySession.get(p.sessionToken) : undefined);
+
+      // Migrate active auction references if the player reconnected with a new socket ID
+      if (existing && existing.id !== p.id) {
+        if (this.leadingBidderId === existing.id) {
+          this.leadingBidderId = p.id;
+        }
+        if (this.passedPlayerIds.has(existing.id)) {
+          this.passedPlayerIds.delete(existing.id);
+          this.passedPlayerIds.add(p.id);
+        }
+      }
+
       newPlayerMap.set(p.id, {
         ...p,
         budget: existing ? existing.budget : p.budget,

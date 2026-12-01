@@ -585,10 +585,10 @@ export class CharacterDatabase {
     // Filter candidate pool to top prominent pool
     let candidatePool: CharacterRecord[];
     if (deduplicated.length > count) {
-      // Ensure at least 30 top prominent characters (or full category if smaller) so match variety is rich while strictly keeping iconic stars
+      // Ensure at least 20 top prominent characters (or full category if smaller) so match variety is rich while strictly keeping iconic familiar stars
       const prominentPoolSize = Math.min(
         deduplicated.length,
-        Math.max(count, Math.min(deduplicated.length, Math.max(30, Math.ceil(count * 1.6))))
+        Math.max(count, Math.min(deduplicated.length, Math.max(20, Math.ceil(count * 1.5))))
       );
       candidatePool = sortedByProminence.slice(0, prominentPoolSize);
     } else {

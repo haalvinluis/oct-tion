@@ -426,6 +426,24 @@ class _FriendsScreenState extends State<FriendsScreen>
                               ),
                             ),
                             const SizedBox(width: 8),
+                            Container(
+                              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                              decoration: BoxDecoration(
+                                color: friend.isOnline
+                                    ? AppTheme.success.withValues(alpha: 0.15)
+                                    : AppTheme.textSecondary.withValues(alpha: 0.12),
+                                borderRadius: BorderRadius.circular(6),
+                              ),
+                              child: Text(
+                                friend.isOnline ? 'Online' : 'Offline',
+                                style: TextStyle(
+                                  color: friend.isOnline ? AppTheme.success : AppTheme.textSecondary,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 6),
                             if (friend.currentRoomCode != null)
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),

@@ -50,7 +50,7 @@ describe('Multiplayer Stabilization & Security Hardening Tests', function () {
     const guestId = 'pb_guest_1413fb9ba761a000';
     const profile = profileManager.getOrCreateProfile(guestId);
 
-    expect(profile.username).to.match(/^Guest_[A-Z0-9]{4}$/);
+    expect(profile.username).to.match(/^Guest_\d{2,}$/);
     expect(profile.username).to.not.include('pbgues');
     expect(profile.username).to.not.equal('Player1');
   });

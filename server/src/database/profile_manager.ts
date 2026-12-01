@@ -429,12 +429,16 @@ export class ProfileManager {
     let username = requestedUsername ? requestedUsername.trim() : '';
     if (!username || !this.isUsernameAvailable(username, playerId)) {
       if (playerId.startsWith('pb_guest_') && !requestedUsername) {
-        const cleanSub = playerId.replace('pb_guest_', '').replace(/[^a-zA-Z0-9]/g, '').toUpperCase();
-        const suffix = cleanSub.length >= 4 ? cleanSub.substring(cleanSub.length - 4) : '1001';
-        let candidate = `Guest_${suffix}`;
-        let count = 1;
+        let guestIndex = 1;
+        for (const existingProfile of this.profilesMap.values()) {
+          if (this.isGuestProfileId(existingProfile.id)) {
+            guestIndex++;
+          }
+        }
+        let candidate = `Guest_${String(guestIndex).padStart(2, '0')}`;
         while (this.usernameToIdMap.has(candidate.toLowerCase())) {
-          candidate = `Guest_${suffix}_${count++}`;
+          guestIndex++;
+          candidate = `Guest_${String(guestIndex).padStart(2, '0')}`;
         }
         username = candidate;
       } else {
