@@ -120,26 +120,7 @@ class _RoomQrScannerScreenState extends State<RoomQrScannerScreen> {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
       ),
-      body: _checkingPermission
-          ? const Center(child: CircularProgressIndicator())
-          : !_hasPermission
-              ? Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      const Text(
-                        'Camera permission is required to scan QR codes.',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      const SizedBox(height: 12),
-                      ElevatedButton(
-                        onPressed: _requestCamera,
-                        child: const Text('Grant Camera Permission'),
-                      ),
-                    ],
-                  ),
-                )
-              : MobileScanner(
+      body: MobileScanner(
         onDetect: (capture) {
           if (_handled) return;
           for (final barcode in capture.barcodes) {
