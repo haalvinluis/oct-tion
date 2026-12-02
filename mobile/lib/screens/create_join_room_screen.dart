@@ -1170,6 +1170,30 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
                   fillColor: AppTheme.deepBlackBurgundy,
                 ),
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: AppTheme.trueChampagneGold,
+                  side: const BorderSide(color: AppTheme.trueChampagneGold),
+                  padding: const EdgeInsets.symmetric(vertical: 12),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                ),
+                icon: const Icon(Icons.qr_code_scanner_rounded, size: 20),
+                label: const Text(
+                  'SCAN ROOM QR CODE',
+                  style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.8),
+                ),
+                onPressed: () async {
+                  final scannedCode = await Navigator.push<String>(
+                    context,
+                    MaterialPageRoute(builder: (_) => const RoomQrScannerScreen()),
+                  );
+                  if (scannedCode != null && scannedCode.isNotEmpty && mounted) {
+                    _roomCodeController.text = scannedCode;
+                    _handleJoinRoom();
+                  }
+                },
+              ),
               const SizedBox(height: 16),
               CustomButton(
                 label: 'Join Online Room',

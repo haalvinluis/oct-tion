@@ -862,60 +862,22 @@ class _LobbyScreenState extends State<LobbyScreen> {
                           ],
                         ),
                         const SizedBox(height: 8),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(vertical: 10),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                ),
-                                icon: const Icon(Icons.qr_code_rounded, size: 16),
-                                label: const Text('Room QR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (_) => RoomQrDialog(roomCode: widget.roomCode),
-                                  );
-                                },
-                              ),
+                        SizedBox(
+                          width: double.infinity,
+                          child: OutlinedButton.icon(
+                            style: OutlinedButton.styleFrom(
+                              padding: const EdgeInsets.symmetric(vertical: 10),
+                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: OutlinedButton.icon(
-                                style: OutlinedButton.styleFrom(
-                                  padding: const EdgeInsets.symmetric(vertical: 10),
-                                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-                                ),
-                                icon: const Icon(Icons.qr_code_scanner_rounded, size: 16),
-                                label: const Text('Scan QR', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
-                                onPressed: () async {
-                                  final scannedCode = await Navigator.push<String>(
-                                    context,
-                                    MaterialPageRoute(builder: (_) => const RoomQrScannerScreen()),
-                                  );
-                                  if (scannedCode != null && scannedCode.isNotEmpty && mounted) {
-                                    await SocketService.instance.joinRoom(
-                                      roomCode: scannedCode,
-                                      username: widget.username,
-                                    );
-                                    if (!mounted) return;
-                                    Navigator.pushReplacement(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => LobbyScreen(
-                                          roomCode: scannedCode,
-                                          category: widget.category,
-                                          itemCount: widget.itemCount,
-                                          username: widget.username,
-                                        ),
-                                      ),
-                                    );
-                                  }
-                                },
-                              ),
-                            ),
-                          ],
+                            icon: const Icon(Icons.qr_code_rounded, size: 16),
+                            label: const Text('Show Room QR Code', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                            onPressed: () {
+                              showDialog(
+                                context: context,
+                                builder: (_) => RoomQrDialog(roomCode: widget.roomCode),
+                              );
+                            },
+                          ),
                         ),
                         if (isHost) ...[
                           const SizedBox(height: 8),
