@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'home_screen.dart';
@@ -16,7 +17,18 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
   Future<void> _handleGoogleSignIn() async {
     setState(() => _isLoading = true);
     try {
-      final res = await AuthService.instance.signInWithGoogle();
+      final account = await GoogleSignIn.instance.authenticate();
+      final auth = account.authentication;
+      final idToken = auth.idToken;
+      if (idToken == null || idToken.isEmpty) {
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Could not get Google ID token.'), backgroundColor: Colors.redAccent),
+          );
+        }
+        return;
+      }
+      final res = await AuthService.instance.loginGoogle(idToken: idToken);
       if (!mounted) return;
       if (res['success'] == true) {
         Navigator.pushAndRemoveUntil(
@@ -46,7 +58,7 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
   Future<void> _handleGuestPlay() async {
     setState(() => _isLoading = true);
     try {
-      await AuthService.instance.ensureGuestSession();
+      await AuthService.instance.init();
       if (!mounted) return;
       Navigator.pushAndRemoveUntil(
         context,
@@ -108,12 +120,12 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
                 setState(() => _isLoading = true);
                 try {
                   final res = isRegister
-                      ? await AuthService.instance.registerWithEmail(
+                      ? await AuthService.instance.register(
                           email: email,
                           password: pass,
                           username: userCtrl.text.trim(),
                         )
-                      : await AuthService.instance.loginWithEmail(email: email, password: pass);
+                      : await AuthService.instance.login(email: email, password: pass);
                   if (!mounted) return;
                   if (res['success'] == true) {
                     Navigator.pushAndRemoveUntil(
