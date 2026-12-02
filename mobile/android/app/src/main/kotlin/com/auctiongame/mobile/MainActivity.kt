@@ -65,6 +65,22 @@ class MainActivity : FlutterActivity() {
                     requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
                     result.success(true)
                 }
+                "requestCameraPermission" -> {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        result.success(true)
+                    } else {
+                        pendingPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            MIC_PERMISSION_REQUEST_CODE
+                        )
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -95,6 +111,22 @@ class MainActivity : FlutterActivity() {
                         )
                     }
                 }
+                "requestCameraPermission" -> {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        result.success(true)
+                    } else {
+                        pendingPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            MIC_PERMISSION_REQUEST_CODE
+                        )
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -110,6 +142,22 @@ class MainActivity : FlutterActivity() {
                 "stopAllSound" -> {
                     stopAllSfx()
                     result.success(true)
+                }
+                "requestCameraPermission" -> {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        result.success(true)
+                    } else {
+                        pendingPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            MIC_PERMISSION_REQUEST_CODE
+                        )
+                    }
                 }
                 else -> result.notImplemented()
             }
@@ -140,6 +188,22 @@ class MainActivity : FlutterActivity() {
                     stopAllVoice()
                     result.success(true)
                 }
+                "requestCameraPermission" -> {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        result.success(true)
+                    } else {
+                        pendingPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            MIC_PERMISSION_REQUEST_CODE
+                        )
+                    }
+                }
                 else -> result.notImplemented()
             }
         }
@@ -152,6 +216,22 @@ class MainActivity : FlutterActivity() {
                 "getInitialLink" -> {
                     val link = intent?.dataString
                     result.success(link)
+                }
+                "requestCameraPermission" -> {
+                    val granted = ContextCompat.checkSelfPermission(
+                        this,
+                        Manifest.permission.CAMERA
+                    ) == PackageManager.PERMISSION_GRANTED
+                    if (granted) {
+                        result.success(true)
+                    } else {
+                        pendingPermissionResult = result
+                        ActivityCompat.requestPermissions(
+                            this,
+                            arrayOf(Manifest.permission.CAMERA),
+                            MIC_PERMISSION_REQUEST_CODE
+                        )
+                    }
                 }
                 else -> result.notImplemented()
             }

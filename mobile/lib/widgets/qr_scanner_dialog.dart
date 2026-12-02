@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import '../theme/app_theme.dart';
@@ -69,7 +70,35 @@ class RoomQrScannerScreen extends StatefulWidget {
 }
 
 class _RoomQrScannerScreenState extends State<RoomQrScannerScreen> {
+  static const MethodChannel _permChannel = MethodChannel('com.auctiongame.mobile/permissions');
   bool _handled = false;
+  bool _hasPermission = false;
+  bool _checkingPermission = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _requestCamera();
+  }
+
+  Future<void> _requestCamera() async {
+    try {
+      final granted = await _permChannel.invokeMethod<bool>('requestCameraPermission') ?? false;
+      if (mounted) {
+        setState(() {
+          _hasPermission = granted;
+          _checkingPermission = false;
+        });
+      }
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _hasPermission = false;
+          _checkingPermission = false;
+        });
+      }
+    }
+  }
 
   String? _extractRoomCode(String raw) {
     final trimmed = raw.trim();
@@ -91,7 +120,26 @@ class _RoomQrScannerScreenState extends State<RoomQrScannerScreen> {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
       ),
-      body: MobileScanner(
+      body: _checkingPermission
+          ? const Center(child: CircularProgressIndicator())
+          : !_hasPermission
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Text(
+                        'Camera permission is required to scan QR codes.',
+                        style: TextStyle(color: Colors.white),
+                      ),
+                      const SizedBox(height: 12),
+                      ElevatedButton(
+                        onPressed: _requestCamera,
+                        child: const Text('Grant Camera Permission'),
+                      ),
+                    ],
+                  ),
+                )
+              : MobileScanner(
         onDetect: (capture) {
           if (_handled) return;
           for (final barcode in capture.barcodes) {
