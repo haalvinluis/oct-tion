@@ -425,7 +425,7 @@ class SocketService {
         'username': effectiveUsername,
       },
       ack: (response) async {
-        final cacheKey = 'cached_player_profile_${effectiveId ?? "self"}';
+        final cacheKey = 'cached_player_profile_${playerId ?? publicPlayerId ?? username ?? "other"}';
         if (response != null && response['success'] == true && response['profile'] != null) {
           final prof = Map<String, dynamic>.from(response['profile'] as Map);
           try {
@@ -476,7 +476,7 @@ class SocketService {
         if (publicPlayerId != null && publicPlayerId.isNotEmpty) 'publicPlayerId': publicPlayerId,
       },
       ack: (response) async {
-        final cacheKey = 'cached_player_profile_${effectiveId ?? "self"}';
+        final cacheKey = 'cached_player_profile_${playerId ?? publicPlayerId ?? username ?? "other"}';
         if (response != null && response['success'] == true && response['profile'] != null) {
           final prof = Map<String, dynamic>.from(response['profile'] as Map);
           try {

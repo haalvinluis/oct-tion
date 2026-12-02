@@ -1665,10 +1665,11 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           // Increment Selectors (+₹25, +₹50, +₹100, +₹250)
           Row(
             children: [25, 50, 100, 250].map((inc) {
-              final isDisabled = (inc == 25 && currentBid >= 500);
+              final curBid = state?.currentHighestBid ?? 0;
+              final isDisabled = (inc == 25 && curBid >= 500);
               final isSelected = !isDisabled &&
                   (_selectedBidIncrement == inc ||
-                      (_selectedBidIncrement == 25 && currentBid >= 500 && inc == 50));
+                      (_selectedBidIncrement == 25 && curBid >= 500 && inc == 50));
               return Expanded(
                 child: GestureDetector(
                   onTap: isDisabled
@@ -1795,7 +1796,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           SizedBox(
             height: 44,
             child: OutlinedButton(
-              onPressed: (!isBiddingOpen || hasPassed || isLeading || isSquadFull || _isActionBusy)
+              onPressed: (!isBiddingOpen || hasPassed || isLeading || quotaReached || _isActionBusy)
                   ? null
                   : _passItem,
               style: OutlinedButton.styleFrom(
@@ -1813,7 +1814,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ),
               child: Center(
                 child: Text(
-                  isSquadFull ? 'SQUAD FULL' : (hasPassed ? 'PASSED THIS ROUND' : 'PASS ROUND'),
+                  quotaReached ? 'SQUAD FULL' : (hasPassed ? 'PASSED THIS ROUND' : 'PASS ROUND'),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
