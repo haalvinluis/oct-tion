@@ -970,7 +970,22 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                   physics: const BouncingScrollPhysics(),
                   itemCount: players.length,
                   itemBuilder: (context, index) {
+                    const playerColors = [
+                      Color(0xFF3B82F6), // Blue
+                      Color(0xFF10B981), // Emerald
+                      Color(0xFFF59E0B), // Amber
+                      Color(0xFFEF4444), // Red
+                      Color(0xFF8B5CF6), // Purple
+                      Color(0xFFEC4899), // Pink
+                      Color(0xFF06B6D4), // Cyan
+                      Color(0xFFF97316), // Orange
+                      Color(0xFF6366F1), // Indigo
+                      Color(0xFF14B8A6), // Teal
+                      Color(0xFF84CC16), // Lime
+                      Color(0xFFF43F5E), // Rose
+                    ];
                     final p = players[index];
+                    final playerColor = playerColors[index % playerColors.length];
                     final isMe = (sessionToken != null && p.sessionToken == sessionToken) || p.id == currentSocketId;
                     final isLeadingThisPlayer = state?.leadingBidderId == p.id;
                     final hasPassedThisPlayer = state?.passedPlayerIds.contains(p.id) == true;
@@ -987,16 +1002,14 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
                         decoration: BoxDecoration(
                           color: isLeadingThisPlayer
-                              ? AppTheme.selectedCard
-                              : (isMe ? AppTheme.mainBackground : AppTheme.cardBackground),
+                              ? playerColor.withValues(alpha: 0.22)
+                              : playerColor.withValues(alpha: 0.08),
                           borderRadius: BorderRadius.circular(10),
                           border: Border.all(
                             color: isSpeaking
                                 ? const Color(0xFFEF4444)
-                                : (isLeadingThisPlayer
-                                    ? AppTheme.champagneGold
-                                    : (isMe ? AppTheme.goldBorder : AppTheme.surfaceBorder)),
-                            width: isSpeaking ? 2.0 : (isLeadingThisPlayer ? 1.5 : 0.8),
+                                : playerColor,
+                            width: isSpeaking ? 2.2 : (isLeadingThisPlayer ? 2.0 : 1.3),
                           ),
                           boxShadow: isSpeaking
                               ? [
