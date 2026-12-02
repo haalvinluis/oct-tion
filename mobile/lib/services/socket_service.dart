@@ -687,6 +687,7 @@ class SocketService {
         'maxPlayers': maxPlayers,
         'startingBudget': startingBudget,
         'charactersPerPlayer': charactersPerPlayer,
+        'matchDurationMinutes': ?matchDurationMinutes,
       },
       ack: (response) {
         if (response != null && response['success'] == true) {
