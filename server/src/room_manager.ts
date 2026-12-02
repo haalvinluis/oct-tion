@@ -188,6 +188,10 @@ export class RoomManager {
       players: [hostPlayer],
       startingBudget: resolvedStartingBudget,
       charactersPerPlayer: resolvedCharactersPerPlayer,
+      matchDurationMinutes:
+        matchDurationMinutes !== undefined && matchDurationMinutes !== null && Number(matchDurationMinutes) > 0
+          ? Number(matchDurationMinutes)
+          : undefined,
     };
 
     this.rooms.set(roomCode, roomState);
