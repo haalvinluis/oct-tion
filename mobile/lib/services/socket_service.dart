@@ -424,10 +424,37 @@ class SocketService {
         'playerId': effectiveId,
         'username': effectiveUsername,
       },
-      ack: (response) {
+      ack: (response) async {
+        final cacheKey = 'cached_player_profile_${effectiveId ?? "self"}';
         if (response != null && response['success'] == true && response['profile'] != null) {
-          completer.complete(Map<String, dynamic>.from(response['profile'] as Map));
+          final prof = Map<String, dynamic>.from(response['profile'] as Map);
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            final serverPlayed = (prof['matchesPlayed'] as num?)?.toInt() ?? 0;
+            if (serverPlayed > 0) {
+              await prefs.setString(cacheKey, jsonEncode(prof));
+            } else {
+              final cachedStr = prefs.getString(cacheKey);
+              if (cachedStr != null && cachedStr.isNotEmpty) {
+                final cached = Map<String, dynamic>.from(jsonDecode(cachedStr) as Map);
+                if (((cached['matchesPlayed'] as num?)?.toInt() ?? 0) > 0) {
+                  for (final k in ['matchesPlayed', 'matchesWon', 'matchesTied', 'totalCharactersPurchased', 'winStreak', 'bestWinStreak', 'winRate']) {
+                    if (cached[k] != null) prof[k] = cached[k];
+                  }
+                }
+              }
+            }
+          } catch (_) {}
+          completer.complete(prof);
         } else {
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            final cachedStr = prefs.getString(cacheKey);
+            if (cachedStr != null && cachedStr.isNotEmpty) {
+              completer.complete(Map<String, dynamic>.from(jsonDecode(cachedStr) as Map));
+              return;
+            }
+          } catch (_) {}
           completer.complete(null);
         }
       },
@@ -448,10 +475,37 @@ class SocketService {
         if (username != null && username.isNotEmpty) 'username': username,
         if (publicPlayerId != null && publicPlayerId.isNotEmpty) 'publicPlayerId': publicPlayerId,
       },
-      ack: (response) {
+      ack: (response) async {
+        final cacheKey = 'cached_player_profile_${effectiveId ?? "self"}';
         if (response != null && response['success'] == true && response['profile'] != null) {
-          completer.complete(Map<String, dynamic>.from(response['profile'] as Map));
+          final prof = Map<String, dynamic>.from(response['profile'] as Map);
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            final serverPlayed = (prof['matchesPlayed'] as num?)?.toInt() ?? 0;
+            if (serverPlayed > 0) {
+              await prefs.setString(cacheKey, jsonEncode(prof));
+            } else {
+              final cachedStr = prefs.getString(cacheKey);
+              if (cachedStr != null && cachedStr.isNotEmpty) {
+                final cached = Map<String, dynamic>.from(jsonDecode(cachedStr) as Map);
+                if (((cached['matchesPlayed'] as num?)?.toInt() ?? 0) > 0) {
+                  for (final k in ['matchesPlayed', 'matchesWon', 'matchesTied', 'totalCharactersPurchased', 'winStreak', 'bestWinStreak', 'winRate']) {
+                    if (cached[k] != null) prof[k] = cached[k];
+                  }
+                }
+              }
+            }
+          } catch (_) {}
+          completer.complete(prof);
         } else {
+          try {
+            final prefs = await SharedPreferences.getInstance();
+            final cachedStr = prefs.getString(cacheKey);
+            if (cachedStr != null && cachedStr.isNotEmpty) {
+              completer.complete(Map<String, dynamic>.from(jsonDecode(cachedStr) as Map));
+              return;
+            }
+          } catch (_) {}
           completer.complete(null);
         }
       },

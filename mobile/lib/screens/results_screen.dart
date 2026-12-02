@@ -333,12 +333,16 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                         return Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
-                                            Text(
-                                              parts.baseName,
-                                              style: TextStyle(
-                                                color: AppTheme.textPrimary,
-                                                fontSize: 12,
-                                                fontWeight: FontWeight.w700,
+                                            Flexible(
+                                              child: Text(
+                                                parts.baseName,
+                                                maxLines: 1,
+                                                overflow: TextOverflow.ellipsis,
+                                                style: TextStyle(
+                                                  color: AppTheme.textPrimary,
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w700,
+                                                ),
                                               ),
                                             ),
                                             if (parts.flag != null) ...[
@@ -399,6 +403,19 @@ class _ResultsScreenState extends State<ResultsScreen> {
                 ),
               ),
               const SizedBox(height: 16),
+
+              // Back to Lobby Button (continue playing in same room)
+              if (SocketService.instance.currentRoomCode != null) ...[
+                CustomButton(
+                  label: 'Back to Lobby (${SocketService.instance.currentRoomCode})',
+                  icon: Icons.replay_rounded,
+                  type: ButtonType.secondary,
+                  onPressed: () {
+                    Navigator.pop(context);
+                  },
+                ),
+                const SizedBox(height: 10),
+              ],
 
               // Return Home Button
               CustomButton(

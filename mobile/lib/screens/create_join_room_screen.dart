@@ -5,6 +5,7 @@ import '../services/auth_service.dart';
 import '../services/settings_service.dart';
 import '../models/category_model.dart';
 import '../widgets/custom_button.dart';
+import '../widgets/qr_scanner_dialog.dart';
 import '../widgets/section_header.dart';
 import '../widgets/room_preview_dialog.dart';
 import 'lobby_screen.dart';

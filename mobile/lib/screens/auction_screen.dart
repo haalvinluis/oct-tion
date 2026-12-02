@@ -1665,28 +1665,35 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           // Increment Selectors (+₹25, +₹50, +₹100, +₹250)
           Row(
             children: [25, 50, 100, 250].map((inc) {
-              final isSelected = _selectedBidIncrement == inc;
+              final isDisabled = (inc == 25 && currentBid >= 500);
+              final isSelected = !isDisabled &&
+                  (_selectedBidIncrement == inc ||
+                      (_selectedBidIncrement == 25 && currentBid >= 500 && inc == 50));
               return Expanded(
                 child: GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      _selectedBidIncrement = inc;
-                    });
-                  },
-                  child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    padding: const EdgeInsets.symmetric(vertical: 7),
-                    decoration: BoxDecoration(
-                      color: isSelected ? AppTheme.selectedCard : AppTheme.secondaryBackground,
-                      borderRadius: BorderRadius.circular(8),
-                      border: Border.all(
-                        color: isSelected ? AppTheme.champagneGold : AppTheme.surfaceBorder,
-                        width: isSelected ? 1.6 : 1,
+                  onTap: isDisabled
+                      ? null
+                      : () {
+                          setState(() {
+                            _selectedBidIncrement = inc;
+                          });
+                        },
+                  child: Opacity(
+                    opacity: isDisabled ? 0.35 : 1.0,
+                    child: Container(
+                      margin: const EdgeInsets.symmetric(horizontal: 3),
+                      padding: const EdgeInsets.symmetric(vertical: 7),
+                      decoration: BoxDecoration(
+                        color: isSelected ? AppTheme.selectedCard : AppTheme.secondaryBackground,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: isSelected ? AppTheme.champagneGold : AppTheme.surfaceBorder,
+                          width: isSelected ? 1.6 : 1,
+                        ),
                       ),
-                    ),
-                    child: Center(
-                      child: Text(
-                        '+₹$inc',
+                      child: Center(
+                        child: Text(
+                          '+₹$inc',
                         style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.bold,
@@ -1694,6 +1701,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                         ),
                       ),
                     ),
+                ),
                   ),
                 ),
               );
@@ -1787,7 +1795,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           SizedBox(
             height: 44,
             child: OutlinedButton(
-              onPressed: (!isBiddingOpen || hasPassed || isLeading || _isActionBusy)
+              onPressed: (!isBiddingOpen || hasPassed || isLeading || isSquadFull || _isActionBusy)
                   ? null
                   : _passItem,
               style: OutlinedButton.styleFrom(
@@ -1805,7 +1813,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ),
               child: Center(
                 child: Text(
-                  hasPassed ? 'PASSED THIS ROUND' : 'PASS ROUND',
+                  isSquadFull ? 'SQUAD FULL' : (hasPassed ? 'PASSED THIS ROUND' : 'PASS ROUND'),
                   style: TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.bold,
