@@ -635,6 +635,8 @@ export class ProfileManager {
       if (unlockedList.length > 0) {
         newlyUnlockedMap[profile.id] = unlockedList;
       }
+
+      this.saveProfileToDatabase(profile);
     }
 
     // Award virtual coins idempotently for completed match
