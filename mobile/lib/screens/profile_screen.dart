@@ -12,6 +12,7 @@ import '../widgets/avatar_selection_sheet.dart';
 import '../widgets/powerbid_bottom_nav_bar.dart';
 import 'match_history_screen.dart';
 import 'settings_screen.dart';
+import 'welcome_auth_screen.dart';
 import '../widgets/legal_links_footer.dart';
 import '../widgets/age_verification_dialog.dart';
 
@@ -1386,12 +1387,10 @@ class _AuthModalWidgetState extends State<_AuthModalWidget> {
     setState(() => _isLoading = true);
     await AuthService.instance.logout();
     if (mounted) {
-      Navigator.pop(context);
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Logged out. Reverted to guest session.'),
-          backgroundColor: AppTheme.blueAccent,
-        ),
+      Navigator.pushAndRemoveUntil(
+        context,
+        MaterialPageRoute(builder: (_) => const WelcomeAuthScreen()),
+        (route) => false,
       );
     }
   }

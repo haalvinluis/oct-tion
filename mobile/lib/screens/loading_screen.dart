@@ -8,6 +8,8 @@ import '../services/provider_auth_service.dart';
 import '../services/socket_service.dart';
 import '../services/settings_service.dart';
 import 'home_screen.dart';
+import 'welcome_auth_screen.dart';
+import '../services/auth_service.dart';
 
 class LoadingScreen extends StatefulWidget {
   const LoadingScreen({super.key});
@@ -109,7 +111,10 @@ class _LoadingScreenState extends State<LoadingScreen> with SingleTickerProvider
     _hasNavigated = true;
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        pageBuilder: (context, animation, secondaryAnimation) => const HomeScreen(),
+        pageBuilder: (context, animation, secondaryAnimation) =>
+            (AuthService.instance.sessionToken != null && AuthService.instance.sessionToken!.isNotEmpty)
+                ? const HomeScreen()
+                : const WelcomeAuthScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(
             opacity: CurvedAnimation(parent: animation, curve: Curves.easeOut),
