@@ -923,6 +923,11 @@ class SocketService {
           completer.complete(room);
         } else {
           final err = data?['error'] ?? 'Reconnection failed.';
+          if (err.toString().toLowerCase().contains('not found') ||
+              err.toString().toLowerCase().contains('expired')) {
+            _sessionToken = null;
+            currentRoomNotifier.value = null;
+          }
           completer.completeError(Exception(err));
         }
       },
