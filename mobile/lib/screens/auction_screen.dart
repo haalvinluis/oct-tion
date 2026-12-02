@@ -1665,7 +1665,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           // Increment Selectors (+₹25, +₹50, +₹100, +₹250)
           Row(
             children: [25, 50, 100, 250].map((inc) {
-              final curBid = SocketService.instance.auctionNotifier.value?.currentHighestBid ?? 0;
+              final curBid = SocketService.instance.auctionNotifier.value?.currentBid ?? 0;
               final isDisabled = (inc == 25 && curBid >= 500);
               final isSelected = !isDisabled &&
                   (_selectedBidIncrement == inc ||
