@@ -144,7 +144,7 @@ class SocketService {
                 AuthService.instance.currentUsername!.trim().isNotEmpty &&
                 !AuthService.instance.currentUsername!.startsWith('Guest_') &&
                 !AuthService.instance.currentUsername!.startsWith('Player_');
-            if (!isGeneric && uname.isNotEmpty) {
+            if (!isGeneric && uname.isNotEmpty && !hasLocalCustom) {
               AuthService.instance.setUsername(uname);
             } else if (hasLocalCustom) {
               updateUsername(AuthService.instance.currentUsername!.trim());

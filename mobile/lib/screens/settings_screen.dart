@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import '../services/settings_service.dart';
 import '../services/audio_service.dart';
 import '../services/policy_service.dart';
+import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
+import 'welcome_auth_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -382,6 +384,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
                 ],
               ),
+            ),
+          ),
+          const SizedBox(height: 20),
+          SizedBox(
+            width: double.infinity,
+            height: 50,
+            child: OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(
+                foregroundColor: Colors.redAccent,
+                side: const BorderSide(color: Colors.redAccent, width: 1.5),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+              ),
+              icon: const Icon(Icons.logout_rounded),
+              label: const Text(
+                'LOG OUT / SWITCH ACCOUNT',
+                style: TextStyle(fontWeight: FontWeight.bold, letterSpacing: 0.8),
+              ),
+              onPressed: () async {
+                await AuthService.instance.logout();
+                if (!mounted) return;
+                Navigator.pushAndRemoveUntil(
+                  context,
+                  MaterialPageRoute(builder: (_) => const WelcomeAuthScreen()),
+                  (route) => false,
+                );
+              },
             ),
           ),
           const SizedBox(height: 32),
