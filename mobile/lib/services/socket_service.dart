@@ -561,7 +561,25 @@ class SocketService {
           if (list.isNotEmpty) {
             try {
               final prefs = await SharedPreferences.getInstance();
-              await prefs.setString('cached_match_history_${playerId ?? "self"}', jsonEncode(list));
+              final cacheKey = 'cached_match_history_${playerId ?? "self"}';
+              final existingStr = prefs.getString(cacheKey);
+              final merged = <String, Map<String, dynamic>>{};
+              for (final m in list) {
+                final id = m['matchId']?.toString() ?? m.hashCode.toString();
+                merged[id] = m;
+              }
+              if (existingStr != null && existingStr.isNotEmpty) {
+                final existingList = (jsonDecode(existingStr) as List)
+                    .map((e) => Map<String, dynamic>.from(e as Map));
+                for (final m in existingList) {
+                  final id = m['matchId']?.toString() ?? m.hashCode.toString();
+                  merged.putIfAbsent(id, () => m);
+                }
+              }
+              final mergedList = merged.values.toList();
+              await prefs.setString(cacheKey, jsonEncode(mergedList));
+              completer.complete(mergedList);
+              return;
             } catch (_) {}
             completer.complete(list);
             return;
