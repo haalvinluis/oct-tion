@@ -1534,17 +1534,41 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           ),
           const Spacer(),
 
-          // Highest Bid & Leading Bidder Hero Container
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: isLeading ? AppTheme.selectedCard : AppTheme.mainBackground,
-              borderRadius: BorderRadius.circular(14),
-              border: Border.all(
-                color: isLeading ? AppTheme.champagneGold : AppTheme.surfaceBorder,
-                width: isLeading ? 1.6 : 1,
-              ),
-            ),
+          // Highest Bid & Leading Bidder Hero Container (color-coded to leading bidder)
+          Builder(
+            builder: (context) {
+              const playerColors = [
+                Color(0xFF3B82F6), // Blue
+                Color(0xFF10B981), // Emerald
+                Color(0xFFF59E0B), // Amber
+                Color(0xFFEF4444), // Red
+                Color(0xFF8B5CF6), // Purple
+                Color(0xFFEC4899), // Pink
+                Color(0xFF06B6D4), // Cyan
+                Color(0xFFF97316), // Orange
+                Color(0xFF6366F1), // Indigo
+                Color(0xFF14B8A6), // Teal
+                Color(0xFF84CC16), // Lime
+                Color(0xFFF43F5E), // Rose
+              ];
+              final leadingIdx = (state?.leadingBidderId != null)
+                  ? (state?.players.indexWhere((p) => p.id == state.leadingBidderId) ?? -1)
+                  : -1;
+              final Color? leadingColor =
+                  leadingIdx >= 0 ? playerColors[leadingIdx % playerColors.length] : null;
+
+              return Container(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                decoration: BoxDecoration(
+                  color: leadingColor != null
+                      ? leadingColor.withValues(alpha: 0.14)
+                      : AppTheme.mainBackground,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(
+                    color: leadingColor ?? AppTheme.surfaceBorder,
+                    width: leadingColor != null ? 2.0 : 1,
+                  ),
+                ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -1603,6 +1627,8 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                 ),
               ],
             ),
+              );
+            },
           ),
         ],
       ),
