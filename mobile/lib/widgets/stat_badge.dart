@@ -42,10 +42,6 @@ class StatBadge extends StatelessWidget {
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (icon != null) ...[
-                Icon(icon, size: 15, color: activeColor),
-                const SizedBox(width: 5),
-              ],
               Flexible(
                 child: Text(
                   label.toUpperCase(),
