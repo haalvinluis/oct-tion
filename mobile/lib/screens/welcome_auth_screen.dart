@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../services/auth_service.dart';
+import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
 import 'home_screen.dart';
 
@@ -31,6 +32,8 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
       final res = await AuthService.instance.loginGoogle(idToken: idToken);
       if (!mounted) return;
       if (res['success'] == true) {
+        SocketService.instance.disconnect();
+        SocketService.instance.connect();
         Navigator.pushAndRemoveUntil(
           context,
           MaterialPageRoute(builder: (_) => const HomeScreen()),
@@ -128,6 +131,8 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
                       : await AuthService.instance.login(email: email, password: pass);
                   if (!mounted) return;
                   if (res['success'] == true) {
+                    SocketService.instance.disconnect();
+                    SocketService.instance.connect();
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(builder: (_) => const HomeScreen()),
