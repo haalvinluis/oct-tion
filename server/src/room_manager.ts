@@ -143,6 +143,9 @@ export class RoomManager {
         : 4;
 
     const effectiveTopic = (topic && topic.trim().length > 0) ? topic.trim() : category;
+    const isIpl = effectiveTopic.toLowerCase() === 'ipl';
+    const finalCharactersPerPlayer = isIpl ? 11 : resolvedCharactersPerPlayer;
+    const finalItemCount = isIpl ? Math.max(resolvedItemCount, 100) : resolvedItemCount;
 
     // Validate record availability in Database for the selected topic/category
     CharacterDatabase.getInstance().getCharacterRecords(effectiveTopic, resolvedItemCount);

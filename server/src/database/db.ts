@@ -451,6 +451,7 @@ export class CharacterDatabase {
   private loadAndProcessAll(): void {
     // 11 Original canonical datasets
     this.importCategoryData('cricket', RAW_CRICKET_DATA);
+    this.importCategoryData('ipl', RAW_CRICKET_DATA);
     this.importCategoryData('naruto', RAW_NARUTO_DATA);
     this.importCategoryData('one_piece', RAW_ONE_PIECE_DATA);
     this.importCategoryData('dragon_ball', RAW_DRAGON_BALL_DATA);

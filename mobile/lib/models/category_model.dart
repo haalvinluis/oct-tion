@@ -177,6 +177,7 @@ class CategoryModel {
 
     // Sports
     CategoryModel(id: 'cricket', name: 'Cricket', parentCategoryId: 'sports', actualCount: 500, targetCount: 500),
+    CategoryModel(id: 'ipl', name: 'IPL', parentCategoryId: 'sports', actualCount: 500, targetCount: 250),
     CategoryModel(id: 'football', name: 'Football', parentCategoryId: 'sports', actualCount: 150, targetCount: 150),
     CategoryModel(id: 'basketball', name: 'Basketball', parentCategoryId: 'sports', actualCount: 150, targetCount: 150),
     CategoryModel(id: 'tennis', name: 'Tennis', parentCategoryId: 'sports', actualCount: 150, targetCount: 150),
