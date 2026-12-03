@@ -1233,11 +1233,7 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
         child: const _AuthModalWidget(),
       ),
-    ).then((_) {
-      if (mounted && widget.autoFetch) {
-        _fetchProfileData();
-      }
-    });
+    );
   }
 }
 
