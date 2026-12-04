@@ -295,6 +295,22 @@ export class AuctionEngine {
       throw new Error(`Your team is complete (${this.charactersPerPlayer}/${this.charactersPerPlayer} characters acquired).`);
     }
 
+    // IPL Rule: 11-player squad = max 4 overseas (non-🇮🇳) + max 7 Indian (🇮🇳)
+    if (this.category.toLowerCase() === 'ipl') {
+      const currentItem = this.itemsQueue[this.currentItemIndex];
+      if (currentItem) {
+        const isIndian = currentItem.displayName.includes('🇮🇳');
+        const indianCount = player.acquiredItems.filter((name) => name.includes('🇮🇳')).length;
+        const overseasCount = player.acquiredItems.length - indianCount;
+        if (!isIndian && overseasCount >= 4) {
+          throw new Error('IPL Rule: Max 4 overseas players allowed per squad!');
+        }
+        if (isIndian && indianCount >= 7) {
+          throw new Error('IPL Rule: Max 7 Indian players allowed per squad (4 overseas slots remaining)!');
+        }
+      }
+    }
+
     if (this.passedPlayerIds.has(socketId)) {
       throw new Error('You have passed on this item and cannot bid again.');
     }

@@ -222,6 +222,14 @@ export class CharacterDatabase {
         provenance: 'ICC Official International Stats & Wisden Records',
       },
       {
+        id: 'ipl',
+        name: 'IPL',
+        parentCategoryId: 'sports',
+        targetCount: 250,
+        scoringMethod: 'IPL Auction Rating (11-Player Squad: 4 Overseas + 7 Indian)',
+        provenance: 'IPL Official Auction Records & T20 Performance Ratings',
+      },
+      {
         id: 'football',
         name: 'Football',
         parentCategoryId: 'sports',
