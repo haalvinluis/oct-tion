@@ -50,10 +50,11 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
   static const List<int> supportedCharacterQuotas = [4, 5, 6, 8, 10];
   int _itemsPerPlayer = 4;
   int get _selectedItemCount {
+    if (_itemsPerPlayer >= 11) return 250;
     if (_itemsPerPlayer >= 10) return 100;
     if (_itemsPerPlayer >= 8) return 90;
     if (_itemsPerPlayer == 6) return 70;
-    if (_itemsPerPlayer == 5) return 60;
+    if (_itemsPerPlayer == 5) return 250;
     return 50;
   }
 
