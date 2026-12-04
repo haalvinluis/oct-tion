@@ -297,7 +297,7 @@ export class AuctionEngine {
 
     // IPL Rule: 11-player squad = max 4 overseas (non-🇮🇳) + max 7 Indian (🇮🇳)
     if (this.category.toLowerCase() === 'ipl') {
-      const currentItem = this.itemQueue[this.currentItemIndex];
+      const currentItem = this.items[this.currentItemIndex];
       if (currentItem) {
         const isIndian = currentItem.displayName.includes('🇮🇳');
         const indianCount = player.acquiredItems.filter((name) => name.includes('🇮🇳')).length;
