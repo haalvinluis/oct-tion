@@ -936,7 +936,9 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              for (final perPlayer in supportedCharacterQuotas)
+              for (final perPlayer in ((widget.topic?.toLowerCase() == 'ipl' || widget.category.toLowerCase() == 'ipl')
+                  ? [11]
+                  : supportedCharacterQuotas))
                 GestureDetector(
                   onTap: () {
                     setState(() {
@@ -947,23 +949,29 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
                     margin: const EdgeInsets.only(right: 8),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                     decoration: BoxDecoration(
-                      color: _itemsPerPlayer == perPlayer
+                      color: ((widget.topic?.toLowerCase() == 'ipl' || widget.category.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
                           ? const Color(0xFFF8D366)
                           : AppTheme.secondaryBackground,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: _itemsPerPlayer == perPlayer
+                        color: ((widget.topic?.toLowerCase() == 'ipl' || widget.category.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
                             ? const Color(0xFFD97706)
                             : AppTheme.surfaceBorder,
-                        width: _itemsPerPlayer == perPlayer ? 2 : 1,
+                        width: ((widget.topic?.toLowerCase() == 'ipl' || widget.category.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer) ? 2 : 1,
                       ),
                     ),
                     child: Text(
-                      perPlayer == 4
-                          ? 'Must Buy 4 Characters (50 Pool)'
-                          : perPlayer == 5
-                              ? 'Must Buy 5 Characters (60 Pool)'
-                              : 'Must Buy 6 Characters (70 Pool)',
+                      perPlayer == 11
+                          ? 'IPL Squad: 11 Players (4 Overseas + 7 Indian)'
+                          : perPlayer == 4
+                              ? 'Must Buy 4 Characters (50 Pool)'
+                              : perPlayer == 5
+                                  ? 'Must Buy 5 Characters (250 Pool)'
+                                  : perPlayer == 6
+                                      ? 'Must Buy 6 Characters (70 Pool)'
+                                      : perPlayer == 8
+                                          ? 'Must Buy 8 Characters (90 Pool)'
+                                          : 'Must Buy 10 Characters (100 Pool)',
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w900,
