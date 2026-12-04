@@ -936,7 +936,7 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
-              for (final perPlayer in ((_selectedTopic.toLowerCase() == 'ipl' || _selectedCategory.toLowerCase() == 'ipl')
+              for (final perPlayer in ((widget.selectedTopic.toLowerCase() == 'ipl' || widget.selectedCategory.toLowerCase() == 'ipl')
                   ? [11]
                   : supportedCharacterQuotas))
                 GestureDetector(
@@ -949,15 +949,15 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
                     margin: const EdgeInsets.only(right: 8),
                     padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
                     decoration: BoxDecoration(
-                      color: ((_selectedTopic.toLowerCase() == 'ipl' || _selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
+                      color: ((widget.selectedTopic.toLowerCase() == 'ipl' || widget.selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
                           ? const Color(0xFFF8D366)
                           : AppTheme.secondaryBackground,
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
-                        color: ((_selectedTopic.toLowerCase() == 'ipl' || _selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
+                        color: ((widget.selectedTopic.toLowerCase() == 'ipl' || widget.selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer)
                             ? const Color(0xFFD97706)
                             : AppTheme.surfaceBorder,
-                        width: ((_selectedTopic.toLowerCase() == 'ipl' || _selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer) ? 2 : 1,
+                        width: ((widget.selectedTopic.toLowerCase() == 'ipl' || widget.selectedCategory.toLowerCase() == 'ipl') || _itemsPerPlayer == perPlayer) ? 2 : 1,
                       ),
                     ),
                     child: Text(
