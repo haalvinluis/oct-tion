@@ -448,7 +448,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     final matchesPlayed = _profileData?['matchesPlayed'] ?? 0;
     final matchesWon = _profileData?['matchesWon'] ?? 0;
     final matchesTied = _profileData?['matchesTied'] ?? 0;
-    final winRate = _profileData?['winRate'] ?? 0;
+    final winRate = (_profileData?['winRate'] as num?)?.round() ?? 0;
     final totalPurchased = _profileData?['totalCharactersPurchased'] ?? 0;
     final unlockedCount = _profileData?['achievementsUnlockedCount'] ?? 0;
     final totalAchCount = _profileData?['totalAchievementsCount'] ?? defaultAchievements.length;
