@@ -70,6 +70,9 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
   void initState() {
     super.initState();
     _settings.addListener(_onThemeChanged);
+    if (widget.selectedTopic.toLowerCase() == 'ipl' || widget.selectedCategory.toLowerCase() == 'ipl') {
+      _itemsPerPlayer = 11;
+    }
     _tabController = TabController(length: 2, vsync: this);
     _serverUrlController.text = SocketService.instance.serverUrl;
 
@@ -962,7 +965,7 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
                     ),
                     child: Text(
                       perPlayer == 11
-                          ? 'IPL Squad: 11 Players (4 Overseas + 7 Indian)'
+                          ? 'Must Buy 11 Characters (250 Pool)'
                           : perPlayer == 4
                               ? 'Must Buy 4 Characters (50 Pool)'
                               : perPlayer == 5
