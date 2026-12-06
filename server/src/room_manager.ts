@@ -319,32 +319,8 @@ export class RoomManager {
     const player = room.players[playerIndex];
     const isLobby = !room.auctionEngine || room.auctionEngine.phase === 'LOBBY';
 
-    // If host leaves while in lobby / room creation phase -> TERMINATE the room
-    if (isLobby && (player.isHost || room.hostId === socketId)) {
-      for (const p of room.players) {
-        if (p.id) this.socketToRoom.delete(p.id);
-        if (p.sessionToken) {
-          const timer = this.graceTimers.get(p.sessionToken);
-          if (timer) {
-            clearTimeout(timer);
-            this.graceTimers.delete(p.sessionToken);
-          }
-        }
-      }
-      if (room.auctionEngine) {
-        room.auctionEngine.destroy();
-      }
-      this.rooms.delete(normalizedCode);
-      return {
-        roomState: null,
-        leftPlayerId: player.id,
-        isDisbanded: true,
-        disbandReason: 'Host left the room. The room has been closed.',
-      };
-    }
-
     if (isLobby) {
-      // Non-host player leaves in lobby
+      // Any player (including host) leaves in lobby -> transfer host if needed, only close if room becomes empty
       const [removedPlayer] = room.players.splice(playerIndex, 1);
       this.socketToRoom.delete(socketId);
       if (removedPlayer.sessionToken) {
@@ -353,6 +329,34 @@ export class RoomManager {
           clearTimeout(timer);
           this.graceTimers.delete(removedPlayer.sessionToken);
         }
+      }
+      if (room.players.length === 0) {
+        if (room.auctionEngine) {
+          room.auctionEngine.destroy();
+        }
+        this.rooms.delete(normalizedCode);
+        return {
+          roomState: null,
+          leftPlayerId: player.id,
+          leftPlayerName: player.name,
+          isDisbanded: true,
+          disbandReason: 'All players left the room.',
+        };
+      }
+      let newHostId: string | undefined;
+      if (removedPlayer.isHost || room.hostId === socketId) {
+        const nextHost = room.players[0];
+        nextHost.isHost = true;
+        room.hostId = nextHost.id;
+        newHostId = nextHost.id;
+      }
+      return {
+        roomState: toRoomStateDTO(room),
+        leftPlayerId: player.id,
+        leftPlayerName: player.name,
+        newHostId,
+      };
+    }
       }
 
       if (room.players.length === 0) {
