@@ -357,16 +357,6 @@ export class RoomManager {
         newHostId,
       };
     }
-      }
-
-      if (room.players.length === 0) {
-        if (room.auctionEngine) room.auctionEngine.destroy();
-        this.rooms.delete(normalizedCode);
-        return { roomState: null, leftPlayerId: removedPlayer.id, leftPlayerName: removedPlayer.name };
-      }
-
-      return { roomState: toRoomStateDTO(room), leftPlayerId: removedPlayer.id, leftPlayerName: removedPlayer.name };
-    }
 
     // Match is in progress (NOT lobby)
     // Mark player as disconnected/left, DO NOT delete their acquired items or points!
