@@ -9,6 +9,7 @@ import '../widgets/qr_scanner_dialog.dart';
 import '../widgets/section_header.dart';
 import '../widgets/room_preview_dialog.dart';
 import 'lobby_screen.dart';
+import 'auction_screen.dart';
 import 'mode_selection_screen.dart';
 
 class CreateJoinRoomScreen extends StatefulWidget {
@@ -1143,6 +1144,75 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (SocketService.instance.sessionToken != null &&
+            SocketService.instance.currentRoomCode != null) ...[
+          GestureDetector(
+            onTap: () async {
+              final code = SocketService.instance.currentRoomCode!;
+              try {
+                final room = await SocketService.instance.reconnectRoom();
+                if (!mounted) return;
+                if (SocketService.instance.auctionNotifier.value != null) {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => AuctionScreen(categoryDisplayName: room.category),
+                    ),
+                  );
+                } else {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => LobbyScreen(
+                        roomCode: room.roomCode,
+                        category: room.category,
+                        itemCount: 50,
+                        username: _usernameController.text.trim().isNotEmpty
+                            ? _usernameController.text.trim()
+                            : 'Player',
+                      ),
+                    ),
+                  );
+                }
+              } catch (e) {
+                if (!mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text('Could not rejoin room $code: $e'),
+                    backgroundColor: Colors.redAccent,
+                  ),
+                );
+              }
+            },
+            child: Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(bottom: 14),
+              padding: const EdgeInsets.symmetric(vertical: 13),
+              decoration: BoxDecoration(
+                color: const Color(0xFF10B981),
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: Colors.white, width: 1.5),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Icon(Icons.refresh_rounded, color: Colors.white, size: 18),
+                  const SizedBox(width: 8),
+                  Text(
+                    'REJOIN ROOM (${SocketService.instance.currentRoomCode})',
+                    style: const TextStyle(
+                      fontFamily: AppTheme.fontFamily,
+                      color: Colors.white,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w900,
+                      letterSpacing: 0.6,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(

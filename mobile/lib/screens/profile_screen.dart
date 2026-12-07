@@ -428,6 +428,79 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   @override
   Widget build(BuildContext context) {
+    if (!AuthService.instance.isLoggedInNotifier.value && widget.autoFetch) {
+      return Scaffold(
+        backgroundColor: AppTheme.mainBackground,
+        appBar: AppBar(
+          title: const Text('Player Profile'),
+          centerTitle: true,
+        ),
+        body: Center(
+          child: Padding(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  padding: const EdgeInsets.all(20),
+                  decoration: BoxDecoration(
+                    color: AppTheme.softMustardYellow,
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Colors.white, width: 2),
+                  ),
+                  child: const Icon(Icons.person_outline_rounded, size: 52, color: AppTheme.arcadeRed),
+                ),
+                const SizedBox(height: 20),
+                Text(
+                  'Sign In to View Profile',
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 22,
+                    fontWeight: FontWeight.w900,
+                    color: AppTheme.textPrimary,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                Text(
+                  'Guest accounts cannot edit usernames or save a profile. Log in or sign up to save your stats, badges & match history.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontFamily: AppTheme.fontFamily,
+                    fontSize: 13,
+                    color: AppTheme.textSecondary,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  height: 50,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: AppTheme.arcadeRed,
+                      foregroundColor: Colors.white,
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+                    ),
+                    icon: const Icon(Icons.login_rounded),
+                    label: const Text(
+                      'LOG IN / SIGN IN',
+                      style: TextStyle(fontSize: 15, fontWeight: FontWeight.w900, letterSpacing: 0.8),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const WelcomeAuthScreen()),
+                      );
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 4),
+      );
+    }
+
     final localCustomName = AuthService.instance.currentUsername;
     final serverName = _profileData?['username'] as String?;
     final isServerGeneric = serverName == null ||
