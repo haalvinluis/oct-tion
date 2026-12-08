@@ -48,8 +48,9 @@ class AudioService with WidgetsBindingObserver {
 
   /// Immediately stop all ongoing audio and sound effects
   void stopAllSounds() {
+    if (kIsWeb) return;
     try {
-      _soundChannel.invokeMethod('stopAllSound');
+      _soundChannel.invokeMethod('stopAllSound').catchError((_) {});
     } catch (_) {}
   }
 
@@ -87,8 +88,9 @@ class AudioService with WidgetsBindingObserver {
       _ => 'click',
     };
 
+    if (kIsWeb) return;
     try {
-      _soundChannel.invokeMethod('playSound', {'sound': soundName});
+      _soundChannel.invokeMethod('playSound', {'sound': soundName}).catchError((_) {});
     } catch (_) {}
 
     if (kDebugMode) {
