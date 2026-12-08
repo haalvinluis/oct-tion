@@ -8,6 +8,7 @@ import '../widgets/custom_button.dart';
 import '../widgets/qr_scanner_dialog.dart';
 import '../widgets/section_header.dart';
 import '../widgets/room_preview_dialog.dart';
+import '../widgets/responsive_shell.dart';
 import 'lobby_screen.dart';
 import 'auction_screen.dart';
 import 'mode_selection_screen.dart';
@@ -301,7 +302,8 @@ class _CreateJoinRoomScreenState extends State<CreateJoinRoomScreen>
   Widget build(BuildContext context) {
     return PopScope(
       canPop: true,
-      child: Scaffold(
+      child: ResponsiveShell(
+        currentIndex: 1,
         backgroundColor: AppTheme.deepBlackBurgundy,
         appBar: AppBar(
           title: Text(

@@ -13,6 +13,7 @@ import '../utils/platform_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/player_tile.dart';
 import '../widgets/section_header.dart';
+import '../widgets/responsive_shell.dart';
 import 'auction_screen.dart';
 
 class LobbyScreen extends StatefulWidget {
@@ -746,7 +747,8 @@ class _LobbyScreenState extends State<LobbyScreen> {
               await SocketService.instance.leaveRoom();
             }
           },
-          child: Scaffold(
+          child: ResponsiveShell(
+            currentIndex: 1,
           appBar: AppBar(
             title: const Text('Lobby Room'),
             actions: [
