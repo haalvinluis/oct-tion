@@ -814,7 +814,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ),
             ),
           ],
-          const Spacer(),
+          const SizedBox(width: 12),
 
           // Connection / Reconnecting / Low Net Status Pill
           ValueListenableBuilder<bool>(
@@ -1588,7 +1588,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ),
             ],
           ),
-          const Spacer(),
+          const SizedBox(width: 12),
 
           // Character Name with Flag
           ItemNameWithFlag(
@@ -1608,7 +1608,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               color: AppTheme.textSecondary,
             ),
           ),
-          const Spacer(),
+          const SizedBox(width: 12),
 
           // Highest Bid & Leading Bidder Hero Container (color-coded to leading bidder)
           Builder(
