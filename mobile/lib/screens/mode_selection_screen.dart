@@ -251,13 +251,97 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   }
 
   Widget _buildTopicSelector() {
-    final topics = CategoryModel.getTopicsForCategory(_selectedCategory);
-    if (topics.isEmpty) return const SizedBox.shrink();
+    final allTopics = CategoryModel.getTopicsForCategory(_selectedCategory);
+    if (allTopics.isEmpty) return const SizedBox.shrink();
 
+    const movieSubIds = {'movies_indian_hero', 'movies_indian_villain', 'movies_indian_heroine'};
+    const webSubIds = {'web_series_hero', 'web_series_villain', 'web_series_heroine'};
+
+    final primaryTopics = allTopics.where((t) => !movieSubIds.contains(t.id) && !webSubIds.contains(t.id)).toList();
+    final showMovieSubs = _selectedCategory == 'movies' &&
+        (_selectedTopic == 'movies_indian' || movieSubIds.contains(_selectedTopic));
+    final showWebSubs = _selectedCategory == 'web_series' &&
+        (_selectedTopic == 'web_series' || webSubIds.contains(_selectedTopic));
+
+    final subTopics = showMovieSubs
+        ? allTopics.where((t) => movieSubIds.contains(t.id)).toList()
+        : (showWebSubs ? allTopics.where((t) => webSubIds.contains(t.id)).toList() : <CategoryModel>[]);
+
+    Widget buildChip(CategoryModel t, {bool isParentHighlighted = false}) {
+      final isSelected = _selectedTopic == t.id || isParentHighlighted;
+      return GestureDetector(
+        onTap: () {
+          setState(() {
+            _selectedTopic = t.id;
+          });
+        },
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 150),
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+          decoration: BoxDecoration(
+            color: isSelected ? AppTheme.selectedCard : AppTheme.cardBackground,
+            borderRadius: BorderRadius.circular(20),
+            border: Border.all(
+              color: isSelected ? AppTheme.champagneGold : AppTheme.surfaceBorder,
+              width: isSelected ? 1.8 : 1,
+            ),
+            boxShadow: isSelected
+                ? [
+                    BoxShadow(
+                      color: AppTheme.champagneGold.withValues(alpha: 0.25),
+                      blurRadius: 6,
+                    )
+                  ]
+                : null,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (isSelected) ...[
+                const Icon(Icons.check_circle_rounded, color: AppTheme.champagneGold, size: 14),
+                const SizedBox(width: 6),
+              ],
+              Text(
+                t.name,
+                style: TextStyle(
+                  fontSize: 13,
+                  fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                  color: isSelected ? AppTheme.champagneGold : AppTheme.warmCream,
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: primaryTopics.map((t) {
+            final highlightParent = (t.id == 'movies_indian' && movieSubIds.contains(_selectedTopic)) ||
+                (t.id == 'web_series' && webSubIds.contains(_selectedTopic));
+            return buildChip(t, isParentHighlighted: highlightParent);
+          }).toList(),
+        ),
+        if (subTopics.isNotEmpty) ...[
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: subTopics.map((t) => buildChip(t)).toList(),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _unusedPlaceholder() {
     return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: topics.map((t) {
+      children: <CategoryModel>[].map((t) {
         final isSelected = _selectedTopic == t.id;
         return GestureDetector(
           onTap: () {

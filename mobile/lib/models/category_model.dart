@@ -217,7 +217,7 @@ class CategoryModel {
     CategoryModel(id: 'top_hero', name: 'Top Hero', parentCategoryId: 'indian_movies', actualCount: 100, targetCount: 100),
 
     // Web Series
-    CategoryModel(id: 'web_series', name: 'Top Web Series (90s–2026)', parentCategoryId: 'web_series', actualCount: 100, targetCount: 100),
+    CategoryModel(id: 'web_series', name: 'Top Web Series', parentCategoryId: 'web_series', actualCount: 100, targetCount: 100),
     CategoryModel(id: 'web_series_hero', name: 'Web Series Hero', parentCategoryId: 'web_series', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'web_series_villain', name: 'Web Series Villain', parentCategoryId: 'web_series', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'web_series_heroine', name: 'Web Series Heroine', parentCategoryId: 'web_series', actualCount: 300, targetCount: 300),
@@ -231,8 +231,8 @@ class CategoryModel {
     CategoryModel(id: 'chess', name: 'Chess', parentCategoryId: 'chess', actualCount: 300, targetCount: 300),
 
     // Movies (Indian & International + Hero/Villain/Heroine)
-    CategoryModel(id: 'movies_indian', name: 'Indian Movies (90s–2026)', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
-    CategoryModel(id: 'movies_international', name: 'International Movies (90s–2026)', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_indian', name: 'Indian Movies', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_international', name: 'International Movies', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'movies_indian_hero', name: 'Indian Hero', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'movies_indian_villain', name: 'Indian Villain', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'movies_indian_heroine', name: 'Indian Heroine', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
