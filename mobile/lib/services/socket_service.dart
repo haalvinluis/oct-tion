@@ -10,6 +10,7 @@ import '../models/friend_model.dart';
 import '../config/app_config.dart';
 import '../theme/app_theme.dart';
 import '../main.dart';
+import '../screens/lobby_screen.dart';
 import 'auth_service.dart';
 
 class SocketService {
@@ -178,7 +179,12 @@ class SocketService {
                 : (data['type'] == 'FRIEND_ACCEPTED'
                     ? 'Your friend request was accepted!'
                     : 'New notification received.'));
-        _showInAppNotificationBanner(title, message, data['type']?.toString());
+        _showInAppNotificationBanner(
+          title,
+          message,
+          data['type']?.toString(),
+          roomCode: data['roomCode']?.toString(),
+        );
       }
     });
 
@@ -1614,7 +1620,7 @@ class SocketService {
     });
   }
 
-  void _showInAppNotificationBanner(String title, String message, String? type) {
+  void _showInAppNotificationBanner(String title, String message, String? type, {String? roomCode}) {
     try {
       final context = AuctionGameApp.navigatorKey.currentContext;
       if (context != null) {
@@ -1623,6 +1629,36 @@ class SocketService {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             dismissDirection: DismissDirection.horizontal,
+            duration: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
+                ? const Duration(seconds: 8)
+                : const Duration(seconds: 4),
+            action: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
+                ? SnackBarAction(
+                    label: 'JOIN',
+                    textColor: AppTheme.champagneGold,
+                    onPressed: () async {
+                      try {
+                        final username = AuthService.instance.currentUsername ?? 'Player';
+                        final room = await joinRoom(roomCode: roomCode, username: username);
+                        final nav = AuctionGameApp.navigatorKey.currentState;
+                        if (nav != null) {
+                          nav.push(
+                            MaterialPageRoute(
+                              builder: (_) => LobbyScreen(
+                                roomCode: room.roomCode,
+                                category: room.category,
+                                topic: room.topic,
+                                itemCount: 10,
+                                maxPlayers: room.maxPlayers,
+                                username: username,
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (_) {}
+                    },
+                  )
+                : null,
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             backgroundColor: const Color(0xFF1E172E),
             shape: RoundedRectangleBorder(
@@ -1681,6 +1717,36 @@ class SocketService {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             dismissDirection: DismissDirection.horizontal,
+            duration: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
+                ? const Duration(seconds: 8)
+                : const Duration(seconds: 4),
+            action: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
+                ? SnackBarAction(
+                    label: 'JOIN',
+                    textColor: AppTheme.champagneGold,
+                    onPressed: () async {
+                      try {
+                        final username = AuthService.instance.currentUsername ?? 'Player';
+                        final room = await joinRoom(roomCode: roomCode, username: username);
+                        final nav = AuctionGameApp.navigatorKey.currentState;
+                        if (nav != null) {
+                          nav.push(
+                            MaterialPageRoute(
+                              builder: (_) => LobbyScreen(
+                                roomCode: room.roomCode,
+                                category: room.category,
+                                topic: room.topic,
+                                itemCount: 10,
+                                maxPlayers: room.maxPlayers,
+                                username: username,
+                              ),
+                            ),
+                          );
+                        }
+                      } catch (_) {}
+                    },
+                  )
+                : null,
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             backgroundColor: const Color(0xFF1E172E),
             shape: RoundedRectangleBorder(
