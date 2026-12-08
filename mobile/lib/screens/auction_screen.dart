@@ -529,51 +529,58 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
             body: SafeArea(
               child: Stack(
                 children: [
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      // 1. TOP HORIZONTAL HUD BAR (isolated repaint boundary)
-                      RepaintBoundary(
-                        child: _buildTopHorizontalHUD(state),
-                      ),
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 900),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          // 1. TOP HORIZONTAL HUD BAR (isolated repaint boundary)
+                          RepaintBoundary(
+                            child: _buildTopHorizontalHUD(state),
+                          ),
 
-                      // 2. HORIZONTAL PLAYER ROSTER STRIP (compact, scrollable, speaking indicator)
-                      RepaintBoundary(
-                        child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
-                      ),
+                          // 2. HORIZONTAL PLAYER ROSTER STRIP (compact, scrollable, speaking indicator)
+                          RepaintBoundary(
+                            child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
+                          ),
 
-                      // 3. CENTER STAGE: CHARACTER AUCTION CARD
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
-                          child: RepaintBoundary(
-                            child: _buildCenterCharacterRevealArea(
-                              state,
-                              currentItem,
-                              currentBid,
-                              leadingBidderName,
-                              isLeading,
-                              hasPassed,
+                          // 3. CENTER STAGE: CHARACTER AUCTION CARD
+                          Expanded(
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
+                              child: RepaintBoundary(
+                                child: SingleChildScrollView(
+                                  child: _buildCenterCharacterRevealArea(
+                                    state,
+                                    currentItem,
+                                    currentBid,
+                                    leadingBidderName,
+                                    isLeading,
+                                    hasPassed,
+                                  ),
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
 
-                      // 4. BOTTOM LIVE BIDDING CONSOLE
-                      RepaintBoundary(
-                        child: _buildBiddingControlPanel(
-                          isBiddingOpen: isBiddingOpen,
-                          hasPassed: hasPassed,
-                          isLeading: isLeading,
-                          canAffordBid: canAffordBid,
-                          myRemainingBudget: myRemainingBudget,
-                          effectiveNextBid: effectiveNextBid,
-                          isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
-                          myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
-                          charactersPerPlayer: state?.charactersPerPlayer ?? 4,
-                        ),
+                          // 4. BOTTOM LIVE BIDDING CONSOLE
+                          RepaintBoundary(
+                            child: _buildBiddingControlPanel(
+                              isBiddingOpen: isBiddingOpen,
+                              hasPassed: hasPassed,
+                              isLeading: isLeading,
+                              canAffordBid: canAffordBid,
+                              myRemainingBudget: myRemainingBudget,
+                              effectiveNextBid: effectiveNextBid,
+                              isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
+                              myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
+                              charactersPerPlayer: state?.charactersPerPlayer ?? 4,
+                            ),
+                          ),
+                        ],
                       ),
-                    ],
+                    ),
                   ),
 
                   // Centered Reconnecting Loading Indicator
