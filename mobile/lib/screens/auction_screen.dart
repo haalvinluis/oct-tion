@@ -564,27 +564,29 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                                         const SizedBox(width: 16),
                                         Expanded(
                                           flex: 2,
-                                          child: Column(
-                                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                                            children: [
-                                              RepaintBoundary(
-                                                child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
-                                              ),
-                                              const Spacer(),
-                                              RepaintBoundary(
-                                                child: _buildBiddingControlPanel(
-                                                  isBiddingOpen: isBiddingOpen,
-                                                  hasPassed: hasPassed,
-                                                  isLeading: isLeading,
-                                                  canAffordBid: canAffordBid,
-                                                  myRemainingBudget: myRemainingBudget,
-                                                  effectiveNextBid: effectiveNextBid,
-                                                  isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
-                                                  myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
-                                                  charactersPerPlayer: state?.charactersPerPlayer ?? 4,
+                                          child: SingleChildScrollView(
+                                            child: Column(
+                                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                                              children: [
+                                                RepaintBoundary(
+                                                  child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
                                                 ),
-                                              ),
-                                            ],
+                                                const SizedBox(height: 16),
+                                                RepaintBoundary(
+                                                  child: _buildBiddingControlPanel(
+                                                    isBiddingOpen: isBiddingOpen,
+                                                    hasPassed: hasPassed,
+                                                    isLeading: isLeading,
+                                                    canAffordBid: canAffordBid,
+                                                    myRemainingBudget: myRemainingBudget,
+                                                    effectiveNextBid: effectiveNextBid,
+                                                    isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
+                                                    myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
+                                                    charactersPerPlayer: state?.charactersPerPlayer ?? 4,
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
                                           ),
                                         ),
                                       ],
