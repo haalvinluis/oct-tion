@@ -41,6 +41,17 @@ import {
   RAW_X_MEN_DATA,
   RAW_GUARDIANS_OF_THE_GALAXY_DATA,
   RAW_MARVEL_DATA,
+  RAW_CARS_DATA,
+  RAW_BIKES_DATA,
+  RAW_MOVIES_GAMES_WEBSERIES_DATA,
+  RAW_YOUTUBE_CHANNELS_DATA,
+  RAW_MOVIES_INTL_INDIAN_DATA,
+  RAW_BRANDS_DATA,
+  RAW_DIRECTORS_DATA,
+  RAW_MUSIC_DIRECTORS_DATA,
+  RAW_ICONIC_COMBOS_DATA,
+  RAW_COMEDIANS_DATA,
+  RAW_CHESS_DATA,
 } from './catalogs';
 
 export interface CategorySummaryDTO {
@@ -451,6 +462,17 @@ export class CharacterDatabase {
         scoringMethod: 'Iconic Video Game Protagonist & Boss Power Rubric',
         provenance: 'GTA, RDR, Resident Evil, Witcher, TLOU, GoW, Elden Ring, Uncharted, Tomb Raider, AC, TWD, BioShock, Hitman',
       },
+      { id: 'cars', name: 'Cars', parentCategoryId: 'cars', targetCount: 300, scoringMethod: 'Iconic Cars & Supercars Rubric', provenance: 'Iconic Cars & Supercars' },
+      { id: 'bikes', name: 'Bikes', parentCategoryId: 'bikes', targetCount: 300, scoringMethod: 'Iconic Motorcycles & Superbikes Rubric', provenance: 'Iconic Motorcycles & Superbikes' },
+      { id: 'movies_games_webseries', name: 'Movies, Games & Web Series', parentCategoryId: 'movies_games_webseries', targetCount: 300, scoringMethod: 'Movies, Games & Web Series Rubric', provenance: 'Movies, Games & Web Series' },
+      { id: 'youtube_channels', name: 'YouTube Channels', parentCategoryId: 'youtube_channels', targetCount: 300, scoringMethod: 'Top YouTube Channels Rubric', provenance: 'Top YouTube Channels' },
+      { id: 'movies_intl_indian', name: 'Movies (Indian & International)', parentCategoryId: 'movies_intl_indian', targetCount: 300, scoringMethod: 'Indian & International Movies Rubric', provenance: 'Indian & International Movies' },
+      { id: 'brands', name: 'Brands (Indian & International)', parentCategoryId: 'brands', targetCount: 300, scoringMethod: 'Indian & International Brands Rubric', provenance: 'Indian & International Brands' },
+      { id: 'directors', name: 'Directors (Indian & International)', parentCategoryId: 'directors', targetCount: 300, scoringMethod: 'Indian & International Directors Rubric', provenance: 'Indian & International Directors' },
+      { id: 'music_directors', name: 'Music Directors (Indian & International)', parentCategoryId: 'music_directors', targetCount: 300, scoringMethod: 'Indian & International Music Directors Rubric', provenance: 'Indian & International Music Directors' },
+      { id: 'iconic_combos', name: 'Iconic Combos (Indian & International)', parentCategoryId: 'iconic_combos', targetCount: 300, scoringMethod: 'Iconic Combos Rubric', provenance: 'Iconic Combos (Indian & International)' },
+      { id: 'comedians', name: 'Iconic Movie Comedians (Indian & International)', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Iconic Movie Comedians Rubric', provenance: 'Iconic Movie Comedians' },
+      { id: 'chess', name: 'Chess', parentCategoryId: 'chess', targetCount: 300, scoringMethod: 'Chess Legends & Openings Rubric', provenance: 'Chess Legends & Openings' },
     ];
 
     list.forEach((c) => this.categoriesMap.set(c.id, c));
@@ -496,6 +518,17 @@ export class CharacterDatabase {
     this.importCategoryData('x_men', RAW_X_MEN_DATA);
     this.importCategoryData('guardians_of_the_galaxy', RAW_GUARDIANS_OF_THE_GALAXY_DATA);
     this.importCategoryData('marvel', RAW_MARVEL_DATA);
+    this.importCategoryData('cars', RAW_CARS_DATA);
+    this.importCategoryData('bikes', RAW_BIKES_DATA);
+    this.importCategoryData('movies_games_webseries', RAW_MOVIES_GAMES_WEBSERIES_DATA);
+    this.importCategoryData('youtube_channels', RAW_YOUTUBE_CHANNELS_DATA);
+    this.importCategoryData('movies_intl_indian', RAW_MOVIES_INTL_INDIAN_DATA);
+    this.importCategoryData('brands', RAW_BRANDS_DATA);
+    this.importCategoryData('directors', RAW_DIRECTORS_DATA);
+    this.importCategoryData('music_directors', RAW_MUSIC_DIRECTORS_DATA);
+    this.importCategoryData('iconic_combos', RAW_ICONIC_COMBOS_DATA);
+    this.importCategoryData('comedians', RAW_COMEDIANS_DATA);
+    this.importCategoryData('chess', RAW_CHESS_DATA);
   }
 
   public importCategoryData(categoryId: string, rawData: any[]): ImportReport {

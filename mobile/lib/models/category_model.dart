@@ -145,6 +145,17 @@ class CategoryModel {
     CategoryModel(id: 'indian_movies', name: 'Indian Movies', targetCount: 200),
     CategoryModel(id: 'web_series', name: 'Web Series', targetCount: 100),
     CategoryModel(id: 'video_games', name: 'Top Games', targetCount: 100),
+    CategoryModel(id: 'cars', name: 'Cars', targetCount: 300),
+    CategoryModel(id: 'bikes', name: 'Bikes', targetCount: 300),
+    CategoryModel(id: 'movies_games_webseries', name: 'Movies, Games & Web Series', targetCount: 300),
+    CategoryModel(id: 'youtube_channels', name: 'YouTube Channels', targetCount: 300),
+    CategoryModel(id: 'movies_intl_indian', name: 'Movies (Indian & Intl)', targetCount: 300),
+    CategoryModel(id: 'brands', name: 'Brands (Indian & Intl)', targetCount: 300),
+    CategoryModel(id: 'directors', name: 'Directors (Indian & Intl)', targetCount: 300),
+    CategoryModel(id: 'music_directors', name: 'Music Directors', targetCount: 300),
+    CategoryModel(id: 'iconic_combos', name: 'Iconic Combos', targetCount: 300),
+    CategoryModel(id: 'comedians', name: 'Iconic Comedians', targetCount: 300),
+    CategoryModel(id: 'chess', name: 'Chess', targetCount: 300),
     CategoryModel(id: 'other', name: 'Other', targetCount: 150),
   ];
 
@@ -212,6 +223,19 @@ class CategoryModel {
 
     // Top Game Characters
     CategoryModel(id: 'video_games', name: 'Top Game Characters', parentCategoryId: 'video_games', actualCount: 100, targetCount: 100),
+
+    // New 300-item Categories
+    CategoryModel(id: 'cars', name: 'Cars', parentCategoryId: 'cars', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'bikes', name: 'Bikes', parentCategoryId: 'bikes', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_games_webseries', name: 'Movies, Games & Web Series', parentCategoryId: 'movies_games_webseries', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'youtube_channels', name: 'YouTube Channels', parentCategoryId: 'youtube_channels', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_intl_indian', name: 'Movies (Indian & International)', parentCategoryId: 'movies_intl_indian', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'brands', name: 'Brands (Indian & International)', parentCategoryId: 'brands', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'directors', name: 'Directors (Indian & International)', parentCategoryId: 'directors', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'music_directors', name: 'Music Directors (Indian & International)', parentCategoryId: 'music_directors', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'iconic_combos', name: 'Iconic Combos (Indian & International)', parentCategoryId: 'iconic_combos', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'comedians', name: 'Iconic Movie Comedians (Indian & International)', parentCategoryId: 'comedians', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'chess', name: 'Chess', parentCategoryId: 'chess', actualCount: 300, targetCount: 300),
   ];
 
   /// Returns the parent category ID for a topic ID
@@ -260,6 +284,18 @@ class CategoryModel {
         return 'web_series';
       case 'video_games':
         return 'video_games';
+      case 'cars':
+      case 'bikes':
+      case 'movies_games_webseries':
+      case 'youtube_channels':
+      case 'movies_intl_indian':
+      case 'brands':
+      case 'directors':
+      case 'music_directors':
+      case 'iconic_combos':
+      case 'comedians':
+      case 'chess':
+        return norm;
       case 'other':
       default:
         return 'other_anime';
