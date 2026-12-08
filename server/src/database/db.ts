@@ -713,7 +713,25 @@ export class CharacterDatabase {
     // Step 1: Deduplicate variants/weapons/forms so each character entity appears as exactly ONE canonical version
     // Preserve (Title) suffix for categories where the franchise/game/anime/movie name should appear beside the character name
     const cleanCatId = CharacterDatabase.normalizeCategoryId(categoryId);
-    const preserveTitleInName = ['video_games', 'other_anime', 'web_series', 'top_villain', 'top_hero'].includes(cleanCatId);
+    const preserveTitleInName = [
+      'video_games',
+      'video_games_titles',
+      'other_anime',
+      'web_series',
+      'web_series_hero',
+      'web_series_villain',
+      'web_series_heroine',
+      'movies_indian',
+      'movies_international',
+      'movies_indian_hero',
+      'movies_indian_villain',
+      'movies_indian_heroine',
+      'movies_intl_hero',
+      'movies_intl_villain',
+      'movies_intl_heroine',
+      'top_villain',
+      'top_hero',
+    ].includes(cleanCatId);
     const canonicalMap = new Map<string, CharacterRecord>();
     for (const record of rawEligible) {
       const { baseName, cleanDisplayName } = getCanonicalCharacterName(record.displayName);
