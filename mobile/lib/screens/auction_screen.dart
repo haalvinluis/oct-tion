@@ -647,12 +647,12 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                   ),
 
                   // Centered Reconnecting Loading Indicator
-                  ValueListenableBuilder<bool>(
-                    valueListenable: SocketService.instance.isReconnectingNotifier,
-                    builder: (context, isReconnecting, _) {
-                      if (!isReconnecting) return const SizedBox.shrink();
-                      return Positioned.fill(
-                        child: Container(
+                  Positioned.fill(
+                    child: ValueListenableBuilder<bool>(
+                      valueListenable: SocketService.instance.isReconnectingNotifier,
+                      builder: (context, isReconnecting, _) {
+                        if (!isReconnecting) return const IgnorePointer(child: SizedBox.shrink());
+                        return Container(
                           color: Colors.black.withValues(alpha: 0.65),
                           alignment: Alignment.center,
                           child: Container(
