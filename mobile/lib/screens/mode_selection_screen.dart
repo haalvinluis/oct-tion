@@ -514,6 +514,30 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
         return Icons.shield_rounded;
       case 'marvel':
         return Icons.local_fire_department_rounded;
+      case 'web_series':
+        return Icons.live_tv_rounded;
+      case 'video_games':
+        return Icons.sports_esports_rounded;
+      case 'cars':
+        return Icons.directions_car_rounded;
+      case 'bikes':
+        return Icons.two_wheeler_rounded;
+      case 'youtube_channels':
+        return Icons.play_circle_fill_rounded;
+      case 'movies':
+        return Icons.movie_rounded;
+      case 'brands':
+        return Icons.verified_rounded;
+      case 'directors':
+        return Icons.video_camera_front_rounded;
+      case 'music_directors':
+        return Icons.music_note_rounded;
+      case 'iconic_combos':
+        return Icons.people_alt_rounded;
+      case 'comedians':
+        return Icons.sentiment_very_satisfied_rounded;
+      case 'chess':
+        return Icons.extension_rounded;
       case 'other':
       default:
         return Icons.category_rounded;

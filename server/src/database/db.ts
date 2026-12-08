@@ -43,15 +43,27 @@ import {
   RAW_MARVEL_DATA,
   RAW_CARS_DATA,
   RAW_BIKES_DATA,
-  RAW_MOVIES_GAMES_WEBSERIES_DATA,
-  RAW_YOUTUBE_CHANNELS_DATA,
-  RAW_MOVIES_INTL_INDIAN_DATA,
-  RAW_BRANDS_DATA,
-  RAW_DIRECTORS_DATA,
-  RAW_MUSIC_DIRECTORS_DATA,
-  RAW_ICONIC_COMBOS_DATA,
-  RAW_COMEDIANS_DATA,
   RAW_CHESS_DATA,
+  RAW_MOVIES_INDIAN_DATA,
+  RAW_MOVIES_INTERNATIONAL_DATA,
+  RAW_MOVIES_INDIAN_HERO_DATA,
+  RAW_MOVIES_INDIAN_VILLAIN_DATA,
+  RAW_MOVIES_INDIAN_HEROINE_DATA,
+  RAW_WEB_SERIES_HERO_DATA,
+  RAW_WEB_SERIES_VILLAIN_DATA,
+  RAW_WEB_SERIES_HEROINE_DATA,
+  RAW_YOUTUBE_INDIAN_DATA,
+  RAW_YOUTUBE_INTERNATIONAL_DATA,
+  RAW_BRANDS_INDIAN_DATA,
+  RAW_BRANDS_INTERNATIONAL_DATA,
+  RAW_DIRECTORS_INDIAN_DATA,
+  RAW_DIRECTORS_INTERNATIONAL_DATA,
+  RAW_MUSIC_DIRECTORS_INDIAN_DATA,
+  RAW_MUSIC_DIRECTORS_INTERNATIONAL_DATA,
+  RAW_ICONIC_COMBOS_INDIAN_DATA,
+  RAW_ICONIC_COMBOS_INTERNATIONAL_DATA,
+  RAW_COMEDIANS_INDIAN_DATA,
+  RAW_COMEDIANS_INTERNATIONAL_DATA,
 } from './catalogs';
 
 export interface CategorySummaryDTO {
@@ -464,15 +476,27 @@ export class CharacterDatabase {
       },
       { id: 'cars', name: 'Cars', parentCategoryId: 'cars', targetCount: 300, scoringMethod: 'Iconic Cars & Supercars Rubric', provenance: 'Iconic Cars & Supercars' },
       { id: 'bikes', name: 'Bikes', parentCategoryId: 'bikes', targetCount: 300, scoringMethod: 'Iconic Motorcycles & Superbikes Rubric', provenance: 'Iconic Motorcycles & Superbikes' },
-      { id: 'movies_games_webseries', name: 'Movies, Games & Web Series', parentCategoryId: 'movies_games_webseries', targetCount: 300, scoringMethod: 'Movies, Games & Web Series Rubric', provenance: 'Movies, Games & Web Series' },
-      { id: 'youtube_channels', name: 'YouTube Channels', parentCategoryId: 'youtube_channels', targetCount: 300, scoringMethod: 'Top YouTube Channels Rubric', provenance: 'Top YouTube Channels' },
-      { id: 'movies_intl_indian', name: 'Movies (Indian & International)', parentCategoryId: 'movies_intl_indian', targetCount: 300, scoringMethod: 'Indian & International Movies Rubric', provenance: 'Indian & International Movies' },
-      { id: 'brands', name: 'Brands (Indian & International)', parentCategoryId: 'brands', targetCount: 300, scoringMethod: 'Indian & International Brands Rubric', provenance: 'Indian & International Brands' },
-      { id: 'directors', name: 'Directors (Indian & International)', parentCategoryId: 'directors', targetCount: 300, scoringMethod: 'Indian & International Directors Rubric', provenance: 'Indian & International Directors' },
-      { id: 'music_directors', name: 'Music Directors (Indian & International)', parentCategoryId: 'music_directors', targetCount: 300, scoringMethod: 'Indian & International Music Directors Rubric', provenance: 'Indian & International Music Directors' },
-      { id: 'iconic_combos', name: 'Iconic Combos (Indian & International)', parentCategoryId: 'iconic_combos', targetCount: 300, scoringMethod: 'Iconic Combos Rubric', provenance: 'Iconic Combos (Indian & International)' },
-      { id: 'comedians', name: 'Iconic Movie Comedians (Indian & International)', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Iconic Movie Comedians Rubric', provenance: 'Iconic Movie Comedians' },
       { id: 'chess', name: 'Chess', parentCategoryId: 'chess', targetCount: 300, scoringMethod: 'Chess Legends & Openings Rubric', provenance: 'Chess Legends & Openings' },
+      { id: 'movies_indian', name: 'Indian Movies (90s–2026)', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'IMDb Top Rated Rubric', provenance: 'Indian Movies (90s–2026)' },
+      { id: 'movies_international', name: 'International Movies (90s–2026)', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'IMDb Top Rated Rubric', provenance: 'International Movies (90s–2026)' },
+      { id: 'movies_indian_hero', name: 'Indian Hero', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'Indian Hero Rubric', provenance: 'Indian Movie Heroes' },
+      { id: 'movies_indian_villain', name: 'Indian Villain', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'Indian Villain Rubric', provenance: 'Indian Movie Villains' },
+      { id: 'movies_indian_heroine', name: 'Indian Heroine', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'Indian Heroine Rubric', provenance: 'Tamil, Malayalam, Telugu, Kannada, Hindi' },
+      { id: 'web_series_hero', name: 'Web Series Hero', parentCategoryId: 'web_series', targetCount: 300, scoringMethod: 'Web Series Hero Rubric', provenance: 'Web Series Heroes' },
+      { id: 'web_series_villain', name: 'Web Series Villain', parentCategoryId: 'web_series', targetCount: 300, scoringMethod: 'Web Series Villain Rubric', provenance: 'Web Series Villains' },
+      { id: 'web_series_heroine', name: 'Web Series Heroine', parentCategoryId: 'web_series', targetCount: 300, scoringMethod: 'Web Series Heroine Rubric', provenance: 'Tamil, Malayalam, Telugu, Kannada, Hindi & Intl' },
+      { id: 'youtube_indian', name: 'Indian YouTube Channels', parentCategoryId: 'youtube_channels', targetCount: 300, scoringMethod: 'YouTube Channels Rubric', provenance: 'Indian YouTube Channels' },
+      { id: 'youtube_international', name: 'International YouTube Channels', parentCategoryId: 'youtube_channels', targetCount: 300, scoringMethod: 'YouTube Channels Rubric', provenance: 'International YouTube Channels' },
+      { id: 'brands_indian', name: 'Indian Brands', parentCategoryId: 'brands', targetCount: 300, scoringMethod: 'Brands Rubric', provenance: 'Indian Brands' },
+      { id: 'brands_international', name: 'International Brands', parentCategoryId: 'brands', targetCount: 300, scoringMethod: 'Brands Rubric', provenance: 'International Brands' },
+      { id: 'directors_indian', name: 'Indian Directors', parentCategoryId: 'directors', targetCount: 300, scoringMethod: 'Directors Rubric', provenance: 'Indian Directors' },
+      { id: 'directors_international', name: 'International Directors', parentCategoryId: 'directors', targetCount: 300, scoringMethod: 'Directors Rubric', provenance: 'International Directors' },
+      { id: 'music_directors_indian', name: 'Indian Music Directors', parentCategoryId: 'music_directors', targetCount: 300, scoringMethod: 'Music Directors Rubric', provenance: 'Indian Music Directors' },
+      { id: 'music_directors_international', name: 'International Music Directors', parentCategoryId: 'music_directors', targetCount: 300, scoringMethod: 'Music Directors Rubric', provenance: 'International Music Directors' },
+      { id: 'iconic_combos_indian', name: 'Indian Iconic Combos', parentCategoryId: 'iconic_combos', targetCount: 300, scoringMethod: 'Iconic Combos Rubric', provenance: 'Indian Iconic Combos' },
+      { id: 'iconic_combos_international', name: 'International Iconic Combos', parentCategoryId: 'iconic_combos', targetCount: 300, scoringMethod: 'Iconic Combos Rubric', provenance: 'International Iconic Combos' },
+      { id: 'comedians_indian', name: 'Indian Comedians', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Comedians Rubric', provenance: 'Indian Comedians' },
+      { id: 'comedians_international', name: 'International Comedians', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Comedians Rubric', provenance: 'International Comedians' },
     ];
 
     list.forEach((c) => this.categoriesMap.set(c.id, c));
@@ -520,15 +544,27 @@ export class CharacterDatabase {
     this.importCategoryData('marvel', RAW_MARVEL_DATA);
     this.importCategoryData('cars', RAW_CARS_DATA);
     this.importCategoryData('bikes', RAW_BIKES_DATA);
-    this.importCategoryData('movies_games_webseries', RAW_MOVIES_GAMES_WEBSERIES_DATA);
-    this.importCategoryData('youtube_channels', RAW_YOUTUBE_CHANNELS_DATA);
-    this.importCategoryData('movies_intl_indian', RAW_MOVIES_INTL_INDIAN_DATA);
-    this.importCategoryData('brands', RAW_BRANDS_DATA);
-    this.importCategoryData('directors', RAW_DIRECTORS_DATA);
-    this.importCategoryData('music_directors', RAW_MUSIC_DIRECTORS_DATA);
-    this.importCategoryData('iconic_combos', RAW_ICONIC_COMBOS_DATA);
-    this.importCategoryData('comedians', RAW_COMEDIANS_DATA);
     this.importCategoryData('chess', RAW_CHESS_DATA);
+    this.importCategoryData('movies_indian', RAW_MOVIES_INDIAN_DATA);
+    this.importCategoryData('movies_international', RAW_MOVIES_INTERNATIONAL_DATA);
+    this.importCategoryData('movies_indian_hero', RAW_MOVIES_INDIAN_HERO_DATA);
+    this.importCategoryData('movies_indian_villain', RAW_MOVIES_INDIAN_VILLAIN_DATA);
+    this.importCategoryData('movies_indian_heroine', RAW_MOVIES_INDIAN_HEROINE_DATA);
+    this.importCategoryData('web_series_hero', RAW_WEB_SERIES_HERO_DATA);
+    this.importCategoryData('web_series_villain', RAW_WEB_SERIES_VILLAIN_DATA);
+    this.importCategoryData('web_series_heroine', RAW_WEB_SERIES_HEROINE_DATA);
+    this.importCategoryData('youtube_indian', RAW_YOUTUBE_INDIAN_DATA);
+    this.importCategoryData('youtube_international', RAW_YOUTUBE_INTERNATIONAL_DATA);
+    this.importCategoryData('brands_indian', RAW_BRANDS_INDIAN_DATA);
+    this.importCategoryData('brands_international', RAW_BRANDS_INTERNATIONAL_DATA);
+    this.importCategoryData('directors_indian', RAW_DIRECTORS_INDIAN_DATA);
+    this.importCategoryData('directors_international', RAW_DIRECTORS_INTERNATIONAL_DATA);
+    this.importCategoryData('music_directors_indian', RAW_MUSIC_DIRECTORS_INDIAN_DATA);
+    this.importCategoryData('music_directors_international', RAW_MUSIC_DIRECTORS_INTERNATIONAL_DATA);
+    this.importCategoryData('iconic_combos_indian', RAW_ICONIC_COMBOS_INDIAN_DATA);
+    this.importCategoryData('iconic_combos_international', RAW_ICONIC_COMBOS_INTERNATIONAL_DATA);
+    this.importCategoryData('comedians_indian', RAW_COMEDIANS_INDIAN_DATA);
+    this.importCategoryData('comedians_international', RAW_COMEDIANS_INTERNATIONAL_DATA);
   }
 
   public importCategoryData(categoryId: string, rawData: any[]): ImportReport {
