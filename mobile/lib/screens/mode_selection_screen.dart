@@ -5,6 +5,7 @@ import '../models/category_model.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/section_header.dart';
 import '../widgets/powerbid_bottom_nav_bar.dart';
+import '../widgets/responsive_shell.dart';
 import 'create_join_room_screen.dart';
 
 class ModeSelectionScreen extends StatefulWidget {
@@ -59,7 +60,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
   @override
   Widget build(BuildContext context) {
 
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 1,
       backgroundColor: AppTheme.mainBackground,
       appBar: AppBar(
         title: Text(
@@ -183,11 +185,11 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: categories.length,
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3,
+      gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
+        maxCrossAxisExtent: 165,
+        mainAxisExtent: 115,
         crossAxisSpacing: 10,
         mainAxisSpacing: 10,
-        childAspectRatio: 1.05,
       ),
       itemBuilder: (context, index) {
         final cat = categories[index];
