@@ -1629,36 +1629,6 @@ class SocketService {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             dismissDirection: DismissDirection.horizontal,
-            duration: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
-                ? const Duration(seconds: 8)
-                : const Duration(seconds: 4),
-            action: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
-                ? SnackBarAction(
-                    label: 'JOIN',
-                    textColor: AppTheme.champagneGold,
-                    onPressed: () async {
-                      try {
-                        final username = AuthService.instance.currentUsername ?? 'Player';
-                        final room = await joinRoom(roomCode: roomCode, username: username);
-                        final nav = AuctionGameApp.navigatorKey.currentState;
-                        if (nav != null) {
-                          nav.push(
-                            MaterialPageRoute(
-                              builder: (_) => LobbyScreen(
-                                roomCode: room.roomCode,
-                                category: room.category,
-                                topic: room.topic,
-                                itemCount: 10,
-                                maxPlayers: room.maxPlayers,
-                                username: username,
-                              ),
-                            ),
-                          );
-                        }
-                      } catch (_) {}
-                    },
-                  )
-                : null,
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             backgroundColor: const Color(0xFF1E172E),
             shape: RoundedRectangleBorder(
@@ -1701,7 +1671,6 @@ class SocketService {
                 ),
               ],
             ),
-            duration: const Duration(seconds: 4),
           ),
         );
       }
@@ -1717,36 +1686,6 @@ class SocketService {
           SnackBar(
             behavior: SnackBarBehavior.floating,
             dismissDirection: DismissDirection.horizontal,
-            duration: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
-                ? const Duration(seconds: 8)
-                : const Duration(seconds: 4),
-            action: (type == 'ROOM_INVITE' && roomCode != null && roomCode.isNotEmpty)
-                ? SnackBarAction(
-                    label: 'JOIN',
-                    textColor: AppTheme.champagneGold,
-                    onPressed: () async {
-                      try {
-                        final username = AuthService.instance.currentUsername ?? 'Player';
-                        final room = await joinRoom(roomCode: roomCode, username: username);
-                        final nav = AuctionGameApp.navigatorKey.currentState;
-                        if (nav != null) {
-                          nav.push(
-                            MaterialPageRoute(
-                              builder: (_) => LobbyScreen(
-                                roomCode: room.roomCode,
-                                category: room.category,
-                                topic: room.topic,
-                                itemCount: 10,
-                                maxPlayers: room.maxPlayers,
-                                username: username,
-                              ),
-                            ),
-                          );
-                        }
-                      } catch (_) {}
-                    },
-                  )
-                : null,
             margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             backgroundColor: const Color(0xFF1E172E),
             shape: RoundedRectangleBorder(
@@ -1773,7 +1712,6 @@ class SocketService {
                 ),
               ],
             ),
-            duration: const Duration(seconds: 4),
           ),
         );
       }
