@@ -550,15 +550,13 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                             child: Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 6.0),
                               child: RepaintBoundary(
-                                child: SingleChildScrollView(
-                                  child: _buildCenterCharacterRevealArea(
-                                    state,
-                                    currentItem,
-                                    currentBid,
-                                    leadingBidderName,
-                                    isLeading,
-                                    hasPassed,
-                                  ),
+                                child: _buildCenterCharacterRevealArea(
+                                  state,
+                                  currentItem,
+                                  currentBid,
+                                  leadingBidderName,
+                                  isLeading,
+                                  hasPassed,
                                 ),
                               ),
                             ),
