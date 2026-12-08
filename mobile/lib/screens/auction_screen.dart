@@ -70,8 +70,12 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
     // Force native PORTRAIT mode for vertical handheld auction gameplay
     PlatformHelper.forcePortrait();
 
-    // 2. Initialize in-game voice chat signaling
-    VoiceChatService.instance.init(SocketService.instance.currentRoomCode);
+    // 2. Initialize in-game voice chat signaling after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        VoiceChatService.instance.init(SocketService.instance.currentRoomCode);
+      }
+    });
 
     // 3. Initialize animation controller for countdown pulse
     _pulseController = AnimationController(
