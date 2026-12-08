@@ -529,10 +529,75 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
             body: SafeArea(
               child: Stack(
                 children: [
-                  Center(
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 900),
-                      child: Column(
+                  LayoutBuilder(
+                    builder: (context, constraints) {
+                      final isDesktop = constraints.maxWidth >= 900;
+                      if (isDesktop) {
+                        return Center(
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 1150),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                RepaintBoundary(
+                                  child: _buildTopHorizontalHUD(state),
+                                ),
+                                Expanded(
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(12.0),
+                                    child: Row(
+                                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                                      children: [
+                                        Expanded(
+                                          flex: 3,
+                                          child: RepaintBoundary(
+                                            child: _buildCenterCharacterRevealArea(
+                                              state,
+                                              currentItem,
+                                              currentBid,
+                                              leadingBidderName,
+                                              isLeading,
+                                              hasPassed,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(width: 16),
+                                        Expanded(
+                                          flex: 2,
+                                          child: Column(
+                                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                                            children: [
+                                              RepaintBoundary(
+                                                child: _buildPlayerRosterStrip(state, currentSocketId, sessionToken),
+                                              ),
+                                              const Spacer(),
+                                              RepaintBoundary(
+                                                child: _buildBiddingControlPanel(
+                                                  isBiddingOpen: isBiddingOpen,
+                                                  hasPassed: hasPassed,
+                                                  isLeading: isLeading,
+                                                  canAffordBid: canAffordBid,
+                                                  myRemainingBudget: myRemainingBudget,
+                                                  effectiveNextBid: effectiveNextBid,
+                                                  isTeamFull: (myPlayer?.acquiredItems.length ?? 0) >= (state?.charactersPerPlayer ?? 4),
+                                                  myAcquiredCount: myPlayer?.acquiredItems.length ?? 0,
+                                                  charactersPerPlayer: state?.charactersPerPlayer ?? 4,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        );
+                      }
+
+                      return Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           // 1. TOP HORIZONTAL HUD BAR (isolated repaint boundary)
@@ -577,8 +642,8 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                             ),
                           ),
                         ],
-                      ),
-                    ),
+                      );
+                    },
                   ),
 
                   // Centered Reconnecting Loading Indicator
