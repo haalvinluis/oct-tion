@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../models/auction_state_model.dart';
 import '../services/socket_service.dart';
+import '../services/auth_service.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/custom_button.dart';
 import '../widgets/item_name_flag.dart';
 import 'home_screen.dart';
+import 'lobby_screen.dart';
 
 class ResultsScreen extends StatefulWidget {
   final String categoryName;
@@ -411,7 +413,30 @@ class _ResultsScreenState extends State<ResultsScreen> {
                   icon: Icons.replay_rounded,
                   type: ButtonType.secondary,
                   onPressed: () {
-                    Navigator.pop(context);
+                    final roomCode = SocketService.instance.currentRoomCode;
+                    final room = SocketService.instance.currentRoomNotifier.value;
+                    if (roomCode == null || roomCode.isEmpty) {
+                      Navigator.pop(context);
+                      return;
+                    }
+                    final mySocketId = SocketService.instance.socketId;
+                    final isHost = room != null &&
+                        ((mySocketId != null && room.hostId == mySocketId) ||
+                            room.players.any((p) => p.isHost && mySocketId != null && p.id == mySocketId));
+                    Navigator.pushReplacement(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => LobbyScreen(
+                          roomCode: roomCode,
+                          category: room?.category ?? widget.categoryName,
+                          topic: room?.topic ?? '',
+                          itemCount: room?.itemCount ?? 10,
+                          maxPlayers: room?.maxPlayers ?? 4,
+                          username: AuthService.instance.currentUsername ?? 'Player',
+                          isHost: isHost,
+                        ),
+                      ),
+                    );
                   },
                 ),
                 const SizedBox(height: 10),
