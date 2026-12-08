@@ -430,7 +430,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           roomCode: roomCode,
                           category: room?.category ?? widget.categoryName,
                           topic: room?.topic ?? '',
-                          itemCount: room?.itemCount ?? 10,
+                          itemCount: 10,
                           maxPlayers: room?.maxPlayers ?? 4,
                           username: AuthService.instance.currentUsername ?? 'Player',
                           isHost: isHost,
