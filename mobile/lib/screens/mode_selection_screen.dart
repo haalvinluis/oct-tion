@@ -255,17 +255,24 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     if (allTopics.isEmpty) return const SizedBox.shrink();
 
     const movieSubIds = {'movies_indian_hero', 'movies_indian_villain', 'movies_indian_heroine'};
+    const intlMovieSubIds = {'movies_intl_hero', 'movies_intl_villain', 'movies_intl_heroine'};
     const webSubIds = {'web_series_hero', 'web_series_villain', 'web_series_heroine'};
 
-    final primaryTopics = allTopics.where((t) => !movieSubIds.contains(t.id) && !webSubIds.contains(t.id)).toList();
+    final primaryTopics = allTopics
+        .where((t) => !movieSubIds.contains(t.id) && !intlMovieSubIds.contains(t.id) && !webSubIds.contains(t.id))
+        .toList();
     final showMovieSubs = _selectedCategory == 'movies' &&
         (_selectedTopic == 'movies_indian' || movieSubIds.contains(_selectedTopic));
+    final showIntlMovieSubs = _selectedCategory == 'movies' &&
+        (_selectedTopic == 'movies_international' || intlMovieSubIds.contains(_selectedTopic));
     final showWebSubs = _selectedCategory == 'web_series' &&
         (_selectedTopic == 'web_series' || webSubIds.contains(_selectedTopic));
 
     final subTopics = showMovieSubs
         ? allTopics.where((t) => movieSubIds.contains(t.id)).toList()
-        : (showWebSubs ? allTopics.where((t) => webSubIds.contains(t.id)).toList() : <CategoryModel>[]);
+        : (showIntlMovieSubs
+            ? allTopics.where((t) => intlMovieSubIds.contains(t.id)).toList()
+            : (showWebSubs ? allTopics.where((t) => webSubIds.contains(t.id)).toList() : <CategoryModel>[]));
 
     Widget buildChip(CategoryModel t, {bool isParentHighlighted = false}) {
       final isSelected = _selectedTopic == t.id || isParentHighlighted;
@@ -323,6 +330,7 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
           runSpacing: 8,
           children: primaryTopics.map((t) {
             final highlightParent = (t.id == 'movies_indian' && movieSubIds.contains(_selectedTopic)) ||
+                (t.id == 'movies_international' && intlMovieSubIds.contains(_selectedTopic)) ||
                 (t.id == 'web_series' && webSubIds.contains(_selectedTopic));
             return buildChip(t, isParentHighlighted: highlightParent);
           }).toList(),

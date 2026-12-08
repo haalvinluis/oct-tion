@@ -222,8 +222,9 @@ class CategoryModel {
     CategoryModel(id: 'web_series_villain', name: 'Web Series Villain', parentCategoryId: 'web_series', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'web_series_heroine', name: 'Web Series Heroine', parentCategoryId: 'web_series', actualCount: 300, targetCount: 300),
 
-    // Top Game Characters
+    // Top Game Characters & Video Games
     CategoryModel(id: 'video_games', name: 'Top Game Characters', parentCategoryId: 'video_games', actualCount: 100, targetCount: 100),
+    CategoryModel(id: 'video_games_titles', name: 'Video Games', parentCategoryId: 'video_games', actualCount: 300, targetCount: 300),
 
     // Cars, Bikes, Chess
     CategoryModel(id: 'cars', name: 'Cars', parentCategoryId: 'cars', actualCount: 300, targetCount: 300),
@@ -236,6 +237,9 @@ class CategoryModel {
     CategoryModel(id: 'movies_indian_hero', name: 'Indian Hero', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'movies_indian_villain', name: 'Indian Villain', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'movies_indian_heroine', name: 'Indian Heroine', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_intl_hero', name: 'International Hero', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_intl_villain', name: 'International Villain', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'movies_intl_heroine', name: 'International Heroine', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
 
     // YouTube Channels (Indian & International)
     CategoryModel(id: 'youtube_indian', name: 'Indian YouTube Channels', parentCategoryId: 'youtube_channels', actualCount: 300, targetCount: 300),

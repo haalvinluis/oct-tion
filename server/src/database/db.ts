@@ -64,6 +64,10 @@ import {
   RAW_ICONIC_COMBOS_INTERNATIONAL_DATA,
   RAW_COMEDIANS_INDIAN_DATA,
   RAW_COMEDIANS_INTERNATIONAL_DATA,
+  RAW_MOVIES_INTL_HERO_DATA,
+  RAW_MOVIES_INTL_VILLAIN_DATA,
+  RAW_MOVIES_INTL_HEROINE_DATA,
+  RAW_VIDEO_GAMES_TITLES_DATA,
 } from './catalogs';
 
 export interface CategorySummaryDTO {
@@ -497,6 +501,10 @@ export class CharacterDatabase {
       { id: 'iconic_combos_international', name: 'International Iconic Combos', parentCategoryId: 'iconic_combos', targetCount: 300, scoringMethod: 'Iconic Combos Rubric', provenance: 'International Iconic Combos' },
       { id: 'comedians_indian', name: 'Indian Comedians', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Comedians Rubric', provenance: 'Indian Comedians' },
       { id: 'comedians_international', name: 'International Comedians', parentCategoryId: 'comedians', targetCount: 300, scoringMethod: 'Comedians Rubric', provenance: 'International Comedians' },
+      { id: 'movies_intl_hero', name: 'International Hero', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'International Hero Rubric', provenance: 'International Movie Heroes' },
+      { id: 'movies_intl_villain', name: 'International Villain', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'International Villain Rubric', provenance: 'International Movie Villains' },
+      { id: 'movies_intl_heroine', name: 'International Heroine', parentCategoryId: 'movies', targetCount: 300, scoringMethod: 'International Heroine Rubric', provenance: 'International Movie Heroines' },
+      { id: 'video_games_titles', name: 'Video Games', parentCategoryId: 'video_games', targetCount: 300, scoringMethod: 'Top Video Games Rubric', provenance: 'Top Video Games' },
     ];
 
     list.forEach((c) => this.categoriesMap.set(c.id, c));
@@ -565,6 +573,10 @@ export class CharacterDatabase {
     this.importCategoryData('iconic_combos_international', RAW_ICONIC_COMBOS_INTERNATIONAL_DATA);
     this.importCategoryData('comedians_indian', RAW_COMEDIANS_INDIAN_DATA);
     this.importCategoryData('comedians_international', RAW_COMEDIANS_INTERNATIONAL_DATA);
+    this.importCategoryData('movies_intl_hero', RAW_MOVIES_INTL_HERO_DATA);
+    this.importCategoryData('movies_intl_villain', RAW_MOVIES_INTL_VILLAIN_DATA);
+    this.importCategoryData('movies_intl_heroine', RAW_MOVIES_INTL_HEROINE_DATA);
+    this.importCategoryData('video_games_titles', RAW_VIDEO_GAMES_TITLES_DATA);
   }
 
   public importCategoryData(categoryId: string, rawData: any[]): ImportReport {
