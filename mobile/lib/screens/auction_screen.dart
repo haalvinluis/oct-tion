@@ -702,9 +702,9 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                               ],
                             ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 ],
               ),
