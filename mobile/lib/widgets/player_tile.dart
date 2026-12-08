@@ -317,11 +317,13 @@ class PlayerTile extends StatelessWidget {
                 constraints: const BoxConstraints(),
                 onPressed: () async {
                   try {
-                    final targetId = (player!.publicPlayerId != null && player!.publicPlayerId!.isNotEmpty)
-                        ? player!.publicPlayerId!
-                        : ((player!.profileId != null && player!.profileId!.isNotEmpty)
-                            ? player!.profileId!
-                            : player!.name);
+                    final p = player;
+                    final displayName = p?.name ?? name ?? 'Player';
+                    final targetId = (p?.publicPlayerId != null && p!.publicPlayerId!.isNotEmpty)
+                        ? p.publicPlayerId!
+                        : ((p?.profileId != null && p!.profileId!.isNotEmpty)
+                            ? p.profileId!
+                            : displayName);
                     final res = await SocketService.instance.sendFriendRequest(targetId);
                     if (context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
@@ -330,7 +332,7 @@ class PlayerTile extends StatelessWidget {
                           backgroundColor: res['success'] == true ? const Color(0xFF1E172E) : Colors.redAccent,
                           content: Text(
                             res['success'] == true
-                                ? 'Friend request sent to ${player!.name}!'
+                                ? 'Friend request sent to $displayName!'
                                 : (res['error'] ?? 'Could not send friend request.'),
                             style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
                           ),
