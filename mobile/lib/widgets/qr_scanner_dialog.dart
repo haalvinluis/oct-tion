@@ -28,10 +28,14 @@ class RoomQrDialog extends StatelessWidget {
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
             ),
-            child: QrImageView(
-              data: 'OCTTION_ROOM:$roomCode',
-              version: QrVersions.auto,
-              size: 210,
+            child: SizedBox(
+              width: 210,
+              height: 210,
+              child: QrImageView(
+                data: 'OCTTION_ROOM:$roomCode',
+                version: QrVersions.auto,
+                size: 210,
+              ),
             ),
           ),
           const SizedBox(height: 14),
