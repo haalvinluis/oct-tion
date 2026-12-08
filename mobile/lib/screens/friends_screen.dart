@@ -4,6 +4,7 @@ import '../theme/app_theme.dart';
 import '../services/socket_service.dart';
 import '../services/settings_service.dart';
 import '../models/friend_model.dart';
+import '../widgets/responsive_shell.dart';
 
 class FriendsScreen extends StatefulWidget {
   final int initialTab;
@@ -276,7 +277,8 @@ class _FriendsScreenState extends State<FriendsScreen>
   Widget build(BuildContext context) {
     final totalRequests = _incomingRequests.length;
 
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 0,
       appBar: AppBar(
         title: const Text('Friends & Players'),
         bottom: TabBar(

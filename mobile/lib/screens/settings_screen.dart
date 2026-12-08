@@ -5,6 +5,7 @@ import '../services/policy_service.dart';
 import '../services/auth_service.dart';
 import '../theme/app_theme.dart';
 import 'welcome_auth_screen.dart';
+import '../widgets/responsive_shell.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -69,7 +70,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 4,
       appBar: AppBar(
         title: const Text('SETTINGS'),
       ),
