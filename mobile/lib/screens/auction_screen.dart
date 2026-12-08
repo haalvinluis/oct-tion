@@ -1156,12 +1156,15 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                                   const SizedBox(height: 2),
                                   Row(
                                     children: [
-                                      Text(
-                                        '₹${p.budget} • ${p.acquiredItems.length} Won',
-                                        style: TextStyle(
-                                          fontSize: 9.5,
-                                          fontWeight: FontWeight.w600,
-                                          color: AppTheme.mutedText,
+                                      Flexible(
+                                        child: Text(
+                                          '₹${p.budget} • ${p.acquiredItems.length} Won',
+                                          overflow: TextOverflow.ellipsis,
+                                          style: TextStyle(
+                                            fontSize: 9.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: AppTheme.mutedText,
+                                          ),
                                         ),
                                       ),
                                       if (hasPassedThisPlayer)
