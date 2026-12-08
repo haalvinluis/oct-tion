@@ -918,8 +918,10 @@ class _LobbyScreenState extends State<LobbyScreen> {
                               return ValueListenableBuilder<bool>(
                                 valueListenable: VoiceChatService.instance.isMicMutedNotifier,
                                 builder: (context, isSelfMuted, _) {
-                                  return ListView.builder(
-                                    physics: const BouncingScrollPhysics(),
+                                  return Scrollbar(
+                                    thumbVisibility: true,
+                                    child: ListView.builder(
+                                      physics: const AlwaysScrollableScrollPhysics(),
                                     cacheExtent: 500.0,
                                     itemCount: currentPlayers.length,
                                     itemBuilder: (context, index) {
