@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import '../services/socket_service.dart';
 import '../services/settings_service.dart';
-import '../widgets/powerbid_bottom_nav_bar.dart';
+import '../widgets/responsive_shell.dart';
 import 'match_details_screen.dart';
 
 class MatchHistoryScreen extends StatefulWidget {
@@ -69,7 +69,8 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 3,
       backgroundColor: AppTheme.mainBackground,
       appBar: AppBar(
         title: Text(
@@ -256,7 +257,6 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
                         },
                       ),
       ),
-      bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 3),
     );
   }
 }

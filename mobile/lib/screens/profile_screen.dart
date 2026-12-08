@@ -9,7 +9,7 @@ import '../config/auth_config.dart';
 import '../widgets/stat_badge.dart';
 import '../widgets/avatar_widget.dart';
 import '../widgets/avatar_selection_sheet.dart';
-import '../widgets/powerbid_bottom_nav_bar.dart';
+import '../widgets/responsive_shell.dart';
 import 'match_history_screen.dart';
 import 'settings_screen.dart';
 import 'welcome_auth_screen.dart';
@@ -429,7 +429,8 @@ class _ProfileScreenState extends State<ProfileScreen>
   @override
   Widget build(BuildContext context) {
     if (!AuthService.instance.isLoggedInNotifier.value && widget.autoFetch) {
-      return Scaffold(
+      return ResponsiveShell(
+        currentIndex: 4,
         backgroundColor: AppTheme.mainBackground,
         appBar: AppBar(
           title: const Text('Player Profile'),
@@ -497,7 +498,6 @@ class _ProfileScreenState extends State<ProfileScreen>
             ),
           ),
         ),
-        bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 4),
       );
     }
 
@@ -528,7 +528,8 @@ class _ProfileScreenState extends State<ProfileScreen>
     final winStreak = _profileData?['winStreak'] ?? 0;
     final bestWinStreak = _profileData?['bestWinStreak'] ?? 0;
 
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 4,
       backgroundColor: AppTheme.mainBackground,
       appBar: AppBar(
         backgroundColor: AppTheme.mainBackground,
@@ -617,7 +618,6 @@ class _ProfileScreenState extends State<ProfileScreen>
                 ),
               ),
       ),
-      bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 4),
     );
   }
 
