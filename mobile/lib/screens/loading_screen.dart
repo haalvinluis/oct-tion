@@ -112,8 +112,7 @@ class _LoadingScreenState extends State<LoadingScreen> with SingleTickerProvider
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
         pageBuilder: (context, animation, secondaryAnimation) =>
-            (AuthService.instance.sessionToken != null && AuthService.instance.sessionToken!.isNotEmpty) ||
-                    AuthService.instance.effectivePlayerId.isNotEmpty
+            (AuthService.instance.sessionToken != null && AuthService.instance.sessionToken!.isNotEmpty)
                 ? const HomeScreen()
                 : const WelcomeAuthScreen(),
         transitionsBuilder: (context, animation, secondaryAnimation, child) {

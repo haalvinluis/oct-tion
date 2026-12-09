@@ -27,6 +27,8 @@ export interface AuthSession {
   isRevoked: boolean;
 }
 
+import { getCollection } from './mongo';
+
 export class AuthManager {
   private static instance: AuthManager;
   private db: DatabasePool;
@@ -35,6 +37,45 @@ export class AuthManager {
   private memoryAccounts: Map<string, any> = new Map(); // id -> account
   private memoryEmailToId: Map<string, string> = new Map(); // email.toLowerCase() -> id
   private memorySessions: Map<string, AuthSession> = new Map(); // tokenHash -> session
+
+  public async loadFromMongo(): Promise<void> {
+    try {
+      const col = getCollection('auth_state');
+      if (!col) return;
+      const doc = await col.findOne({ _id: 'global' as any });
+      if (!doc) return;
+
+      if (doc.accounts && typeof doc.accounts === 'object') {
+        for (const [id, acc] of Object.entries(doc.accounts)) {
+          this.memoryAccounts.set(id, acc);
+          const email = (acc as any)?.email;
+          if (email) this.memoryEmailToId.set(String(email).toLowerCase(), id);
+        }
+      }
+      if (doc.sessions && typeof doc.sessions === 'object') {
+        for (const [tokenHash, sess] of Object.entries(doc.sessions)) {
+          this.memorySessions.set(tokenHash, sess as AuthSession);
+        }
+      }
+      console.log(`[MongoDB] Loaded auth state (${this.memoryAccounts.size} accounts, ${this.memorySessions.size} sessions)`);
+    } catch (err) {
+      console.error('[MongoDB] AuthManager.loadFromMongo error:', err);
+    }
+  }
+
+  public syncToMongo(): void {
+    const col = getCollection('auth_state');
+    if (!col) return;
+    const accounts: Record<string, any> = {};
+    for (const [k, v] of this.memoryAccounts.entries()) accounts[k] = v;
+    const sessions: Record<string, AuthSession> = {};
+    for (const [k, v] of this.memorySessions.entries()) sessions[k] = v;
+    col.updateOne(
+      { _id: 'global' as any },
+      { $set: { accounts, sessions, updatedAt: Date.now() } },
+      { upsert: true }
+    ).catch(() => {});
+  }
 
   private constructor() {
     this.db = DatabasePool.getInstance();

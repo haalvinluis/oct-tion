@@ -249,10 +249,12 @@ async function startServer(port: number = Number(PORT)): Promise<http.Server> {
   }
 
   await connectMongo();
+  await AuthManager.getInstance().loadFromMongo();
   await ProfileManager.getInstance().loadFromMongo();
   await FriendsManager.getInstance().loadFromMongo();
   if (process.env.MONGODB_URI) {
     setInterval(() => {
+      AuthManager.getInstance().syncToMongo();
       ProfileManager.getInstance().syncAllToMongo();
       FriendsManager.getInstance().syncToMongo();
     }, 15000);
