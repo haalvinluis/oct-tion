@@ -1597,7 +1597,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
           ItemNameWithFlag(
             itemName: itemName,
             fontSize: 26,
-            fontWeight: FontWeight.w900,
+            fontWeight: FontWeight.w700,
             color: AppTheme.primaryText,
             isSports: isSports,
           ),
