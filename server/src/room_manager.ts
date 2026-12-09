@@ -630,6 +630,10 @@ export class RoomManager {
       if (room.auctionEngine) {
         room.auctionEngine.destroy();
       }
+      for (const p of room.players) {
+        p.acquiredItems = [];
+        p.budget = room.startingBudget ?? 1000;
+      }
       room.auctionEngine = new AuctionEngine(
         io,
         normalizedCode,
