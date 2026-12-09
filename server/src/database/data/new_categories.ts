@@ -41472,1801 +41472,1801 @@ export const RAW_COMEDIANS_INTERNATIONAL_DATA: any[] = [
 
 export const RAW_MOVIES_INTL_HERO_DATA: any[] = [
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4)",
+    "displayName": "John Wick (John Wick)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8)",
+    "displayName": "Dominic Cobb (Inception)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5)",
+    "displayName": "Maximus (Gladiator)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7)",
+    "displayName": "Neo (The Matrix)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8)",
+    "displayName": "Forrest Gump (Forrest Gump)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7)",
+    "displayName": "Cooper (Interstellar)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0)",
+    "displayName": "Aragorn (Lord of the Rings)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead)",
+    "displayName": "John Wick (John Wick) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead)",
+    "displayName": "Dominic Cobb (Inception) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead)",
+    "displayName": "Maximus (Gladiator) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead)",
+    "displayName": "Neo (The Matrix) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead)",
+    "displayName": "Cooper (Interstellar) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic)",
+    "displayName": "John Wick (John Wick) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic)",
+    "displayName": "Dominic Cobb (Inception) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic)",
+    "displayName": "Maximus (Gladiator) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic)",
+    "displayName": "Neo (The Matrix) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic)",
+    "displayName": "Cooper (Interstellar) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster)",
+    "displayName": "John Wick (John Wick) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster)",
+    "displayName": "Maximus (Gladiator) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster)",
+    "displayName": "Neo (The Matrix) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster)",
+    "displayName": "Cooper (Interstellar) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar)",
+    "displayName": "John Wick (John Wick) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar)",
+    "displayName": "Dominic Cobb (Inception) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar)",
+    "displayName": "Maximus (Gladiator) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar)",
+    "displayName": "Neo (The Matrix) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar)",
+    "displayName": "Cooper (Interstellar) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Classic)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Classic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Classic)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Classic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Classic)",
+    "displayName": "John Wick (John Wick) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Classic)",
+    "displayName": "Dominic Cobb (Inception) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Classic)",
+    "displayName": "Maximus (Gladiator) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Classic)",
+    "displayName": "Neo (The Matrix) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Classic)",
+    "displayName": "Forrest Gump (Forrest Gump) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Classic)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Classic)",
+    "displayName": "Cooper (Interstellar) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Classic)",
+    "displayName": "Aragorn (Lord of the Rings) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead #2)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead #2)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead #2)",
+    "displayName": "John Wick (John Wick) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead #2)",
+    "displayName": "Dominic Cobb (Inception) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead #2)",
+    "displayName": "Maximus (Gladiator) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead #2)",
+    "displayName": "Neo (The Matrix) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead #2)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead #2)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead #2)",
+    "displayName": "Cooper (Interstellar) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead #2)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic #2)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic #2)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic #2)",
+    "displayName": "John Wick (John Wick) (Iconic #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic #2)",
+    "displayName": "Dominic Cobb (Inception) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic #2)",
+    "displayName": "Maximus (Gladiator) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic #2)",
+    "displayName": "Neo (The Matrix) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic #2)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic #2)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic #2)",
+    "displayName": "Cooper (Interstellar) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic #2)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster #2)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster #2)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster #2)",
+    "displayName": "John Wick (John Wick) (Blockbuster #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster #2)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster #2)",
+    "displayName": "Maximus (Gladiator) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster #2)",
+    "displayName": "Neo (The Matrix) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster #2)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster #2)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster #2)",
+    "displayName": "Cooper (Interstellar) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster #2)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar #2)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar #2)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar #2)",
+    "displayName": "John Wick (John Wick) (Oscar #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar #2)",
+    "displayName": "Dominic Cobb (Inception) (Oscar #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar #2)",
+    "displayName": "Maximus (Gladiator) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar #2)",
+    "displayName": "Neo (The Matrix) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar #2)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar #2)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar #2)",
+    "displayName": "Cooper (Interstellar) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar #2)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Classic #2)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Classic #2)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Classic #2)",
+    "displayName": "John Wick (John Wick) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Classic #2)",
+    "displayName": "Dominic Cobb (Inception) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Classic #2)",
+    "displayName": "Maximus (Gladiator) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Classic #2)",
+    "displayName": "Neo (The Matrix) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Classic #2)",
+    "displayName": "Forrest Gump (Forrest Gump) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Classic #2)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Classic #2)",
+    "displayName": "Cooper (Interstellar) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Classic #2)",
+    "displayName": "Aragorn (Lord of the Rings) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead #3)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead #3)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead #3)",
+    "displayName": "John Wick (John Wick) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead #3)",
+    "displayName": "Dominic Cobb (Inception) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead #3)",
+    "displayName": "Maximus (Gladiator) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead #3)",
+    "displayName": "Neo (The Matrix) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead #3)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead #3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead #3)",
+    "displayName": "Cooper (Interstellar) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead #3)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic #3)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic #3)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic #3)",
+    "displayName": "John Wick (John Wick) (Iconic #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic #3)",
+    "displayName": "Dominic Cobb (Inception) (Iconic #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic #3)",
+    "displayName": "Maximus (Gladiator) (Iconic #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic #3)",
+    "displayName": "Neo (The Matrix) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic #3)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic #3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic #3)",
+    "displayName": "Cooper (Interstellar) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic #3)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster #3)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster #3)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster #3)",
+    "displayName": "John Wick (John Wick) (Blockbuster #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster #3)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster #3)",
+    "displayName": "Maximus (Gladiator) (Blockbuster #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster #3)",
+    "displayName": "Neo (The Matrix) (Blockbuster #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster #3)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster #3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster #3)",
+    "displayName": "Cooper (Interstellar) (Blockbuster #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster #3)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar #3)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar #3)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar #3)",
+    "displayName": "John Wick (John Wick) (Oscar #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar #3)",
+    "displayName": "Dominic Cobb (Inception) (Oscar #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar #3)",
+    "displayName": "Maximus (Gladiator) (Oscar #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar #3)",
+    "displayName": "Neo (The Matrix) (Oscar #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar #3)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar #3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar #3)",
+    "displayName": "Cooper (Interstellar) (Oscar #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar #3)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Classic #3)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Classic #3)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Classic #3)",
+    "displayName": "John Wick (John Wick) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Classic #3)",
+    "displayName": "Dominic Cobb (Inception) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Classic #3)",
+    "displayName": "Maximus (Gladiator) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Classic #3)",
+    "displayName": "Neo (The Matrix) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Classic #3)",
+    "displayName": "Forrest Gump (Forrest Gump) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Classic #3)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Classic #3)",
+    "displayName": "Cooper (Interstellar) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Classic #3)",
+    "displayName": "Aragorn (Lord of the Rings) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead #4)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead #4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead #4)",
+    "displayName": "John Wick (John Wick) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead #4)",
+    "displayName": "Dominic Cobb (Inception) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead #4)",
+    "displayName": "Maximus (Gladiator) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead #4)",
+    "displayName": "Neo (The Matrix) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead #4)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead #4)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead #4)",
+    "displayName": "Cooper (Interstellar) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead #4)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic #4)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic #4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic #4)",
+    "displayName": "John Wick (John Wick) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic #4)",
+    "displayName": "Dominic Cobb (Inception) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic #4)",
+    "displayName": "Maximus (Gladiator) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic #4)",
+    "displayName": "Neo (The Matrix) (Iconic #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic #4)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic #4)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic #4)",
+    "displayName": "Cooper (Interstellar) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic #4)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster #4)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster #4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster #4)",
+    "displayName": "John Wick (John Wick) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster #4)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster #4)",
+    "displayName": "Maximus (Gladiator) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster #4)",
+    "displayName": "Neo (The Matrix) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster #4)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster #4)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster #4)",
+    "displayName": "Cooper (Interstellar) (Blockbuster #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster #4)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar #4)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar #4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar #4)",
+    "displayName": "John Wick (John Wick) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar #4)",
+    "displayName": "Dominic Cobb (Inception) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar #4)",
+    "displayName": "Maximus (Gladiator) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar #4)",
+    "displayName": "Neo (The Matrix) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar #4)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar #4)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar #4)",
+    "displayName": "Cooper (Interstellar) (Oscar #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar #4)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Classic #4)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Classic #4)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Classic #4)",
+    "displayName": "John Wick (John Wick) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Classic #4)",
+    "displayName": "Dominic Cobb (Inception) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Classic #4)",
+    "displayName": "Maximus (Gladiator) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Classic #4)",
+    "displayName": "Neo (The Matrix) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Classic #4)",
+    "displayName": "Forrest Gump (Forrest Gump) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Classic #4)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Classic #4)",
+    "displayName": "Cooper (Interstellar) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Classic #4)",
+    "displayName": "Aragorn (Lord of the Rings) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead #5)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead #5)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead #5)",
+    "displayName": "John Wick (John Wick) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead #5)",
+    "displayName": "Dominic Cobb (Inception) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead #5)",
+    "displayName": "Maximus (Gladiator) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead #5)",
+    "displayName": "Neo (The Matrix) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead #5)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead #5)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead #5)",
+    "displayName": "Cooper (Interstellar) (Lead #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead #5)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic #5)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic #5)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic #5)",
+    "displayName": "John Wick (John Wick) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic #5)",
+    "displayName": "Dominic Cobb (Inception) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic #5)",
+    "displayName": "Maximus (Gladiator) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic #5)",
+    "displayName": "Neo (The Matrix) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic #5)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic #5)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic #5)",
+    "displayName": "Cooper (Interstellar) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic #5)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster #5)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster #5)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster #5)",
+    "displayName": "John Wick (John Wick) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster #5)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster #5)",
+    "displayName": "Maximus (Gladiator) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster #5)",
+    "displayName": "Neo (The Matrix) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster #5)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster #5)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster #5)",
+    "displayName": "Cooper (Interstellar) (Blockbuster #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster #5)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar #5)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar #5)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar #5)",
+    "displayName": "John Wick (John Wick) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar #5)",
+    "displayName": "Dominic Cobb (Inception) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar #5)",
+    "displayName": "Maximus (Gladiator) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar #5)",
+    "displayName": "Neo (The Matrix) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar #5)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar #5)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar #5)",
+    "displayName": "Cooper (Interstellar) (Oscar #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar #5)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Classic #5)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Classic #5)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Classic #5)",
+    "displayName": "John Wick (John Wick) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Classic #5)",
+    "displayName": "Dominic Cobb (Inception) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Classic #5)",
+    "displayName": "Maximus (Gladiator) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Classic #5)",
+    "displayName": "Neo (The Matrix) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Classic #5)",
+    "displayName": "Forrest Gump (Forrest Gump) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Classic #5)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Classic #5)",
+    "displayName": "Cooper (Interstellar) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Classic #5)",
+    "displayName": "Aragorn (Lord of the Rings) (Classic #5)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Lead #6)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Lead #6)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Lead #6)",
+    "displayName": "John Wick (John Wick) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Lead #6)",
+    "displayName": "Dominic Cobb (Inception) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Lead #6)",
+    "displayName": "Maximus (Gladiator) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Lead #6)",
+    "displayName": "Neo (The Matrix) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Lead #6)",
+    "displayName": "Forrest Gump (Forrest Gump) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Lead #6)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Lead #6)",
+    "displayName": "Cooper (Interstellar) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Lead #6)",
+    "displayName": "Aragorn (Lord of the Rings) (Lead #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Iconic #6)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Iconic #6)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Iconic #6)",
+    "displayName": "John Wick (John Wick) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Iconic #6)",
+    "displayName": "Dominic Cobb (Inception) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Iconic #6)",
+    "displayName": "Maximus (Gladiator) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Iconic #6)",
+    "displayName": "Neo (The Matrix) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Iconic #6)",
+    "displayName": "Forrest Gump (Forrest Gump) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Iconic #6)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Iconic #6)",
+    "displayName": "Cooper (Interstellar) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Iconic #6)",
+    "displayName": "Aragorn (Lord of the Rings) (Iconic #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Blockbuster #6)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Blockbuster #6)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Blockbuster #6)",
+    "displayName": "John Wick (John Wick) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Blockbuster #6)",
+    "displayName": "Dominic Cobb (Inception) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Blockbuster #6)",
+    "displayName": "Maximus (Gladiator) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Blockbuster #6)",
+    "displayName": "Neo (The Matrix) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Blockbuster #6)",
+    "displayName": "Forrest Gump (Forrest Gump) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Blockbuster #6)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Blockbuster #6)",
+    "displayName": "Cooper (Interstellar) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Blockbuster #6)",
+    "displayName": "Aragorn (Lord of the Rings) (Blockbuster #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Batman / Bruce Wayne (The Dark Knight • IMDb 9.0) (Oscar #6)",
+    "displayName": "Batman / Bruce Wayne (The Dark Knight) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Iron Man / Tony Stark (Avengers: Endgame • IMDb 8.4) (Oscar #6)",
+    "displayName": "Iron Man / Tony Stark (Avengers: Endgame) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "John Wick (John Wick • IMDb 7.4) (Oscar #6)",
+    "displayName": "John Wick (John Wick) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Dominic Cobb (Inception • IMDb 8.8) (Oscar #6)",
+    "displayName": "Dominic Cobb (Inception) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Maximus (Gladiator • IMDb 8.5) (Oscar #6)",
+    "displayName": "Maximus (Gladiator) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Neo (The Matrix • IMDb 8.7) (Oscar #6)",
+    "displayName": "Neo (The Matrix) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Forrest Gump (Forrest Gump • IMDb 8.8) (Oscar #6)",
+    "displayName": "Forrest Gump (Forrest Gump) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Andy Dufresne (The Shawshank Redemption • IMDb 9.3) (Oscar #6)",
+    "displayName": "Andy Dufresne (The Shawshank Redemption) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Cooper (Interstellar • IMDb 8.7) (Oscar #6)",
+    "displayName": "Cooper (Interstellar) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
   },
   {
-    "displayName": "Aragorn (Lord of the Rings • IMDb 9.0) (Oscar #6)",
+    "displayName": "Aragorn (Lord of the Rings) (Oscar #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroes"
@@ -43275,1801 +43275,1801 @@ export const RAW_MOVIES_INTL_HERO_DATA: any[] = [
 
 export const RAW_MOVIES_INTL_VILLAIN_DATA: any[] = [
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0)",
+    "displayName": "The Joker (The Dark Knight)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4)",
+    "displayName": "Thanos (Avengers: Infinity War)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7)",
+    "displayName": "Darth Vader (Star Wars)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2)",
+    "displayName": "Anton Chigurh (No Country for Old Men)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4)",
+    "displayName": "Hans Landa (Inglourious Basterds)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1)",
+    "displayName": "Voldemort (Harry Potter)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0)",
+    "displayName": "Sauron (Lord of the Rings)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7)",
+    "displayName": "Agent Smith (The Matrix)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6)",
+    "displayName": "John Doe (Se7en)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist)",
+    "displayName": "John Doe (Se7en) (Antagonist)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind)",
+    "displayName": "John Doe (Se7en) (Mastermind)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain)",
+    "displayName": "John Doe (Se7en) (Cult Villain)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic)",
+    "displayName": "The Joker (The Dark Knight) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic)",
+    "displayName": "Darth Vader (Star Wars) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic)",
+    "displayName": "Voldemort (Harry Potter) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic)",
+    "displayName": "Agent Smith (The Matrix) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic)",
+    "displayName": "John Doe (Se7en) (Iconic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Boss)",
+    "displayName": "The Joker (The Dark Knight) (Boss)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Boss)",
+    "displayName": "Thanos (Avengers: Infinity War) (Boss)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Boss)",
+    "displayName": "Darth Vader (Star Wars) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Boss)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Boss)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Boss)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Boss)",
+    "displayName": "Voldemort (Harry Potter) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Boss)",
+    "displayName": "Sauron (Lord of the Rings) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Boss)",
+    "displayName": "Agent Smith (The Matrix) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Boss)",
+    "displayName": "John Doe (Se7en) (Boss)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist #2)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist #2)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist #2)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist #2)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist #2)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist #2)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist #2)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist #2)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist #2)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist #2)",
+    "displayName": "John Doe (Se7en) (Antagonist #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind #2)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind #2)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind #2)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind #2)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind #2)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind #2)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind #2)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind #2)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind #2)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind #2)",
+    "displayName": "John Doe (Se7en) (Mastermind #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain #2)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain #2)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain #2)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain #2)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain #2)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain #2)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain #2)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain #2)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain #2)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain #2)",
+    "displayName": "John Doe (Se7en) (Cult Villain #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic #2)",
+    "displayName": "The Joker (The Dark Knight) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic #2)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic #2)",
+    "displayName": "Darth Vader (Star Wars) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic #2)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic #2)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic #2)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic #2)",
+    "displayName": "Voldemort (Harry Potter) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic #2)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic #2)",
+    "displayName": "Agent Smith (The Matrix) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic #2)",
+    "displayName": "John Doe (Se7en) (Iconic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Boss #2)",
+    "displayName": "The Joker (The Dark Knight) (Boss #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Boss #2)",
+    "displayName": "Thanos (Avengers: Infinity War) (Boss #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Boss #2)",
+    "displayName": "Darth Vader (Star Wars) (Boss #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Boss #2)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Boss #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Boss #2)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Boss #2)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Boss #2)",
+    "displayName": "Voldemort (Harry Potter) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Boss #2)",
+    "displayName": "Sauron (Lord of the Rings) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Boss #2)",
+    "displayName": "Agent Smith (The Matrix) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Boss #2)",
+    "displayName": "John Doe (Se7en) (Boss #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist #3)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist #3)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist #3)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist #3)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist #3)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist #3)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist #3)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist #3)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist #3)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist #3)",
+    "displayName": "John Doe (Se7en) (Antagonist #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind #3)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind #3)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind #3)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind #3)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind #3)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind #3)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind #3)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind #3)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind #3)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind #3)",
+    "displayName": "John Doe (Se7en) (Mastermind #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain #3)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain #3)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain #3)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain #3)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain #3)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain #3)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain #3)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain #3)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain #3)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain #3)",
+    "displayName": "John Doe (Se7en) (Cult Villain #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic #3)",
+    "displayName": "The Joker (The Dark Knight) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic #3)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic #3)",
+    "displayName": "Darth Vader (Star Wars) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic #3)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic #3)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic #3)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic #3)",
+    "displayName": "Voldemort (Harry Potter) (Iconic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic #3)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic #3)",
+    "displayName": "Agent Smith (The Matrix) (Iconic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic #3)",
+    "displayName": "John Doe (Se7en) (Iconic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Boss #3)",
+    "displayName": "The Joker (The Dark Knight) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Boss #3)",
+    "displayName": "Thanos (Avengers: Infinity War) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Boss #3)",
+    "displayName": "Darth Vader (Star Wars) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Boss #3)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Boss #3)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Boss #3)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Boss #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Boss #3)",
+    "displayName": "Voldemort (Harry Potter) (Boss #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Boss #3)",
+    "displayName": "Sauron (Lord of the Rings) (Boss #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Boss #3)",
+    "displayName": "Agent Smith (The Matrix) (Boss #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Boss #3)",
+    "displayName": "John Doe (Se7en) (Boss #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist #4)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist #4)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist #4)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist #4)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist #4)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist #4)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist #4)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist #4)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist #4)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist #4)",
+    "displayName": "John Doe (Se7en) (Antagonist #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind #4)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind #4)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind #4)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind #4)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind #4)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind #4)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind #4)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind #4)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind #4)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind #4)",
+    "displayName": "John Doe (Se7en) (Mastermind #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain #4)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain #4)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain #4)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain #4)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain #4)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain #4)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain #4)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain #4)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain #4)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain #4)",
+    "displayName": "John Doe (Se7en) (Cult Villain #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic #4)",
+    "displayName": "The Joker (The Dark Knight) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic #4)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic #4)",
+    "displayName": "Darth Vader (Star Wars) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic #4)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic #4)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic #4)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic #4)",
+    "displayName": "Voldemort (Harry Potter) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic #4)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic #4)",
+    "displayName": "Agent Smith (The Matrix) (Iconic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic #4)",
+    "displayName": "John Doe (Se7en) (Iconic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Boss #4)",
+    "displayName": "The Joker (The Dark Knight) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Boss #4)",
+    "displayName": "Thanos (Avengers: Infinity War) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Boss #4)",
+    "displayName": "Darth Vader (Star Wars) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Boss #4)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Boss #4)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Boss #4)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Boss #4)",
+    "displayName": "Voldemort (Harry Potter) (Boss #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Boss #4)",
+    "displayName": "Sauron (Lord of the Rings) (Boss #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Boss #4)",
+    "displayName": "Agent Smith (The Matrix) (Boss #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Boss #4)",
+    "displayName": "John Doe (Se7en) (Boss #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist #5)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist #5)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist #5)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist #5)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist #5)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist #5)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist #5)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist #5)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist #5)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist #5)",
+    "displayName": "John Doe (Se7en) (Antagonist #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind #5)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind #5)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind #5)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind #5)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind #5)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind #5)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind #5)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind #5)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind #5)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind #5)",
+    "displayName": "John Doe (Se7en) (Mastermind #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain #5)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain #5)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain #5)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain #5)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain #5)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain #5)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain #5)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain #5)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain #5)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain #5)",
+    "displayName": "John Doe (Se7en) (Cult Villain #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic #5)",
+    "displayName": "The Joker (The Dark Knight) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic #5)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic #5)",
+    "displayName": "Darth Vader (Star Wars) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic #5)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic #5)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic #5)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic #5)",
+    "displayName": "Voldemort (Harry Potter) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic #5)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic #5)",
+    "displayName": "Agent Smith (The Matrix) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic #5)",
+    "displayName": "John Doe (Se7en) (Iconic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Boss #5)",
+    "displayName": "The Joker (The Dark Knight) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Boss #5)",
+    "displayName": "Thanos (Avengers: Infinity War) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Boss #5)",
+    "displayName": "Darth Vader (Star Wars) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Boss #5)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Boss #5)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Boss #5)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Boss #5)",
+    "displayName": "Voldemort (Harry Potter) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Boss #5)",
+    "displayName": "Sauron (Lord of the Rings) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Boss #5)",
+    "displayName": "Agent Smith (The Matrix) (Boss #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Boss #5)",
+    "displayName": "John Doe (Se7en) (Boss #5)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Antagonist #6)",
+    "displayName": "The Joker (The Dark Knight) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Antagonist #6)",
+    "displayName": "Thanos (Avengers: Infinity War) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Antagonist #6)",
+    "displayName": "Darth Vader (Star Wars) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Antagonist #6)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Antagonist #6)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Antagonist #6)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Antagonist #6)",
+    "displayName": "Voldemort (Harry Potter) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Antagonist #6)",
+    "displayName": "Sauron (Lord of the Rings) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Antagonist #6)",
+    "displayName": "Agent Smith (The Matrix) (Antagonist #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Antagonist #6)",
+    "displayName": "John Doe (Se7en) (Antagonist #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Mastermind #6)",
+    "displayName": "The Joker (The Dark Knight) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Mastermind #6)",
+    "displayName": "Thanos (Avengers: Infinity War) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Mastermind #6)",
+    "displayName": "Darth Vader (Star Wars) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Mastermind #6)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Mastermind #6)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Mastermind #6)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Mastermind #6)",
+    "displayName": "Voldemort (Harry Potter) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Mastermind #6)",
+    "displayName": "Sauron (Lord of the Rings) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Mastermind #6)",
+    "displayName": "Agent Smith (The Matrix) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Mastermind #6)",
+    "displayName": "John Doe (Se7en) (Mastermind #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Cult Villain #6)",
+    "displayName": "The Joker (The Dark Knight) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Cult Villain #6)",
+    "displayName": "Thanos (Avengers: Infinity War) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Cult Villain #6)",
+    "displayName": "Darth Vader (Star Wars) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Cult Villain #6)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Cult Villain #6)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Cult Villain #6)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Cult Villain #6)",
+    "displayName": "Voldemort (Harry Potter) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Cult Villain #6)",
+    "displayName": "Sauron (Lord of the Rings) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Cult Villain #6)",
+    "displayName": "Agent Smith (The Matrix) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Cult Villain #6)",
+    "displayName": "John Doe (Se7en) (Cult Villain #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "The Joker (The Dark Knight • IMDb 9.0) (Iconic #6)",
+    "displayName": "The Joker (The Dark Knight) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Thanos (Avengers: Infinity War • IMDb 8.4) (Iconic #6)",
+    "displayName": "Thanos (Avengers: Infinity War) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Darth Vader (Star Wars • IMDb 8.7) (Iconic #6)",
+    "displayName": "Darth Vader (Star Wars) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hannibal Lecter (Silence of the Lambs • IMDb 8.6) (Iconic #6)",
+    "displayName": "Hannibal Lecter (Silence of the Lambs) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Anton Chigurh (No Country for Old Men • IMDb 8.2) (Iconic #6)",
+    "displayName": "Anton Chigurh (No Country for Old Men) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Hans Landa (Inglourious Basterds • IMDb 8.4) (Iconic #6)",
+    "displayName": "Hans Landa (Inglourious Basterds) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Voldemort (Harry Potter • IMDb 8.1) (Iconic #6)",
+    "displayName": "Voldemort (Harry Potter) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Sauron (Lord of the Rings • IMDb 9.0) (Iconic #6)",
+    "displayName": "Sauron (Lord of the Rings) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "Agent Smith (The Matrix • IMDb 8.7) (Iconic #6)",
+    "displayName": "Agent Smith (The Matrix) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
   },
   {
-    "displayName": "John Doe (Se7en • IMDb 8.6) (Iconic #6)",
+    "displayName": "John Doe (Se7en) (Iconic #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Villains"
@@ -45078,1801 +45078,1801 @@ export const RAW_MOVIES_INTL_VILLAIN_DATA: any[] = [
 
 export const RAW_MOVIES_INTL_HEROINE_DATA: any[] = [
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1)",
+    "displayName": "Hermione Granger (Harry Potter)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5)",
+    "displayName": "Ellen Ripley (Alien)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6)",
+    "displayName": "Sarah Connor (Terminator 2)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1)",
+    "displayName": "Furiosa (Mad Max: Fury Road)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6)",
+    "displayName": "Princess Leia (Star Wars)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7)",
+    "displayName": "Trinity (The Matrix)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2)",
+    "displayName": "Katniss Everdeen (Hunger Games)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead)",
     "powerPoints": 99,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead)",
+    "displayName": "Ellen Ripley (Alien) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead)",
+    "displayName": "Princess Leia (Star Wars) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead)",
+    "displayName": "Trinity (The Matrix) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner)",
     "powerPoints": 98,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner)",
+    "displayName": "Trinity (The Matrix) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic)",
     "powerPoints": 97,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic)",
+    "displayName": "Ellen Ripley (Alien) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic)",
+    "displayName": "Princess Leia (Star Wars) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic)",
+    "displayName": "Trinity (The Matrix) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star)",
     "powerPoints": 96,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star)",
+    "displayName": "Ellen Ripley (Alien) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star)",
+    "displayName": "Princess Leia (Star Wars) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star)",
+    "displayName": "Trinity (The Matrix) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Classic)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Classic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Classic)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Classic)",
     "powerPoints": 95,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Classic)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Classic)",
+    "displayName": "Hermione Granger (Harry Potter) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Classic)",
+    "displayName": "Ellen Ripley (Alien) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Classic)",
+    "displayName": "Sarah Connor (Terminator 2) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Classic)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Classic)",
+    "displayName": "Princess Leia (Star Wars) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Classic)",
+    "displayName": "Trinity (The Matrix) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Classic)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Classic)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead #2)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead #2)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead #2)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead #2)",
     "powerPoints": 94,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead #2)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead #2)",
+    "displayName": "Ellen Ripley (Alien) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead #2)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead #2)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead #2)",
+    "displayName": "Princess Leia (Star Wars) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead #2)",
+    "displayName": "Trinity (The Matrix) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead #2)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner #2)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner #2)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner #2)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner #2)",
     "powerPoints": 93,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner #2)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner #2)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner #2)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner #2)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner #2)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner #2)",
+    "displayName": "Trinity (The Matrix) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner #2)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic #2)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic #2)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic #2)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic #2)",
     "powerPoints": 92,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic #2)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic #2)",
+    "displayName": "Ellen Ripley (Alien) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic #2)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic #2)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic #2)",
+    "displayName": "Princess Leia (Star Wars) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic #2)",
+    "displayName": "Trinity (The Matrix) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic #2)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star #2)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star #2)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star #2)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star #2)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star #2)",
     "powerPoints": 91,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star #2)",
+    "displayName": "Ellen Ripley (Alien) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star #2)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star #2)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star #2)",
+    "displayName": "Princess Leia (Star Wars) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star #2)",
+    "displayName": "Trinity (The Matrix) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star #2)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Classic #2)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Classic #2)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Classic #2)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Classic #2)",
+    "displayName": "Hermione Granger (Harry Potter) (Classic #2)",
     "powerPoints": 90,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Classic #2)",
+    "displayName": "Ellen Ripley (Alien) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Classic #2)",
+    "displayName": "Sarah Connor (Terminator 2) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Classic #2)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Classic #2)",
+    "displayName": "Princess Leia (Star Wars) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Classic #2)",
+    "displayName": "Trinity (The Matrix) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Classic #2)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Classic #2)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead #3)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead #3)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead #3)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead #3)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead #3)",
     "powerPoints": 89,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead #3)",
+    "displayName": "Ellen Ripley (Alien) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead #3)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead #3)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead #3)",
+    "displayName": "Princess Leia (Star Wars) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead #3)",
+    "displayName": "Trinity (The Matrix) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead #3)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner #3)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner #3)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner #3)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner #3)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner #3)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner #3)",
     "powerPoints": 88,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner #3)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner #3)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner #3)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner #3)",
+    "displayName": "Trinity (The Matrix) (Award Winner #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner #3)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic #3)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic #3)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic #3)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic #3)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic #3)",
+    "displayName": "Ellen Ripley (Alien) (Iconic #3)",
     "powerPoints": 87,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic #3)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic #3)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic #3)",
+    "displayName": "Princess Leia (Star Wars) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic #3)",
+    "displayName": "Trinity (The Matrix) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic #3)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star #3)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star #3)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star #3)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star #3)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star #3)",
+    "displayName": "Ellen Ripley (Alien) (Action Star #3)",
     "powerPoints": 86,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star #3)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star #3)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star #3)",
+    "displayName": "Princess Leia (Star Wars) (Action Star #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star #3)",
+    "displayName": "Trinity (The Matrix) (Action Star #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star #3)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Classic #3)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Classic #3)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Classic #3)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Classic #3)",
+    "displayName": "Hermione Granger (Harry Potter) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Classic #3)",
+    "displayName": "Ellen Ripley (Alien) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Classic #3)",
+    "displayName": "Sarah Connor (Terminator 2) (Classic #3)",
     "powerPoints": 85,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Classic #3)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Classic #3)",
+    "displayName": "Princess Leia (Star Wars) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Classic #3)",
+    "displayName": "Trinity (The Matrix) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Classic #3)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Classic #3)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead #4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead #4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead #4)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead #4)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead #4)",
+    "displayName": "Ellen Ripley (Alien) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead #4)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead #4)",
     "powerPoints": 84,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead #4)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead #4)",
+    "displayName": "Princess Leia (Star Wars) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead #4)",
+    "displayName": "Trinity (The Matrix) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead #4)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner #4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner #4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner #4)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner #4)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner #4)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner #4)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner #4)",
     "powerPoints": 83,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner #4)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner #4)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner #4)",
+    "displayName": "Trinity (The Matrix) (Award Winner #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner #4)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic #4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic #4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic #4)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic #4)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic #4)",
+    "displayName": "Ellen Ripley (Alien) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic #4)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic #4)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic #4)",
     "powerPoints": 82,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic #4)",
+    "displayName": "Princess Leia (Star Wars) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic #4)",
+    "displayName": "Trinity (The Matrix) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic #4)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star #4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star #4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star #4)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star #4)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star #4)",
+    "displayName": "Ellen Ripley (Alien) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star #4)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star #4)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star #4)",
     "powerPoints": 81,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star #4)",
+    "displayName": "Princess Leia (Star Wars) (Action Star #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star #4)",
+    "displayName": "Trinity (The Matrix) (Action Star #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star #4)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Classic #4)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Classic #4)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Classic #4)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Classic #4)",
+    "displayName": "Hermione Granger (Harry Potter) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Classic #4)",
+    "displayName": "Ellen Ripley (Alien) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Classic #4)",
+    "displayName": "Sarah Connor (Terminator 2) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Classic #4)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Classic #4)",
     "powerPoints": 80,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Classic #4)",
+    "displayName": "Princess Leia (Star Wars) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Classic #4)",
+    "displayName": "Trinity (The Matrix) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Classic #4)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Classic #4)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead #5)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead #5)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead #5)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead #5)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead #5)",
+    "displayName": "Ellen Ripley (Alien) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead #5)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead #5)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead #5)",
+    "displayName": "Princess Leia (Star Wars) (Lead #5)",
     "powerPoints": 79,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead #5)",
+    "displayName": "Trinity (The Matrix) (Lead #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead #5)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner #5)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner #5)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner #5)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner #5)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner #5)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner #5)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner #5)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner #5)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner #5)",
     "powerPoints": 78,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner #5)",
+    "displayName": "Trinity (The Matrix) (Award Winner #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner #5)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic #5)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic #5)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic #5)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic #5)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic #5)",
+    "displayName": "Ellen Ripley (Alien) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic #5)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic #5)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic #5)",
+    "displayName": "Princess Leia (Star Wars) (Iconic #5)",
     "powerPoints": 77,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic #5)",
+    "displayName": "Trinity (The Matrix) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic #5)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star #5)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star #5)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star #5)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star #5)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star #5)",
+    "displayName": "Ellen Ripley (Alien) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star #5)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star #5)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star #5)",
+    "displayName": "Princess Leia (Star Wars) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star #5)",
+    "displayName": "Trinity (The Matrix) (Action Star #5)",
     "powerPoints": 76,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star #5)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Classic #5)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Classic #5)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Classic #5)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Classic #5)",
+    "displayName": "Hermione Granger (Harry Potter) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Classic #5)",
+    "displayName": "Ellen Ripley (Alien) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Classic #5)",
+    "displayName": "Sarah Connor (Terminator 2) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Classic #5)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Classic #5)",
+    "displayName": "Princess Leia (Star Wars) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Classic #5)",
+    "displayName": "Trinity (The Matrix) (Classic #5)",
     "powerPoints": 75,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Classic #5)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Classic #5)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Lead #6)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Lead #6)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Lead #6)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Lead #6)",
+    "displayName": "Hermione Granger (Harry Potter) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Lead #6)",
+    "displayName": "Ellen Ripley (Alien) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Lead #6)",
+    "displayName": "Sarah Connor (Terminator 2) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Lead #6)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Lead #6)",
+    "displayName": "Princess Leia (Star Wars) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Lead #6)",
+    "displayName": "Trinity (The Matrix) (Lead #6)",
     "powerPoints": 74,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Lead #6)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Lead #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Award Winner #6)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Award Winner #6)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Award Winner #6)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Award Winner #6)",
+    "displayName": "Hermione Granger (Harry Potter) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Award Winner #6)",
+    "displayName": "Ellen Ripley (Alien) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Award Winner #6)",
+    "displayName": "Sarah Connor (Terminator 2) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Award Winner #6)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Award Winner #6)",
+    "displayName": "Princess Leia (Star Wars) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Award Winner #6)",
+    "displayName": "Trinity (The Matrix) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Award Winner #6)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Award Winner #6)",
     "powerPoints": 73,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Iconic #6)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Iconic #6)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Iconic #6)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Iconic #6)",
+    "displayName": "Hermione Granger (Harry Potter) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Iconic #6)",
+    "displayName": "Ellen Ripley (Alien) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Iconic #6)",
+    "displayName": "Sarah Connor (Terminator 2) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Iconic #6)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Iconic #6)",
+    "displayName": "Princess Leia (Star Wars) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Iconic #6)",
+    "displayName": "Trinity (The Matrix) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Iconic #6)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Iconic #6)",
     "powerPoints": 72,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Black Widow / Natasha Romanoff (Endgame • IMDb 8.4) (Action Star #6)",
+    "displayName": "Black Widow / Natasha Romanoff (Endgame) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Wonder Woman / Diana Prince (Wonder Woman • IMDb 7.4) (Action Star #6)",
+    "displayName": "Wonder Woman / Diana Prince (Wonder Woman) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse • IMDb 7.0) (Action Star #6)",
+    "displayName": "Scarlet Witch / Wanda Maximoff (Multiverse) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Hermione Granger (Harry Potter • IMDb 8.1) (Action Star #6)",
+    "displayName": "Hermione Granger (Harry Potter) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Ellen Ripley (Alien • IMDb 8.5) (Action Star #6)",
+    "displayName": "Ellen Ripley (Alien) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Sarah Connor (Terminator 2 • IMDb 8.6) (Action Star #6)",
+    "displayName": "Sarah Connor (Terminator 2) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Furiosa (Mad Max: Fury Road • IMDb 8.1) (Action Star #6)",
+    "displayName": "Furiosa (Mad Max: Fury Road) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Princess Leia (Star Wars • IMDb 8.6) (Action Star #6)",
+    "displayName": "Princess Leia (Star Wars) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Trinity (The Matrix • IMDb 8.7) (Action Star #6)",
+    "displayName": "Trinity (The Matrix) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
   },
   {
-    "displayName": "Katniss Everdeen (Hunger Games • IMDb 7.2) (Action Star #6)",
+    "displayName": "Katniss Everdeen (Hunger Games) (Action Star #6)",
     "powerPoints": 71,
     "basePrice": 0,
     "provenance": "International Movie Heroines"
