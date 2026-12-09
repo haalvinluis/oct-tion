@@ -152,7 +152,6 @@ class CategoryModel {
     CategoryModel(id: 'directors', name: 'Directors', targetCount: 600),
     CategoryModel(id: 'music_directors', name: 'Music Directors', targetCount: 600),
     CategoryModel(id: 'iconic_combos', name: 'Iconic Combos', targetCount: 600),
-    CategoryModel(id: 'comedians', name: 'Iconic Comedians', targetCount: 600),
     CategoryModel(id: 'chess', name: 'Chess', targetCount: 300),
     CategoryModel(id: 'other', name: 'Other', targetCount: 150),
   ];
@@ -261,9 +260,9 @@ class CategoryModel {
     CategoryModel(id: 'iconic_combos_indian', name: 'Indian Iconic Combos', parentCategoryId: 'iconic_combos', actualCount: 300, targetCount: 300),
     CategoryModel(id: 'iconic_combos_international', name: 'International Iconic Combos', parentCategoryId: 'iconic_combos', actualCount: 300, targetCount: 300),
 
-    // Iconic Comedians (Indian & International)
-    CategoryModel(id: 'comedians_indian', name: 'Indian Comedians', parentCategoryId: 'comedians', actualCount: 300, targetCount: 300),
-    CategoryModel(id: 'comedians_international', name: 'International Comedians', parentCategoryId: 'comedians', actualCount: 300, targetCount: 300),
+    // Iconic Comedians (moved into Movies & Web Series)
+    CategoryModel(id: 'comedians_indian', name: 'Indian Comedians', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
+    CategoryModel(id: 'comedians_international', name: 'International Comedians', parentCategoryId: 'movies', actualCount: 300, targetCount: 300),
   ];
 
   /// Returns the parent category ID for a topic ID

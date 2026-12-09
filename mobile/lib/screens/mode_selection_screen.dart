@@ -254,8 +254,8 @@ class _ModeSelectionScreenState extends State<ModeSelectionScreen> {
     final allTopics = CategoryModel.getTopicsForCategory(_selectedCategory);
     if (allTopics.isEmpty) return const SizedBox.shrink();
 
-    const movieSubIds = {'movies_indian_hero', 'movies_indian_villain', 'movies_indian_heroine'};
-    const intlMovieSubIds = {'movies_intl_hero', 'movies_intl_villain', 'movies_intl_heroine'};
+    const movieSubIds = {'movies_indian_hero', 'movies_indian_villain', 'movies_indian_heroine', 'comedians_indian'};
+    const intlMovieSubIds = {'movies_intl_hero', 'movies_intl_villain', 'movies_intl_heroine', 'comedians_international'};
     const webSubIds = {'web_series_hero', 'web_series_villain', 'web_series_heroine'};
 
     final primaryTopics = allTopics
