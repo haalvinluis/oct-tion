@@ -589,8 +589,16 @@ export class CharacterDatabase {
     }));
 
     const report = DataImporter.processAndValidate(taggedData);
+    // Deduplicate by final displayName so no two items in a match have the same name
+    const seenNames = new Set<string>();
+    const uniqueRecords = report.validRecords.filter((rec: any) => {
+      const key = String(rec.displayName || '').trim().toLowerCase();
+      if (!key || seenNames.has(key)) return false;
+      seenNames.add(key);
+      return true;
+    });
     this.reportsMap.set(categoryId, report);
-    this.recordsMap.set(categoryId, report.validRecords);
+    this.recordsMap.set(categoryId, uniqueRecords);
 
     console.log(
       `[Database Import] ${categoryId}: ${report.validCount} valid records loaded (${report.duplicateCount} duplicates, ${report.invalidCount} invalid)`
