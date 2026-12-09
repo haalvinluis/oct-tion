@@ -10,6 +10,7 @@ import '../widgets/stat_badge.dart';
 import '../widgets/avatar_widget.dart';
 import '../widgets/avatar_selection_sheet.dart';
 import '../widgets/responsive_shell.dart';
+import '../widgets/powerbid_bottom_nav_bar.dart';
 import 'match_history_screen.dart';
 import 'settings_screen.dart';
 import 'welcome_auth_screen.dart';
@@ -432,6 +433,7 @@ class _ProfileScreenState extends State<ProfileScreen>
       return ResponsiveShell(
         currentIndex: 4,
         backgroundColor: AppTheme.mainBackground,
+        bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 4),
         appBar: AppBar(
           title: const Text('Player Profile'),
           centerTitle: true,
@@ -531,6 +533,7 @@ class _ProfileScreenState extends State<ProfileScreen>
     return ResponsiveShell(
       currentIndex: 4,
       backgroundColor: AppTheme.mainBackground,
+      bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 4),
       appBar: AppBar(
         backgroundColor: AppTheme.mainBackground,
         elevation: 0,

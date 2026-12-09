@@ -3,6 +3,7 @@ import '../theme/app_theme.dart';
 import '../services/socket_service.dart';
 import '../services/settings_service.dart';
 import '../widgets/responsive_shell.dart';
+import '../widgets/powerbid_bottom_nav_bar.dart';
 import 'match_details_screen.dart';
 
 class MatchHistoryScreen extends StatefulWidget {
@@ -72,6 +73,7 @@ class _MatchHistoryScreenState extends State<MatchHistoryScreen> {
     return ResponsiveShell(
       currentIndex: 3,
       backgroundColor: AppTheme.mainBackground,
+      bottomNavigationBar: const PowerBidBottomNavBar(currentIndex: 3),
       appBar: AppBar(
         title: Text(
           'My Bids & Match History',
