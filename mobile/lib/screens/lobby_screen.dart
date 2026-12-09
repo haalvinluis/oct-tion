@@ -936,6 +936,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                         child: Padding(
                                           padding: const EdgeInsets.only(bottom: 8.0),
                                           child: PlayerTile(
+                                          player: player,
                                           name: player.name,
                                           isHost: player.isHost,
                                           isMe: isMe,
