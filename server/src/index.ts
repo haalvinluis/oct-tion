@@ -8,6 +8,7 @@ import { DatabasePool } from './database/pg_pool';
 import { ProfileManager } from './database/profile_manager';
 import { AuthManager } from './database/auth_manager';
 import { FriendsManager } from './friends_manager';
+import { connectMongo } from './database/mongo';
 import path from 'path';
 
 // Load environment variables from local server .env or workspace root .env
@@ -245,6 +246,16 @@ async function startServer(port: number = Number(PORT)): Promise<http.Server> {
       console.error('[FATAL STARTUP ERROR]', err.message);
       throw err;
     }
+  }
+
+  await connectMongo();
+  await ProfileManager.getInstance().loadFromMongo();
+  await FriendsManager.getInstance().loadFromMongo();
+  if (process.env.MONGODB_URI) {
+    setInterval(() => {
+      ProfileManager.getInstance().syncAllToMongo();
+      FriendsManager.getInstance().syncToMongo();
+    }, 15000);
   }
 
   return new Promise((resolve) => {

@@ -166,6 +166,8 @@ export const ACHIEVEMENTS_CATALOG: AchievementDef[] = [
   },
 ];
 
+import { getCollection } from './mongo';
+
 export class ProfileManager {
   private static instance: ProfileManager;
 
@@ -176,6 +178,52 @@ export class ProfileManager {
   private matchesMap: Map<string, CompletedMatchRecord> = new Map();
   private processedMatchIds: Set<string> = new Set();
   private playerAchievementsMap: Map<string, Map<string, PlayerAchievement>> = new Map();
+
+  public async loadFromMongo(): Promise<void> {
+    try {
+      const profilesCol = getCollection('profiles');
+      const matchesCol = getCollection('matches');
+      if (!profilesCol || !matchesCol) return;
+
+      const profiles = await profilesCol.find({}).toArray();
+      for (const doc of profiles) {
+        const { _id, ...profile } = doc as any;
+        if (profile.id) {
+          this.profilesMap.set(profile.id, profile as PlayerProfile);
+          if (profile.publicPlayerId) this.publicPlayerIdToIdMap.set(profile.publicPlayerId, profile.id);
+          if (profile.username) this.usernameToIdMap.set(profile.username.toLowerCase(), profile.id);
+        }
+      }
+
+      const matches = await matchesCol.find({}).toArray();
+      for (const doc of matches) {
+        const { _id, ...match } = doc as any;
+        if (match.matchId) {
+          this.matchesMap.set(match.matchId, match as CompletedMatchRecord);
+        }
+      }
+      console.log(`[MongoDB] Loaded ${profiles.length} profiles and ${matches.length} matches`);
+    } catch (err) {
+      console.error('[MongoDB] ProfileManager.loadFromMongo error:', err);
+    }
+  }
+
+  public syncProfileToMongo(profile: PlayerProfile): void {
+    const col = getCollection('profiles');
+    if (!col || !profile?.id) return;
+    col.updateOne({ id: profile.id }, { $set: profile }, { upsert: true }).catch(() => {});
+  }
+
+  public syncMatchToMongo(match: CompletedMatchRecord): void {
+    const col = getCollection('matches');
+    if (!col || !match?.matchId) return;
+    col.updateOne({ matchId: match.matchId }, { $set: match }, { upsert: true }).catch(() => {});
+  }
+
+  public syncAllToMongo(): void {
+    for (const p of this.profilesMap.values()) this.syncProfileToMongo(p);
+    for (const m of this.matchesMap.values()) this.syncMatchToMongo(m);
+  }
   private coinTransactions: CoinTransactionDTO[] = [];
   private processedCoinMatchIds: Set<string> = new Set();
 

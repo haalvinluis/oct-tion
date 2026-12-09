@@ -15,6 +15,8 @@ import {
   InAppNotificationDTO,
 } from './shared/socket_events';
 
+import { getCollection } from './database/mongo';
+
 export class FriendsManager {
   private static instance: FriendsManager;
 
@@ -42,6 +44,57 @@ export class FriendsManager {
   // Active socket tracking: userId -> socketId (and socketId -> userId)
   private userToSocketMap: Map<string, string> = new Map();
   private socketToUserMap: Map<string, string> = new Map();
+
+  public async loadFromMongo(): Promise<void> {
+    try {
+      const col = getCollection('friends_state');
+      if (!col) return;
+      const doc = await col.findOne({ _id: 'global' as any });
+      if (!doc) return;
+
+      if (doc.userFriends && typeof doc.userFriends === 'object') {
+        for (const [uid, list] of Object.entries(doc.userFriends)) {
+          this.userFriendsMap.set(uid, new Set(Array.isArray(list) ? list : []));
+        }
+      }
+      if (doc.requests && typeof doc.requests === 'object') {
+        for (const [reqId, req] of Object.entries(doc.requests)) {
+          const r = req as FriendRequestRecord;
+          this.requestsMap.set(reqId, r);
+          if (r.status === 'PENDING') {
+            if (!this.userOutgoingRequestsMap.has(r.senderId)) this.userOutgoingRequestsMap.set(r.senderId, new Set());
+            this.userOutgoingRequestsMap.get(r.senderId)!.add(reqId);
+            if (!this.userIncomingRequestsMap.has(r.receiverId)) this.userIncomingRequestsMap.set(r.receiverId, new Set());
+            this.userIncomingRequestsMap.get(r.receiverId)!.add(reqId);
+          }
+        }
+      }
+      if (doc.notifications && typeof doc.notifications === 'object') {
+        for (const [uid, list] of Object.entries(doc.notifications)) {
+          this.notificationsMap.set(uid, Array.isArray(list) ? list : []);
+        }
+      }
+      console.log(`[MongoDB] Loaded friends state (${this.userFriendsMap.size} users, ${this.requestsMap.size} requests)`);
+    } catch (err) {
+      console.error('[MongoDB] FriendsManager.loadFromMongo error:', err);
+    }
+  }
+
+  public syncToMongo(): void {
+    const col = getCollection('friends_state');
+    if (!col) return;
+    const userFriends: Record<string, string[]> = {};
+    for (const [k, v] of this.userFriendsMap.entries()) userFriends[k] = Array.from(v);
+    const requests: Record<string, FriendRequestRecord> = {};
+    for (const [k, v] of this.requestsMap.entries()) requests[k] = v;
+    const notifications: Record<string, InAppNotificationRecord[]> = {};
+    for (const [k, v] of this.notificationsMap.entries()) notifications[k] = v;
+    col.updateOne(
+      { _id: 'global' as any },
+      { $set: { userFriends, requests, notifications, updatedAt: Date.now() } },
+      { upsert: true }
+    ).catch(() => {});
+  }
 
   private constructor() {}
 
