@@ -202,6 +202,20 @@ export class ProfileManager {
           this.matchesMap.set(match.matchId, match as CompletedMatchRecord);
         }
       }
+
+      const achCol = getCollection('achievements');
+      if (achCol) {
+        const achDocs = await achCol.find({}).toArray();
+        for (const doc of achDocs) {
+          const pid = (doc as any).playerId;
+          const items = (doc as any).items;
+          if (pid && items && typeof items === 'object') {
+            const m = new Map<string, PlayerAchievement>();
+            for (const [k, v] of Object.entries(items)) m.set(k, v as PlayerAchievement);
+            this.playerAchievementsMap.set(pid, m);
+          }
+        }
+      }
       console.log(`[MongoDB] Loaded ${profiles.length} profiles and ${matches.length} matches`);
     } catch (err) {
       console.error('[MongoDB] ProfileManager.loadFromMongo error:', err);
@@ -223,6 +237,14 @@ export class ProfileManager {
   public syncAllToMongo(): void {
     for (const p of this.profilesMap.values()) this.syncProfileToMongo(p);
     for (const m of this.matchesMap.values()) this.syncMatchToMongo(m);
+    const achCol = getCollection('achievements');
+    if (achCol) {
+      for (const [pid, m] of this.playerAchievementsMap.entries()) {
+        const items: Record<string, PlayerAchievement> = {};
+        for (const [k, v] of m.entries()) items[k] = v;
+        achCol.updateOne({ playerId: pid }, { $set: { playerId: pid, items } }, { upsert: true }).catch(() => {});
+      }
+    }
   }
   private coinTransactions: CoinTransactionDTO[] = [];
   private processedCoinMatchIds: Set<string> = new Set();
@@ -909,6 +931,7 @@ export class ProfileManager {
 
   public getAchievements(playerId: string): PlayerAchievementDTO[] {
     const profile = this.getOrCreateProfile(playerId);
+    this.evaluateAchievements(playerId);
     const playerUnlocks = this.playerAchievementsMap.get(playerId) || new Map();
 
     return ACHIEVEMENTS_CATALOG.map((def) => {
