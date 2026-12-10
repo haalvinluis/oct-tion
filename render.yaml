@@ -1,7 +1,7 @@
 databases:
-  - name: powerbid-db
-    databaseName: powerbid_prod
-    user: powerbid_user
+  - name: oct-tion
+    databaseName: oct_tion_prod
+    user: oct_tion_user
     plan: free
     region: oregon
 
@@ -24,7 +24,7 @@ services:
         value: "*"
       - key: DATABASE_URL
         fromDatabase:
-          name: powerbid-db
+          name: oct-tion
           property: connectionString
       - key: DB_SSL
         value: "true"
@@ -35,6 +35,6 @@ services:
       - key: GOOGLE_ANDROID_CLIENT_ID
         sync: false
       - key: INVITE_BASE_URL
-        value: "https://powerbid-game-server.onrender.com/invite"
+        value: "https://oct-tion.onrender.com/invite"
       - key: ALLOW_MOCK_OAUTH
         value: "false"

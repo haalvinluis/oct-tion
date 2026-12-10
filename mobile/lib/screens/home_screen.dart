@@ -11,6 +11,7 @@ import 'auction_screen.dart';
 import 'lobby_screen.dart';
 import '../widgets/home_header.dart';
 import '../widgets/powerbid_bottom_nav_bar.dart';
+import '../widgets/responsive_shell.dart';
 import 'friends_screen.dart';
 import 'settings_screen.dart';
 import 'match_history_screen.dart';
@@ -94,7 +95,8 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final bottomInset = MediaQuery.of(context).padding.bottom;
 
-    return Scaffold(
+    return ResponsiveShell(
+      currentIndex: 0,
       backgroundColor: AppTheme.mainBackground,
       body: SafeArea(
         bottom: false,
