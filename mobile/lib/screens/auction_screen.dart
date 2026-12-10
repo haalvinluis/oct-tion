@@ -799,7 +799,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ),
               child: Text(
                 'Room: ${SocketService.instance.currentRoomCode}',
-                style: const TextStyle(
+                style: TextStyle(
                   color: AppTheme.primaryText,
                   fontSize: 10.5,
                   fontWeight: FontWeight.w800,
