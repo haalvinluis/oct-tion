@@ -127,12 +127,6 @@ class ResponsiveShell extends StatelessWidget {
                     onTap: () => _navigateTo(context, 0),
                   ),
                   _SidebarItem(
-                    icon: Icons.grid_view_rounded,
-                    label: 'Auctions',
-                    selected: currentIndex == 1,
-                    onTap: () => _navigateTo(context, 1),
-                  ),
-                  _SidebarItem(
                     icon: Icons.gavel_rounded,
                     label: 'Create / Join',
                     selected: currentIndex == 2,
