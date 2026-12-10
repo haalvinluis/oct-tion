@@ -1,5 +1,7 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import '../widgets/google_web_button.dart';
 import '../services/auth_service.dart';
 import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
@@ -256,27 +258,30 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
                 )
               else ...[
                 // Continue with Google
-                SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: ElevatedButton.icon(
-                    style: ElevatedButton.styleFrom(
-                      backgroundColor: AppTheme.softMustardYellow,
-                      foregroundColor: const Color(0xFF1E172E),
-                      elevation: 2,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(14),
-                        side: const BorderSide(color: Colors.white, width: 1.5),
+                if (kIsWeb)
+                  Center(child: buildGoogleWebSignInButton())
+                else
+                  SizedBox(
+                    width: double.infinity,
+                    height: 54,
+                    child: ElevatedButton.icon(
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: AppTheme.softMustardYellow,
+                        foregroundColor: const Color(0xFF1E172E),
+                        elevation: 2,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(14),
+                          side: const BorderSide(color: Colors.white, width: 1.5),
+                        ),
                       ),
+                      icon: const Icon(Icons.g_mobiledata_rounded, size: 32, color: AppTheme.arcadeRed),
+                      label: const Text(
+                        'Continue with Google',
+                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+                      ),
+                      onPressed: _handleGoogleSignIn,
                     ),
-                    icon: const Icon(Icons.g_mobiledata_rounded, size: 32, color: AppTheme.arcadeRed),
-                    label: const Text(
-                      'Continue with Google',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
-                    ),
-                    onPressed: _handleGoogleSignIn,
                   ),
-                ),
                 const SizedBox(height: 14),
                 Row(
                   children: [
