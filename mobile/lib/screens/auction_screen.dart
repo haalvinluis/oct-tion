@@ -787,6 +787,27 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
               ],
             ),
           ),
+          // Room Code Badge
+          if (SocketService.instance.currentRoomCode != null) ...[
+            const SizedBox(width: 5),
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 5),
+              decoration: BoxDecoration(
+                color: AppTheme.cardBackground,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppTheme.goldBorder.withValues(alpha: 0.6)),
+              ),
+              child: Text(
+                'Room: ${SocketService.instance.currentRoomCode}',
+                style: const TextStyle(
+                  color: AppTheme.primaryText,
+                  fontSize: 10.5,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 0.5,
+                ),
+              ),
+            ),
+          ],
           // Total Match Countdown Badge
           if ((state?.totalMatchSecondsRemaining ?? 0) > 0) ...[
             const SizedBox(width: 5),
