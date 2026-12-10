@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -16,6 +17,41 @@ class WelcomeAuthScreen extends StatefulWidget {
 
 class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
   bool _isLoading = false;
+  StreamSubscription<GoogleSignInAuthenticationEvent>? _authSub;
+
+  @override
+  void initState() {
+    super.initState();
+    if (kIsWeb) {
+      _authSub = GoogleSignIn.instance.authenticationEvents.listen((event) async {
+        if (event is GoogleSignInAuthenticationEventSignIn) {
+          final idToken = event.user.authentication.idToken;
+          if (idToken != null && idToken.isNotEmpty && mounted) {
+            setState(() => _isLoading = true);
+            final res = await AuthService.instance.loginGoogle(idToken: idToken);
+            if (!mounted) return;
+            if (res['success'] == true) {
+              SocketService.instance.connect();
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (_) => const HomeScreen()),
+              );
+            } else {
+              setState(() => _isLoading = false);
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(res['error']?.toString() ?? 'Google login failed.'), backgroundColor: Colors.redAccent),
+              );
+            }
+          }
+        }
+      });
+    }
+  }
+
+  @override
+  void dispose() {
+    _authSub?.cancel();
+    super.dispose();
+  }
 
   Future<void> _handleGoogleSignIn() async {
     setState(() => _isLoading = true);
