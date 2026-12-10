@@ -116,6 +116,13 @@ export class AuctionEngine {
       });
     });
 
+    const seenItemNames = new Set<string>();
+    this.items = this.items.filter((item) => {
+      const key = (item.displayName || item.name || '').trim().toLowerCase();
+      if (!key || seenItemNames.has(key)) return false;
+      seenItemNames.add(key);
+      return true;
+    });
     this.cachedAuctionQueue = this.items.map((item) => this.toClientItem(item)!);
   }
 
