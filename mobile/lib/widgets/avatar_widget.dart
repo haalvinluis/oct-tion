@@ -141,17 +141,46 @@ class AvatarWidget extends StatelessWidget {
   }
 
   Widget _buildFallback(DefaultAvatarItem item) {
+    final isOctGift = item.id.startsWith('oct_');
     return Container(
       decoration: BoxDecoration(
         gradient: item.gradient,
         shape: BoxShape.circle,
       ),
       child: Center(
-        child: Icon(
-          item.icon,
-          size: radius * 1.0,
-          color: Colors.white,
-        ),
+        child: isOctGift
+            ? Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Icon(
+                    item.icon,
+                    size: radius * 0.72,
+                    color: Colors.white,
+                  ),
+                  const SizedBox(height: 1),
+                  Container(
+                    padding: EdgeInsets.symmetric(horizontal: radius * 0.18, vertical: 1),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.45),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      item.symbol,
+                      style: TextStyle(
+                        color: const Color(0xFFFDE047),
+                        fontSize: (radius * 0.28).clamp(7.0, 12.0),
+                        fontWeight: FontWeight.w900,
+                        letterSpacing: 0.5,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            : Icon(
+                item.icon,
+                size: radius * 1.0,
+                color: Colors.white,
+              ),
       ),
     );
   }

@@ -55,6 +55,54 @@ class AvatarService {
 
   static const List<DefaultAvatarItem> defaultAvatars = [
     DefaultAvatarItem(
+      id: 'oct_pro',
+      label: 'OCT-TION PRO',
+      icon: Icons.gavel_rounded,
+      symbol: 'PRO',
+      gradient: LinearGradient(
+        colors: [Color(0xFFDC2626), Color(0xFF991B1B)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      borderColor: AppTheme.champagneGold,
+    ),
+    DefaultAvatarItem(
+      id: 'oct_master',
+      label: 'OCT-TION MASTER',
+      icon: Icons.gavel_rounded,
+      symbol: 'MASTER',
+      gradient: LinearGradient(
+        colors: [Color(0xFFF59E0B), Color(0xFFB45309)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      borderColor: Colors.white,
+    ),
+    DefaultAvatarItem(
+      id: 'oct_legend',
+      label: 'OCT-TION LEGEND',
+      icon: Icons.gavel_rounded,
+      symbol: 'LEGEND',
+      gradient: LinearGradient(
+        colors: [Color(0xFF7C3AED), Color(0xFF4C1D95)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      borderColor: AppTheme.champagneGold,
+    ),
+    DefaultAvatarItem(
+      id: 'oct_champion',
+      label: 'OCT-TION CHAMPION',
+      icon: Icons.gavel_rounded,
+      symbol: 'CHAMP',
+      gradient: LinearGradient(
+        colors: [Color(0xFF059669), Color(0xFF064E3B)],
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+      ),
+      borderColor: AppTheme.champagneGold,
+    ),
+    DefaultAvatarItem(
       id: 'gavel',
       label: 'Power Gavel',
       icon: Icons.gavel_rounded,
