@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:path_provider/path_provider.dart';
@@ -293,6 +295,22 @@ class AvatarService {
       if (bytes.isEmpty) {
         _isProcessing = false;
         return false;
+      }
+
+      if (kIsWeb) {
+        final dataUrl = 'data:image/jpeg;base64,${base64Encode(bytes)}';
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setString(_keyAvatarType, 'gallery');
+        await prefs.setString(_keyImagePath, dataUrl);
+        PaintingBinding.instance.imageCache.clear();
+        PaintingBinding.instance.imageCache.clearLiveImages();
+        avatarNotifier.value = AvatarData(
+          isGallery: true,
+          imagePath: dataUrl,
+          defaultAvatarId: avatarNotifier.value.defaultAvatarId,
+        );
+        _isProcessing = false;
+        return true;
       }
 
       // Save to persistent application documents directory with unique timestamp
