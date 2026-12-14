@@ -39,12 +39,11 @@ class AvatarWidget extends StatelessWidget {
     Widget avatarContent;
 
     if (avatarData.isGallery && avatarData.imagePath != null) {
-      final file = File(avatarData.imagePath!);
-      if (file.existsSync()) {
+      if (kIsWeb) {
         avatarContent = ClipRRect(
           borderRadius: BorderRadius.circular(radius),
-          child: Image.file(
-            file,
+          child: Image.network(
+            avatarData.imagePath!,
             key: ValueKey(avatarData.imagePath),
             width: diameter,
             height: diameter,
@@ -53,7 +52,22 @@ class AvatarWidget extends StatelessWidget {
           ),
         );
       } else {
+        final file = File(avatarData.imagePath!);
+        if (file.existsSync()) {
+          avatarContent = ClipRRect(
+            borderRadius: BorderRadius.circular(radius),
+            child: Image.file(
+              file,
+              key: ValueKey(avatarData.imagePath),
+            width: diameter,
+            height: diameter,
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stackTrace) => _buildFallback(defaultItem),
+          ),
+        );
+      } else {
         avatarContent = _buildFallback(defaultItem);
+      }
       }
     } else {
       avatarContent = _buildFallback(defaultItem);
