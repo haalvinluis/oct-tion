@@ -82,24 +82,7 @@ class PowerBidBottomNavBar extends StatelessWidget {
                 ),
               ),
 
-              // 2. Auctions
-              Expanded(
-                child: _buildNavItem(
-                  context: context,
-                  index: 1,
-                  icon: Icons.view_carousel_rounded,
-                  label: 'Auctions',
-                  isSelected: currentIndex == 1,
-                  onPressed: () {
-                    if (currentIndex == 1) return;
-                    if (onTap != null) {
-                      onTap!(1);
-                    } else {
-                      _navigateToTab(context, const ModeSelectionScreen());
-                    }
-                  },
-                ),
-              ),
+              // 2. Auctions removed
 
               // 3. Central Floating Gavel Button
               Expanded(
