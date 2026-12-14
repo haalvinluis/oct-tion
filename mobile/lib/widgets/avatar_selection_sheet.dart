@@ -195,7 +195,7 @@ class _AvatarSelectionSheetState extends State<AvatarSelectionSheet> {
                                 'Select from Phone Gallery',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  color: AppTheme.pureWhite,
+                                  color: AppTheme.primaryText,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
@@ -265,7 +265,7 @@ class _AvatarSelectionSheetState extends State<AvatarSelectionSheet> {
                                 'Take New Photo with Camera',
                                 style: TextStyle(
                                   fontFamily: AppTheme.fontFamily,
-                                  color: AppTheme.pureWhite,
+                                  color: AppTheme.primaryText,
                                   fontSize: 14,
                                   fontWeight: FontWeight.w700,
                                 ),
