@@ -666,7 +666,7 @@ export class ProfileManager {
       totalAchievementsCount: ACHIEVEMENTS_CATALOG.length,
       winStreak: profile.winStreak || 0,
       bestWinStreak: profile.bestWinStreak || 0,
-    };
+    } as PlayerProfileDTO;
   }
 
   public getProfileByPublicId(publicId: string): PlayerProfile | undefined {
