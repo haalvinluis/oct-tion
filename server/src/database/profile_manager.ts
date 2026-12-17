@@ -609,6 +609,7 @@ export class ProfileManager {
     const profile = this.getOrCreateProfile(playerId);
     (profile as any).avatarData = avatarData;
     this.saveProfileToDatabase(profile);
+    this.syncProfileToMongo(profile);
     this.saveOfflineCache();
     return { success: true, profile };
   }
@@ -622,6 +623,7 @@ export class ProfileManager {
     (profile as any).isAgeVerified = isAgeVerified;
     (profile as any).isAdult = isAdult;
     this.saveProfileToDatabase(profile);
+    this.syncProfileToMongo(profile);
     this.saveOfflineCache();
     return { success: true, profile };
   }
