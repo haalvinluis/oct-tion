@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/app_config.dart';
 import 'socket_service.dart';
 import 'provider_auth_service.dart';
+import 'avatar_service.dart';
 
 class AuthService {
   static final AuthService _instance = AuthService._internal();
@@ -347,6 +348,9 @@ class AuthService {
       if (res['profile']['username'] != null) {
         await setUsername(res['profile']['username'] as String);
       }
+      if (res['profile']['avatarData'] is String) {
+        await AvatarService.instance.syncFromServerAvatar(res['profile']['avatarData'] as String);
+      }
       final serverPublicId = res['profile']['publicPlayerId'] as String?;
       if (serverPublicId != null && serverPublicId.isNotEmpty) {
         final normalizedId = serverPublicId.startsWith('PB-') ? 'OCT-${serverPublicId.substring(3)}' : serverPublicId;
@@ -593,6 +597,11 @@ class AuthService {
     isGuestNotifier.value = true;
     currentUserEmailNotifier.value = null;
     accountStatusNotifier.value = null;
+
+    // Reset to a fresh random guest name and default avatar
+    final randomGuestName = 'Bidder_${1000 + Random().nextInt(9000)}';
+    await setUsername(randomGuestName);
+    await AvatarService.instance.syncFromServerAvatar('default:gavel');
 
     // Sign out from third-party provider native sessions
     await ProviderAuthService.instance.signOut();
