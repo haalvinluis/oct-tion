@@ -187,6 +187,26 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       }
     });
 
+    socket.on('update_avatar', (data, ack) => {
+      try {
+        const { avatarData } = data || {};
+        if (typeof avatarData !== 'string' || avatarData.length > 500000) {
+          if (typeof ack === 'function') ack({ success: false, error: 'Invalid avatar data.' });
+          return;
+        }
+        const effectiveId = getEffectivePlayerId();
+        const res = ProfileManager.getInstance().updateAvatar(effectiveId, avatarData);
+        if (res.success && res.profile) {
+          const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
+          if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
+        } else {
+          if (typeof ack === 'function') ack({ success: false, error: res.error });
+        }
+      } catch (err: any) {
+        if (typeof ack === 'function') ack({ success: false, error: err.message });
+      }
+    });
+
     // Step 6: Get Match History
     socket.on('get_match_history', (data, ack) => {
       try {

@@ -602,6 +602,17 @@ export class ProfileManager {
     return { success: true, profile };
   }
 
+  public updateAvatar(
+    playerId: string,
+    avatarData: string
+  ): { success: boolean; error?: string; profile?: PlayerProfile } {
+    const profile = this.getOrCreateProfile(playerId);
+    (profile as any).avatarData = avatarData;
+    this.saveProfileToDatabase(profile);
+    this.saveOfflineCache();
+    return { success: true, profile };
+  }
+
   public calculateWinRate(profile: PlayerProfile): number {
     if (profile.matchesPlayed === 0) return 0;
     const rate = (profile.matchesWon / profile.matchesPlayed) * 100;
