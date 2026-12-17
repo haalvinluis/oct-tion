@@ -601,6 +601,17 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       }
     });
 
+    // Cross-device: check if the authenticated user has an active room
+    socket.on('get_active_room', (_data, ack) => {
+      try {
+        const effectiveId = getEffectivePlayerId();
+        const active = roomManager.findActiveRoomByProfileId(effectiveId);
+        if (typeof ack === 'function') ack({ success: true, active });
+      } catch (err: any) {
+        if (typeof ack === 'function') ack({ success: false, error: err.message });
+      }
+    });
+
     // Step 8: Client attempts to reconnect to an existing room using session token
     socket.on('reconnect_room', async (data, ack) => {
       try {

@@ -463,6 +463,18 @@ export class RoomManager {
     };
   }
 
+  public findActiveRoomByProfileId(profileId: string): { roomCode: string; sessionToken: string } | null {
+    if (!profileId) return null;
+    for (const [code, room] of this.rooms.entries()) {
+      if (room.auctionEngine && room.auctionEngine.phase === 'COMPLETED') continue;
+      const player = room.players.find((p) => p.profileId === profileId);
+      if (player && player.sessionToken) {
+        return { roomCode: code, sessionToken: player.sessionToken };
+      }
+    }
+    return null;
+  }
+
   public reconnectPlayer(
     socketId: string,
     sessionToken: string,
