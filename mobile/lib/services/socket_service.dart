@@ -452,7 +452,8 @@ class SocketService {
               }
             }
           } catch (_) {}
-          if (prof['avatarData'] is String && playerId == null) {
+          if (prof['avatarData'] is String &&
+              (playerId == null || playerId == AuthService.instance.effectivePlayerId)) {
             AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
           }
           completer.complete(prof);
@@ -506,7 +507,8 @@ class SocketService {
               }
             }
           } catch (_) {}
-          if (prof['avatarData'] is String && playerId == null) {
+          if (prof['avatarData'] is String &&
+              (playerId == null || playerId == AuthService.instance.effectivePlayerId)) {
             AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
           }
           completer.complete(prof);
