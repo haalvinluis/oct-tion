@@ -78,6 +78,7 @@ export function toRoomStateDTO(room: RoomState): RoomStateDTO {
       acquiredItems: p.acquiredItems,
       isConnected: p.isConnected,
       winStreak: p.winStreak ?? (p.profileId ? (ProfileManager.getInstance().getProfileById(p.profileId)?.winStreak ?? 0) : 0),
+      avatarData: p.profileId ? (ProfileManager.getInstance().getProfileById(p.profileId) as any)?.avatarData : undefined,
     })),
   };
 }
@@ -421,7 +422,7 @@ export class RoomManager {
     }
 
     const player = room.players.find((p) => p.id === socketId);
-    if (!player) {
+    if (!player || !room.auctionEngine) {
       const res = this.leaveRoom(socketId, roomCode);
       return { roomCode, ...res };
     }

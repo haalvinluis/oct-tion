@@ -650,6 +650,7 @@ export class ProfileManager {
       playerId: profile.publicPlayerId,
       username: profile.username,
       avatarText: profile.avatarText,
+      avatarData: (profile as any).avatarData,
       createdAt: profile.createdAt,
       matchesPlayed: profile.matchesPlayed,
       matchesWon: profile.matchesWon,

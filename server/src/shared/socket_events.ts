@@ -220,6 +220,7 @@ export interface PlayerProfileDTO {
   playerId: string; // Public Unique Player ID alias
   username: string;
   avatarText: string;
+  avatarData?: string;
   createdAt: string;
   matchesPlayed: number;
   matchesWon: number;
