@@ -935,7 +935,51 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                         key: ValueKey(player.id),
                                         child: Padding(
                                           padding: const EdgeInsets.only(bottom: 8.0),
-                                          child: PlayerTile(
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              showDialog(
+                                                context: context,
+                                                builder: (ctx) => AlertDialog(
+                                                  backgroundColor: AppTheme.cardBackground,
+                                                  shape: RoundedRectangleBorder(
+                                                    borderRadius: BorderRadius.circular(18),
+                                                    side: BorderSide(color: AppTheme.surfaceBorder),
+                                                  ),
+                                                  title: Row(
+                                                    children: [
+                                                      const Icon(Icons.person_rounded, color: AppTheme.goldHighlight),
+                                                      const SizedBox(width: 8),
+                                                      Expanded(
+                                                        child: Text(
+                                                          player.name,
+                                                          style: const TextStyle(fontWeight: FontWeight.bold),
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                  content: Column(
+                                                    mainAxisSize: MainAxisSize.min,
+                                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                                    children: [
+                                                      Text('Role: ${player.isHost ? "Room Host" : "Player"}'),
+                                                      const SizedBox(height: 6),
+                                                      Text('Win Streak: ${player.winStreak} 🔥'),
+                                                      if (player.publicPlayerId != null && player.publicPlayerId!.isNotEmpty) ...[
+                                                        const SizedBox(height: 6),
+                                                        Text('Player ID: ${player.publicPlayerId}'),
+                                                      ],
+                                                    ],
+                                                  ),
+                                                  actions: [
+                                                    TextButton(
+                                                      onPressed: () => Navigator.of(ctx).pop(),
+                                                      child: const Text('Close'),
+                                                    ),
+                                                  ],
+                                                ),
+                                              );
+                                            },
+                                            child: PlayerTile(
                                           player: player,
                                           name: player.name,
                                           isHost: player.isHost,
@@ -982,6 +1026,7 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                               }
                                             }
                                           },
+                                        ),
                                         ),
                                       ),
                                     );

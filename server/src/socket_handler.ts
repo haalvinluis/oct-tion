@@ -207,6 +207,26 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       }
     });
 
+    socket.on('update_age_verification', (data, ack) => {
+      try {
+        const { isAgeVerified, isAdult } = data || {};
+        const effectiveId = getEffectivePlayerId();
+        const res = ProfileManager.getInstance().updateAgeVerification(
+          effectiveId,
+          Boolean(isAgeVerified),
+          Boolean(isAdult)
+        );
+        if (res.success && res.profile) {
+          const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
+          if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
+        } else {
+          if (typeof ack === 'function') ack({ success: false, error: 'Failed to update age verification.' });
+        }
+      } catch (err: any) {
+        if (typeof ack === 'function') ack({ success: false, error: err.message });
+      }
+    });
+
     // Step 6: Get Match History
     socket.on('get_match_history', (data, ack) => {
       try {

@@ -613,6 +613,19 @@ export class ProfileManager {
     return { success: true, profile };
   }
 
+  public updateAgeVerification(
+    playerId: string,
+    isAgeVerified: boolean,
+    isAdult: boolean
+  ): { success: boolean; profile?: PlayerProfile } {
+    const profile = this.getOrCreateProfile(playerId);
+    (profile as any).isAgeVerified = isAgeVerified;
+    (profile as any).isAdult = isAdult;
+    this.saveProfileToDatabase(profile);
+    this.saveOfflineCache();
+    return { success: true, profile };
+  }
+
   public calculateWinRate(profile: PlayerProfile): number {
     if (profile.matchesPlayed === 0) return 0;
     const rate = (profile.matchesWon / profile.matchesPlayed) * 100;

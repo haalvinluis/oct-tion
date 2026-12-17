@@ -663,6 +663,10 @@ class AuthService {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setInt(_keyPlayerAge, age);
       await prefs.setBool(_keyAgeVerified, true);
+      SocketService.instance.socket?.emit('update_age_verification', {
+        'isAgeVerified': true,
+        'isAdult': age >= 18,
+      });
       debugPrint('[AuthService] Saved player age: $age (adult: ${age >= 18})');
     } catch (e) {
       debugPrint('[AuthService] Error saving player age: $e');
