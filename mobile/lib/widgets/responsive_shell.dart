@@ -3,6 +3,7 @@ import '../theme/app_theme.dart';
 import '../screens/home_screen.dart';
 import '../screens/mode_selection_screen.dart';
 import '../screens/create_join_room_screen.dart';
+import '../screens/mode_selection_screen.dart';
 import '../screens/match_history_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/friends_screen.dart';
@@ -41,7 +42,7 @@ class ResponsiveShell extends StatelessWidget {
         target = const ModeSelectionScreen();
         break;
       case 2:
-        target = const CreateJoinRoomScreen();
+        target = const ModeSelectionScreen();
         break;
       case 3:
         target = const MatchHistoryScreen();
