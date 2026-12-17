@@ -86,8 +86,8 @@ class PlayerTile extends StatelessWidget {
                         ]
                       : null,
                 ),
-                child: (!isEmpty && isMe)
-                    ? AvatarWidget(username: name, radius: 18)
+                child: (!isEmpty && isMe == true)
+                    ? const AvatarWidget(radius: 18)
                     : CircleAvatar(
                         radius: 18,
                         backgroundColor: isEmpty ? AppTheme.surfaceLight : AppTheme.primary.withValues(alpha: 0.2),
@@ -98,7 +98,7 @@ class PlayerTile extends StatelessWidget {
                                 size: 20,
                               )
                             : Text(
-                                name.isNotEmpty ? name[0].toUpperCase() : '?',
+                                (name?.isNotEmpty == true) ? name![0].toUpperCase() : '?',
                                 style: TextStyle(
                                   color: AppTheme.primary,
                                   fontWeight: FontWeight.bold,
