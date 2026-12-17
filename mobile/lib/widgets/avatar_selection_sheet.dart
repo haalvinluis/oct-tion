@@ -53,7 +53,7 @@ class _AvatarSelectionSheetState extends State<AvatarSelectionSheet> {
                   const SizedBox(width: 8),
                   Text(
                     'Profile photo updated!',
-                    style: TextStyle(color: AppTheme.warmIvory, fontWeight: FontWeight.bold),
+                    style: const TextStyle(color: Color(0xFFF9F7F5), fontWeight: FontWeight.bold),
                   ),
                 ],
               ),
@@ -77,7 +77,7 @@ class _AvatarSelectionSheetState extends State<AvatarSelectionSheet> {
             content: Text(
               'Could not access photo: $e',
               textAlign: TextAlign.center,
-              style: TextStyle(color: AppTheme.warmIvory),
+              style: const TextStyle(color: Color(0xFFF9F7F5), fontWeight: FontWeight.w600),
             ),
           ),
         );
