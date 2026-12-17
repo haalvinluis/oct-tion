@@ -474,6 +474,22 @@ class SocketService {
     return completer.future.timeout(const Duration(seconds: 5), onTimeout: () => null);
   }
 
+  Future<bool> updateAvatar(String avatarData) async {
+    connect();
+    if (!_socket!.connected) await _waitForConnection();
+    final completer = Completer<bool>();
+    _socket!.emitWithAck(
+      'update_avatar',
+      {'avatarData': avatarData},
+      ack: (response) {
+        if (!completer.isCompleted) {
+          completer.complete(response != null && response['success'] == true);
+        }
+      },
+    );
+    return completer.future.timeout(const Duration(seconds: 5), onTimeout: () => false);
+  }
+
   Future<Map<String, dynamic>?> getOtherPlayerProfile({String? playerId, String? username, String? publicPlayerId}) async {
     connect();
     if (!_socket!.connected) await _waitForConnection();
