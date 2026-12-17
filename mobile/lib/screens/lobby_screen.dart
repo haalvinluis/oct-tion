@@ -1051,11 +1051,28 @@ class _LobbyScreenState extends State<LobbyScreen> {
 
                   // Host Start Button / Participant Waiting Banner
                   if (isHost)
-                    CustomButton(
-                      label: 'Start Real-Time Auction',
-                      icon: Icons.play_arrow_rounded,
-                      isLoading: _isStarting,
-                      onPressed: _handleStartAuction,
+                    Builder(
+                      builder: (context) {
+                        final int maxP = room?.maxPlayers ?? widget.maxPlayers;
+                        final int minPlayers = maxP >= 10 ? 4 : 2;
+                        final bool hasMinPlayers = currentPlayers.length >= minPlayers;
+                        return CustomButton(
+                          label: 'Start Real-Time Auction',
+                          icon: Icons.play_arrow_rounded,
+                          type: hasMinPlayers ? ButtonType.primary : ButtonType.secondary,
+                          isLoading: _isStarting,
+                          onPressed: hasMinPlayers
+                              ? _handleStartAuction
+                              : () {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content: Text('Not enough minimum players'),
+                                      backgroundColor: Colors.redAccent,
+                                    ),
+                                  );
+                                },
+                        );
+                      },
                     )
                   else
                       Container(

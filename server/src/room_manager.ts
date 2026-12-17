@@ -618,6 +618,11 @@ export class RoomManager {
       throw new Error('Only the room host can start the auction.');
     }
 
+    const minPlayers = room.maxPlayers >= 10 ? 4 : 2;
+    if (room.players.length < minPlayers) {
+      throw new Error('Not enough minimum players.');
+    }
+
     // Always ensure current host socket ID and room.hostId match current caller socket
     if (hostPlayer) {
       hostPlayer.id = socketId;
