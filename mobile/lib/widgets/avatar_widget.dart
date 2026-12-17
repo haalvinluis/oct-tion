@@ -200,3 +200,110 @@ class AvatarWidget extends StatelessWidget {
     );
   }
 }
+
+/// Opens an Instagram/WhatsApp-style full-screen profile photo preview dialog.
+void showAvatarPreviewDialog(
+  BuildContext context, {
+  String? avatarData,
+  required String playerName,
+}) {
+  Widget content;
+  if (avatarData != null && avatarData.startsWith('data:image/')) {
+    content = Image.network(
+      avatarData,
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => _buildInitialFallback(playerName),
+    );
+  } else if (avatarData != null && avatarData.startsWith('default:')) {
+    final id = avatarData.substring('default:'.length);
+    final item = AvatarService.defaultAvatars.firstWhere(
+      (a) => a.id == id,
+      orElse: () => AvatarService.defaultAvatars.first,
+    );
+    content = Container(
+      width: 240,
+      height: 240,
+      decoration: BoxDecoration(shape: BoxShape.circle, gradient: item.gradient),
+      child: Center(
+        child: Text(
+          item.symbol,
+          style: TextStyle(
+            fontSize: item.symbol.length > 2 ? 52 : 96,
+            fontWeight: FontWeight.w900,
+            color: Colors.white,
+          ),
+        ),
+      ),
+    );
+  } else {
+    content = _buildInitialFallback(playerName);
+  }
+
+  showDialog(
+    context: context,
+    barrierColor: Colors.black.withValues(alpha: 0.9),
+    builder: (ctx) => Dialog(
+      backgroundColor: Colors.transparent,
+      insetPadding: const EdgeInsets.all(16),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          GestureDetector(
+            onTap: () => Navigator.of(ctx).pop(),
+            child: InteractiveViewer(
+              minScale: 0.8,
+              maxScale: 4.0,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: content,
+              ),
+            ),
+          ),
+          Positioned(
+            top: 8,
+            left: 12,
+            right: 48,
+            child: Text(
+              playerName,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
+              ),
+              overflow: TextOverflow.ellipsis,
+            ),
+          ),
+          Positioned(
+            top: 0,
+            right: 0,
+            child: IconButton(
+              icon: const Icon(Icons.close, color: Colors.white, size: 28),
+              onPressed: () => Navigator.of(ctx).pop(),
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _buildInitialFallback(String playerName) {
+  return Container(
+    width: 240,
+    height: 240,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      color: AppTheme.primary.withValues(alpha: 0.25),
+    ),
+    child: Center(
+      child: Text(
+        playerName.isNotEmpty ? playerName[0].toUpperCase() : '?',
+        style: TextStyle(
+          fontSize: 96,
+          fontWeight: FontWeight.bold,
+          color: AppTheme.primary,
+        ),
+      ),
+    ),
+  );
+}

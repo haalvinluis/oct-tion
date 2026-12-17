@@ -949,14 +949,46 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                                   title: Row(
                                                     children: [
                                                       isMe
-                                                          ? AvatarWidget(radius: 18)
-                                                          : CircleAvatar(
-                                                              radius: 18,
-                                                              backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
-                                                              child: Text(
-                                                                player.name.isNotEmpty ? player.name[0].toUpperCase() : '?',
-                                                                style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold),
+                                                          ? GestureDetector(
+                                                              onTap: () {
+                                                                final data = AvatarService.instance.avatarNotifier.value;
+                                                                final avData = data.isGallery ? data.imagePath : 'default:${data.defaultAvatarId}';
+                                                                showAvatarPreviewDialog(context, avatarData: avData, playerName: player.name);
+                                                              },
+                                                              child: AvatarWidget(radius: 18),
+                                                            )
+                                                          : FutureBuilder<Map<String, dynamic>?>(
+                                                              future: SocketService.instance.getOtherPlayerProfile(
+                                                                publicPlayerId: player.publicPlayerId,
+                                                                username: player.name,
                                                               ),
+                                                              builder: (context, snap) {
+                                                                final avData = snap.data?['avatarData'] as String?;
+                                                                Widget avatar;
+                                                                if (avData != null && avData.startsWith('data:image/')) {
+                                                                  avatar = CircleAvatar(
+                                                                    radius: 18,
+                                                                    backgroundImage: NetworkImage(avData),
+                                                                  );
+                                                                } else {
+                                                                  avatar = CircleAvatar(
+                                                                    radius: 18,
+                                                                    backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
+                                                                    child: Text(
+                                                                      player.name.isNotEmpty ? player.name[0].toUpperCase() : '?',
+                                                                      style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold),
+                                                                    ),
+                                                                  );
+                                                                }
+                                                                return GestureDetector(
+                                                                  onTap: () => showAvatarPreviewDialog(
+                                                                    context,
+                                                                    avatarData: avData,
+                                                                    playerName: player.name,
+                                                                  ),
+                                                                  child: avatar,
+                                                                );
+                                                              },
                                                             ),
                                                       const SizedBox(width: 10),
                                                       Expanded(
