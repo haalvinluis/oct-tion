@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 class PlatformHelper {
@@ -32,6 +33,7 @@ class PlatformHelper {
 
   /// Checks if microphone permission has been granted natively.
   static Future<bool> checkMicPermission() async {
+    if (kIsWeb) return true;
     try {
       final res = await _permissionChannel.invokeMethod<bool>('checkMicPermission');
       return res ?? false;
@@ -42,6 +44,7 @@ class PlatformHelper {
 
   /// Requests runtime microphone permission from Android system dialog.
   static Future<bool> requestMicPermission() async {
+    if (kIsWeb) return true;
     try {
       final res = await _permissionChannel.invokeMethod<bool>('requestMicPermission');
       return res ?? false;
