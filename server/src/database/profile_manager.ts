@@ -224,8 +224,13 @@ export class ProfileManager {
 
   public syncProfileToMongo(profile: PlayerProfile): void {
     const col = getCollection('profiles');
-    if (!col || !profile?.id) return;
-    col.updateOne({ id: profile.id }, { $set: profile }, { upsert: true }).catch(() => {});
+    if (!col || !profile?.id) {
+      console.warn(`[MongoDB] syncProfileToMongo skipped: col=${!!col}, id=${profile?.id}`);
+      return;
+    }
+    col.updateOne({ id: profile.id }, { $set: profile }, { upsert: true })
+      .then((res) => console.log(`[MongoDB] syncProfileToMongo(${profile.id}) matched=${res.matchedCount} modified=${res.modifiedCount} upserted=${res.upsertedCount}`))
+      .catch((err) => console.error(`[MongoDB] syncProfileToMongo(${profile.id}) error:`, err));
   }
 
   public syncMatchToMongo(match: CompletedMatchRecord): void {

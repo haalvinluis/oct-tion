@@ -197,6 +197,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
           return;
         }
         const effectiveId = getEffectivePlayerId();
+        console.log(`[Socket] update_avatar effectiveId=${effectiveId} len=${avatarData.length}`);
         const res = ProfileManager.getInstance().updateAvatar(effectiveId, avatarData);
         if (res.success && res.profile) {
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
@@ -214,6 +215,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       try {
         const { isAgeVerified, isAdult } = data || {};
         const effectiveId = getEffectivePlayerId();
+        console.log(`[Socket] update_age_verification effectiveId=${effectiveId} verified=${isAgeVerified} adult=${isAdult}`);
         const res = ProfileManager.getInstance().updateAgeVerification(
           effectiveId,
           Boolean(isAgeVerified),
