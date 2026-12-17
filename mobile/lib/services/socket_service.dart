@@ -131,6 +131,20 @@ class SocketService {
       _startPingMonitor();
       fetchNotifications();
       getCoinBalance();
+      _socket!.off('profile_updated');
+      _socket!.on('profile_updated', (data) {
+        if (data is Map) {
+          if (data['avatarData'] is String) {
+            AvatarService.instance.syncFromServerAvatar(data['avatarData'] as String);
+          }
+          if (data['isAgeVerified'] == true) {
+            AuthService.instance.isAgeVerifiedNotifier.value = true;
+          }
+          if (data['username'] is String && (data['username'] as String).trim().isNotEmpty) {
+            AuthService.instance.setUsername(data['username'] as String);
+          }
+        }
+      });
       getPlayerProfile().then((prof) {
         if (prof != null) {
           if (prof['coinBalance'] != null) {

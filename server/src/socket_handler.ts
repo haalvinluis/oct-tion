@@ -48,6 +48,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
 
     const effectiveId = (socket as any).authenticatedProfileId || (socket as any).guestPlayerId || socket.id;
     FriendsManager.getInstance().registerUserSocket(effectiveId, socket.id);
+    socket.join(`user:${effectiveId}`);
 
     // Ping check for connection latency monitoring
     socket.on('ping_check', (_data, ack) => {
@@ -178,6 +179,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         const res = ProfileManager.getInstance().updateUsername(effectiveId, sanitizedName, avatarText);
         if (res.success && res.profile) {
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
+          io.to(`user:${effectiveId}`).emit('profile_updated', profileDTO);
           if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
         } else {
           if (typeof ack === 'function') ack({ success: false, error: res.error });
@@ -198,6 +200,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         const res = ProfileManager.getInstance().updateAvatar(effectiveId, avatarData);
         if (res.success && res.profile) {
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
+          io.to(`user:${effectiveId}`).emit('profile_updated', profileDTO);
           if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
         } else {
           if (typeof ack === 'function') ack({ success: false, error: res.error });
@@ -218,6 +221,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         );
         if (res.success && res.profile) {
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
+          io.to(`user:${effectiveId}`).emit('profile_updated', profileDTO);
           if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
         } else {
           if (typeof ack === 'function') ack({ success: false, error: 'Failed to update age verification.' });
