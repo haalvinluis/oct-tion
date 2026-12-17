@@ -653,6 +653,8 @@ export class ProfileManager {
       username: profile.username,
       avatarText: profile.avatarText,
       avatarData: (profile as any).avatarData,
+      isAgeVerified: Boolean((profile as any).isAgeVerified),
+      isAdult: Boolean((profile as any).isAdult),
       createdAt: profile.createdAt,
       matchesPlayed: profile.matchesPlayed,
       matchesWon: profile.matchesWon,
