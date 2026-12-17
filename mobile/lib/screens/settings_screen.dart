@@ -3,6 +3,7 @@ import '../services/settings_service.dart';
 import '../services/audio_service.dart';
 import '../services/policy_service.dart';
 import '../services/auth_service.dart';
+import '../services/socket_service.dart';
 import '../theme/app_theme.dart';
 import 'welcome_auth_screen.dart';
 import '../widgets/responsive_shell.dart';
