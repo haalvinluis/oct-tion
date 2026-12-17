@@ -270,6 +270,33 @@ class AvatarService {
     }
   }
 
+  Future<void> syncFromServerAvatar(String? avatarData) async {
+    if (avatarData == null || avatarData.isEmpty) return;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      if (avatarData.startsWith('default:')) {
+        final avatarId = avatarData.substring('default:'.length);
+        await prefs.setString(_keyAvatarType, 'default');
+        await prefs.setString(_keyDefaultId, avatarId);
+        avatarNotifier.value = AvatarData(
+          isGallery: false,
+          imagePath: null,
+          defaultAvatarId: avatarId,
+        );
+      } else if (avatarData.startsWith('data:image/')) {
+        await prefs.setString(_keyAvatarType, 'gallery');
+        await prefs.setString(_keyImagePath, avatarData);
+        avatarNotifier.value = AvatarData(
+          isGallery: true,
+          imagePath: avatarData,
+          defaultAvatarId: avatarNotifier.value.defaultAvatarId,
+        );
+      }
+    } catch (e) {
+      debugPrint('[AvatarService] Failed to sync avatar from server: $e');
+    }
+  }
+
   /// Prompts user to pick a photo from device gallery or camera.
   Future<bool> pickAndSetGalleryPhoto({
     String? username,

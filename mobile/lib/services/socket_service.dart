@@ -11,6 +11,7 @@ import '../config/app_config.dart';
 import '../theme/app_theme.dart';
 import '../main.dart';
 import '../screens/lobby_screen.dart';
+import 'avatar_service.dart';
 import 'auth_service.dart';
 
 class SocketService {
@@ -451,6 +452,9 @@ class SocketService {
               }
             }
           } catch (_) {}
+          if (prof['avatarData'] is String && playerId == null) {
+            AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+          }
           completer.complete(prof);
         } else {
           try {
@@ -502,6 +506,9 @@ class SocketService {
               }
             }
           } catch (_) {}
+          if (prof['avatarData'] is String && playerId == null) {
+            AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+          }
           completer.complete(prof);
         } else {
           try {
