@@ -190,7 +190,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
     socket.on('update_avatar', (data, ack) => {
       try {
         const { avatarData } = data || {};
-        if (typeof avatarData !== 'string' || avatarData.length > 500000) {
+        if (typeof avatarData !== 'string' || avatarData.length > 2000000) {
           if (typeof ack === 'function') ack({ success: false, error: 'Invalid avatar data.' });
           return;
         }

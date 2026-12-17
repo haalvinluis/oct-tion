@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -219,6 +220,14 @@ class AvatarService {
       final imagePath = prefs.getString(_keyImagePath);
 
       if (type == 'gallery' && imagePath != null && imagePath.isNotEmpty) {
+        if (kIsWeb || imagePath.startsWith('data:image/')) {
+          avatarNotifier.value = AvatarData(
+            isGallery: true,
+            imagePath: imagePath,
+            defaultAvatarId: defaultId,
+          );
+          return;
+        }
         final file = File(imagePath);
         if (await file.exists()) {
           avatarNotifier.value = AvatarData(
@@ -319,14 +328,25 @@ class AvatarService {
       }
 
       // Read raw bytes from XFile to avoid scoped-storage or virtual URI file copy issues on Android
-      final bytes = await pickedFile.readAsBytes();
+      var bytes = await pickedFile.readAsBytes();
       if (bytes.isEmpty) {
         _isProcessing = false;
         return false;
       }
 
+      // Compress/downscale if image is larger than 180 KB
+      String mimeType = 'image/jpeg';
+      if (bytes.length > 180 * 1024) {
+        final compressed = await _compressImageBytes(bytes);
+        if (compressed != null && compressed.isNotEmpty) {
+          bytes = compressed;
+          mimeType = 'image/png';
+        }
+      }
+
+      final dataUrl = 'data:$mimeType;base64,${base64Encode(bytes)}';
+
       if (kIsWeb) {
-        final dataUrl = 'data:image/jpeg;base64,${base64Encode(bytes)}';
         final prefs = await SharedPreferences.getInstance();
         await prefs.setString(_keyAvatarType, 'gallery');
         await prefs.setString(_keyImagePath, dataUrl);
@@ -374,10 +394,11 @@ class AvatarService {
         defaultAvatarId: avatarNotifier.value.defaultAvatarId,
       );
 
-      // Sync avatar symbol to backend
+      // Sync avatar symbol and image data to backend
       if (username != null && username.isNotEmpty) {
         SocketService.instance.updateUsername(username, avatarText: '📷');
       }
+      SocketService.instance.socket?.emit('update_avatar', {'avatarData': dataUrl});
 
       _isProcessing = false;
       return true;
@@ -386,5 +407,28 @@ class AvatarService {
       _isProcessing = false;
       return false;
     }
+  }
+
+  /// Downscales an image using Flutter's codec so large uploads stay compact for DB storage.
+  Future<Uint8List?> _compressImageBytes(Uint8List bytes) async {
+    for (final targetWidth in [200, 140, 96]) {
+      try {
+        final codec = await ui.instantiateImageCodec(bytes, targetWidth: targetWidth);
+        final frame = await codec.getNextFrame();
+        final byteData = await frame.image.toByteData(format: ui.ImageByteFormat.png);
+        frame.image.dispose();
+        codec.dispose();
+        if (byteData != null) {
+          final result = byteData.buffer.asUint8List();
+          if (result.length <= 250 * 1024 || targetWidth == 96) {
+            return result;
+          }
+        }
+      } catch (e) {
+        debugPrint('[AvatarService] Compression at width $targetWidth failed: $e');
+        break;
+      }
+    }
+    return null;
   }
 }
