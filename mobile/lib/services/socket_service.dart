@@ -452,9 +452,13 @@ class SocketService {
               }
             }
           } catch (_) {}
-          if (prof['avatarData'] is String &&
-              (playerId == null || playerId == AuthService.instance.effectivePlayerId)) {
-            AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+          if (playerId == null || playerId == AuthService.instance.effectivePlayerId) {
+            if (prof['avatarData'] is String) {
+              AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+            }
+            if (prof['isAgeVerified'] == true) {
+              AuthService.instance.isAgeVerifiedNotifier.value = true;
+            }
           }
           completer.complete(prof);
         } else {
@@ -523,9 +527,13 @@ class SocketService {
               }
             }
           } catch (_) {}
-          if (prof['avatarData'] is String &&
-              (playerId == null || playerId == AuthService.instance.effectivePlayerId)) {
-            AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+          if (playerId == null || playerId == AuthService.instance.effectivePlayerId) {
+            if (prof['avatarData'] is String) {
+              AvatarService.instance.syncFromServerAvatar(prof['avatarData'] as String);
+            }
+            if (prof['isAgeVerified'] == true) {
+              AuthService.instance.isAgeVerifiedNotifier.value = true;
+            }
           }
           completer.complete(prof);
         } else {
