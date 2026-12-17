@@ -11,6 +11,7 @@ import '../services/audio_service.dart';
 import '../services/voice_chat_service.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/custom_button.dart';
+import '../widgets/avatar_widget.dart';
 import '../widgets/player_tile.dart';
 import '../widgets/section_header.dart';
 import '../widgets/responsive_shell.dart';
@@ -947,8 +948,17 @@ class _LobbyScreenState extends State<LobbyScreen> {
                                                   ),
                                                   title: Row(
                                                     children: [
-                                                      const Icon(Icons.person_rounded, color: AppTheme.goldHighlight),
-                                                      const SizedBox(width: 8),
+                                                      isMe
+                                                          ? AvatarWidget(radius: 18)
+                                                          : CircleAvatar(
+                                                              radius: 18,
+                                                              backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
+                                                              child: Text(
+                                                                player.name.isNotEmpty ? player.name[0].toUpperCase() : '?',
+                                                                style: TextStyle(color: AppTheme.primary, fontWeight: FontWeight.bold),
+                                                              ),
+                                                            ),
+                                                      const SizedBox(width: 10),
                                                       Expanded(
                                                         child: Text(
                                                           player.name,
