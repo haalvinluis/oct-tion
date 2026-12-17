@@ -308,9 +308,9 @@ class AvatarService {
     try {
       final XFile? pickedFile = await _picker.pickImage(
         source: source,
-        maxWidth: 800,
-        maxHeight: 800,
-        imageQuality: 88,
+        maxWidth: 256,
+        maxHeight: 256,
+        imageQuality: 70,
       );
 
       if (pickedFile == null) {
