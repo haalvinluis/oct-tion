@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -30,6 +31,12 @@ class PolicyService {
 
   /// Launches default email app with support recipient or copies email as fallback.
   static Future<bool> openSupportEmail(BuildContext context) async {
+    if (kIsWeb) {
+      final gmailUri = Uri.parse(
+        'https://mail.google.com/mail/?view=cm&to=$supportEmail&su=${Uri.encodeComponent('OCT-TION Support & Feedback')}',
+      );
+      return launchUrl(gmailUri, webOnlyWindowName: '_blank');
+    }
     final emailUri = Uri(
       scheme: 'mailto',
       path: supportEmail,
@@ -98,6 +105,7 @@ class PolicyService {
       launched = await launchUrl(
         uri,
         mode: LaunchMode.platformDefault,
+        webOnlyWindowName: '_blank',
       );
     } catch (e) {
       debugPrint('[PolicyService] LaunchMode.platformDefault error for $title: $e');
