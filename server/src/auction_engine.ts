@@ -350,6 +350,8 @@ export class AuctionEngine {
       roomState: this.getAuctionStateDTO(),
     });
 
+    this.checkAutoFinalize();
+
     return result;
   }
 

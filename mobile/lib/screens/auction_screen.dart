@@ -980,7 +980,7 @@ class _AuctionScreenState extends State<AuctionScreen> with SingleTickerProvider
                         content: Text(
                           res['message'] as String,
                           textAlign: TextAlign.center,
-                          style: TextStyle(color: AppTheme.warmIvory, fontSize: 12),
+                          style: const TextStyle(color: Color(0xFFF9F7F5), fontSize: 12, fontWeight: FontWeight.w600),
                         ),
                         duration: const Duration(milliseconds: 1400),
                       ),

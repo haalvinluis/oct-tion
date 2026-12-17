@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
+import 'avatar_widget.dart';
 import '../models/player_model.dart';
 import '../services/socket_service.dart';
 
@@ -85,15 +86,26 @@ class PlayerTile extends StatelessWidget {
                         ]
                       : null,
                 ),
-                child: CircleAvatar(
-                  radius: 18,
-                  backgroundColor: isEmpty ? AppTheme.surfaceLight : AppTheme.primary.withValues(alpha: 0.2),
-                  child: Icon(
-                    isEmpty ? Icons.person_outline : Icons.person,
-                    color: isEmpty ? AppTheme.textSecondary : AppTheme.primary,
-                    size: 20,
-                  ),
-                ),
+                child: (!isEmpty && isMe)
+                    ? AvatarWidget(username: name, radius: 18)
+                    : CircleAvatar(
+                        radius: 18,
+                        backgroundColor: isEmpty ? AppTheme.surfaceLight : AppTheme.primary.withValues(alpha: 0.2),
+                        child: isEmpty
+                            ? Icon(
+                                Icons.person_outline,
+                                color: AppTheme.textSecondary,
+                                size: 20,
+                              )
+                            : Text(
+                                name.isNotEmpty ? name[0].toUpperCase() : '?',
+                                style: TextStyle(
+                                  color: AppTheme.primary,
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                ),
+                              ),
+                      ),
               ),
               if (speaking)
                 Positioned(
