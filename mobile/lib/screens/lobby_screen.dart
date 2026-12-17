@@ -7,6 +7,7 @@ import '../models/category_model.dart';
 import '../models/room_model.dart';
 import '../models/friend_model.dart';
 import '../services/socket_service.dart';
+import '../services/avatar_service.dart';
 import '../services/audio_service.dart';
 import '../services/voice_chat_service.dart';
 import '../utils/platform_helper.dart';
