@@ -400,6 +400,63 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
           ),
           const SizedBox(height: 20),
+          ValueListenableBuilder<bool>(
+            valueListenable: AuthService.instance.isLoggedInNotifier,
+            builder: (context, isLoggedIn, _) {
+              return Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: AppTheme.cardBackground,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: AppTheme.surfaceBorder),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      isLoggedIn ? Icons.cloud_done_rounded : Icons.cloud_off_rounded,
+                      color: isLoggedIn ? Colors.greenAccent : AppTheme.textSecondary,
+                      size: 28,
+                    ),
+                    const SizedBox(width: 14),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const Text(
+                            'Cross-Device Sync',
+                            style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
+                          ),
+                          const SizedBox(height: 2),
+                          Text(
+                            isLoggedIn
+                                ? 'Synced across devices via your Google account'
+                                : 'Sign in with Google to sync across devices',
+                            style: TextStyle(color: AppTheme.textSecondary, fontSize: 12),
+                          ),
+                        ],
+                      ),
+                    ),
+                    TextButton.icon(
+                      icon: const Icon(Icons.sync_rounded, size: 18),
+                      label: const Text('Sync Now'),
+                      onPressed: () async {
+                        await SocketService.instance.getPlayerProfile();
+                        await AuthService.instance.refreshAccountStatus();
+                        if (!mounted) return;
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text('Profile & avatar synced!'),
+                            backgroundColor: Colors.green,
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
           SizedBox(
             width: double.infinity,
             height: 50,
