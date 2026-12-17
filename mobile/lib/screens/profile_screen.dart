@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../theme/app_theme.dart';
 import '../services/socket_service.dart';
+import '../services/audio_service.dart';
+import '../services/policy_service.dart';
 import '../services/auth_service.dart';
 import '../services/provider_auth_service.dart';
 import '../services/settings_service.dart';
@@ -1884,6 +1886,20 @@ class _AuthModalWidgetState extends State<_AuthModalWidget> {
           const SizedBox(height: 12),
           Divider(color: AppTheme.surfaceBorder, height: 1),
           const SizedBox(height: 12),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () {
+              AudioService().playSfx(SfxType.buttonClick);
+              PolicyService.openSupportEmail(context);
+            },
+            icon: const Icon(Icons.bug_report_outlined, size: 18),
+            label: const Text('Report a Bug'),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: AppTheme.textSecondary,
+              side: BorderSide(color: AppTheme.surfaceBorder),
+            ),
+          ),
+          const SizedBox(height: 16),
           const LegalLinksFooter(showDisclaimer: true),
           const SizedBox(height: 8),
         ],

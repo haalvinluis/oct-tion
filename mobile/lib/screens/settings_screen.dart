@@ -384,6 +384,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       PolicyService.openSupportEmail(context);
                     },
                   ),
+                  Divider(color: AppTheme.surfaceLight, height: 1),
+                  ListTile(
+                    leading: const Icon(Icons.bug_report_outlined, color: AppTheme.accent),
+                    title: const Text('Report a Bug', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+                    subtitle: Text('Send bug details to oct.tion@gmail.com', style: TextStyle(color: AppTheme.textSecondary, fontSize: 12)),
+                    trailing: Icon(Icons.open_in_new_rounded, size: 18, color: AppTheme.textSecondary),
+                    onTap: () {
+                      AudioService().playSfx(SfxType.buttonClick);
+                      PolicyService.openSupportEmail(context);
+                    },
+                  ),
                 ],
               ),
             ),
