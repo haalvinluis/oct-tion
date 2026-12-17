@@ -264,6 +264,7 @@ class AvatarService {
       if (username != null && username.isNotEmpty) {
         SocketService.instance.updateUsername(username, avatarText: item.symbol);
       }
+      SocketService.instance.socket?.emit('update_avatar', {'avatarData': 'default:$avatarId'});
     } catch (e) {
       debugPrint('[AvatarService] Failed to set default avatar: $e');
     }
@@ -309,6 +310,7 @@ class AvatarService {
           imagePath: dataUrl,
           defaultAvatarId: avatarNotifier.value.defaultAvatarId,
         );
+        SocketService.instance.socket?.emit('update_avatar', {'avatarData': dataUrl});
         _isProcessing = false;
         return true;
       }
