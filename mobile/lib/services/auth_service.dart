@@ -675,10 +675,31 @@ class AuthService {
       SocketService.instance.socket?.emit('update_age_verification', {
         'isAgeVerified': true,
         'isAdult': age >= 18,
+        'playerAge': age,
       });
       debugPrint('[AuthService] Saved player age: $age (adult: ${age >= 18})');
     } catch (e) {
       debugPrint('[AuthService] Error saving player age: $e');
+    }
+  }
+
+  /// Applies server-authoritative age verification without re-emitting to the server.
+  Future<void> applyServerAgeVerification({
+    required bool isAgeVerified,
+    bool? isAdult,
+    int? playerAge,
+  }) async {
+    isAgeVerifiedNotifier.value = isAgeVerified;
+    final resolvedAge = (playerAge != null && playerAge > 0)
+        ? playerAge
+        : (isAdult == true && playerAgeNotifier.value < 18 ? 18 : playerAgeNotifier.value);
+    playerAgeNotifier.value = resolvedAge;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_keyAgeVerified, isAgeVerified);
+      await prefs.setInt(_keyPlayerAge, resolvedAge);
+    } catch (e) {
+      debugPrint('[AuthService] Error persisting server age verification: $e');
     }
   }
 }

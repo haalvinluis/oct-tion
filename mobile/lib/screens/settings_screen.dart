@@ -4,6 +4,7 @@ import '../services/audio_service.dart';
 import '../services/policy_service.dart';
 import '../services/auth_service.dart';
 import '../services/socket_service.dart';
+import '../services/sync_service.dart';
 import '../theme/app_theme.dart';
 import 'welcome_auth_screen.dart';
 import '../widgets/responsive_shell.dart';
@@ -439,15 +440,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     TextButton.icon(
                       icon: const Icon(Icons.sync_rounded, size: 18),
-                      label: const Text('Sync Now'),
+                      label: ValueListenableBuilder<String?>(
+                        valueListenable: SyncService.instance.syncStatusNotifier,
+                        builder: (context, status, _) => Text(status ?? 'Sync Now'),
+                      ),
                       onPressed: () async {
-                        await SocketService.instance.getPlayerProfile();
-                        await AuthService.instance.refreshAccountStatus();
+                        final ok = await SyncService.instance.syncAll();
                         if (!mounted) return;
                         ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(
-                            content: Text('Profile & avatar synced!'),
-                            backgroundColor: Colors.green,
+                          SnackBar(
+                            content: Text(ok
+                                ? (SyncService.instance.syncStatusNotifier.value ?? 'Synced!')
+                                : 'Sync failed — check connection'),
+                            backgroundColor: ok ? Colors.green : Colors.redAccent,
                           ),
                         );
                       },

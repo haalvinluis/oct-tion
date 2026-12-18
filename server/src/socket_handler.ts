@@ -46,9 +46,48 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
   io.on('connection', (socket: Socket) => {
     console.log(`[Socket] Connected: ${socket.id}`);
 
-    const effectiveId = (socket as any).authenticatedProfileId || (socket as any).guestPlayerId || socket.id;
-    FriendsManager.getInstance().registerUserSocket(effectiveId, socket.id);
-    socket.join(`user:${effectiveId}`);
+    let currentBoundProfileId = (socket as any).authenticatedProfileId || (socket as any).guestPlayerId || socket.id;
+    const bindProfile = (newProfileId: string) => {
+      if (!newProfileId) return;
+      if (currentBoundProfileId && currentBoundProfileId !== newProfileId) {
+        socket.leave(`user:${currentBoundProfileId}`);
+      }
+      currentBoundProfileId = newProfileId;
+      FriendsManager.getInstance().registerUserSocket(newProfileId, socket.id);
+      socket.join(`user:${newProfileId}`);
+    };
+    const broadcastSync = (profileId: string, eventName: string, payload: any) => {
+      const roomName = `user:${profileId}`;
+      const roomSize = io.sockets.adapter.rooms.get(roomName)?.size ?? 0;
+      console.log(`[Sync] profile=${profileId} event=${eventName} sockets=${roomSize}`);
+      io.to(roomName).emit(eventName, payload);
+    };
+    bindProfile(currentBoundProfileId);
+
+    socket.on('sync_all', (_data, ack) => {
+      try {
+        const effectiveId = getEffectivePlayerId();
+        bindProfile(effectiveId);
+        const profile = ProfileManager.getInstance().getProfileDTO(effectiveId);
+        const friends = FriendsManager.getInstance().getFriendsList(effectiveId);
+        const friendRequests = FriendsManager.getInstance().getFriendRequests(effectiveId);
+        const notifications = FriendsManager.getInstance().getNotifications(effectiveId);
+        const activeRoom = roomManager.findActiveRoomByProfileId(effectiveId);
+        if (typeof ack === 'function') {
+          ack({
+            success: true,
+            profile,
+            friends,
+            friendRequests,
+            notifications,
+            activeRoom,
+            updatedAt: Date.now(),
+          });
+        }
+      } catch (err: any) {
+        if (typeof ack === 'function') ack({ success: false, error: err.message });
+      }
+    });
 
     // Ping check for connection latency monitoring
     socket.on('ping_check', (_data, ack) => {
@@ -189,7 +228,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       }
     });
 
-    socket.on('update_avatar', (data, ack) => {
+    socket.on('update_avatar', async (data, ack) => {
       try {
         const { avatarData } = data || {};
         if (typeof avatarData !== 'string' || avatarData.length > 2000000) {
@@ -200,8 +239,9 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
         console.log(`[Socket] update_avatar effectiveId=${effectiveId} len=${avatarData.length}`);
         const res = ProfileManager.getInstance().updateAvatar(effectiveId, avatarData);
         if (res.success && res.profile) {
+          await ProfileManager.getInstance().syncProfileToMongo(res.profile);
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
-          io.to(`user:${effectiveId}`).emit('profile_updated', profileDTO);
+          broadcastSync(effectiveId, 'profile_updated', profileDTO);
           if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
         } else {
           if (typeof ack === 'function') ack({ success: false, error: res.error });
@@ -211,19 +251,21 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
       }
     });
 
-    socket.on('update_age_verification', (data, ack) => {
+    socket.on('update_age_verification', async (data, ack) => {
       try {
-        const { isAgeVerified, isAdult } = data || {};
+        const { isAgeVerified, isAdult, playerAge } = data || {};
         const effectiveId = getEffectivePlayerId();
         console.log(`[Socket] update_age_verification effectiveId=${effectiveId} verified=${isAgeVerified} adult=${isAdult}`);
         const res = ProfileManager.getInstance().updateAgeVerification(
           effectiveId,
           Boolean(isAgeVerified),
-          Boolean(isAdult)
+          Boolean(isAdult),
+          typeof playerAge === 'number' ? playerAge : undefined
         );
         if (res.success && res.profile) {
+          await ProfileManager.getInstance().syncProfileToMongo(res.profile);
           const profileDTO = ProfileManager.getInstance().getProfileDTO(effectiveId);
-          io.to(`user:${effectiveId}`).emit('profile_updated', profileDTO);
+          broadcastSync(effectiveId, 'profile_updated', profileDTO);
           if (typeof ack === 'function') ack({ success: true, profile: profileDTO });
         } else {
           if (typeof ack === 'function') ack({ success: false, error: 'Failed to update age verification.' });

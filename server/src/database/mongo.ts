@@ -15,6 +15,12 @@ export async function connectMongo(): Promise<Db | null> {
     await client.connect();
     db = client.db(process.env.MONGODB_DB || 'octtion');
     console.log(`[MongoDB] Connected to database "${db.databaseName}"`);
+    await Promise.all([
+      db.collection('profiles').createIndex({ id: 1 }, { unique: true }).catch(() => {}),
+      db.collection('profiles').createIndex({ publicPlayerId: 1 }).catch(() => {}),
+      db.collection('matches').createIndex({ matchId: 1 }).catch(() => {}),
+      db.collection('achievements').createIndex({ playerId: 1 }).catch(() => {}),
+    ]);
     return db;
   } catch (err) {
     console.error('[MongoDB] Connection failed, falling back to in-memory:', err);

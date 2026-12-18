@@ -222,15 +222,26 @@ export class ProfileManager {
     }
   }
 
-  public syncProfileToMongo(profile: PlayerProfile): void {
+  public async syncProfileToMongo(profile: PlayerProfile): Promise<boolean> {
     const col = getCollection('profiles');
     if (!col || !profile?.id) {
       console.warn(`[MongoDB] syncProfileToMongo skipped: col=${!!col}, id=${profile?.id}`);
-      return;
+      return false;
     }
-    col.updateOne({ id: profile.id }, { $set: profile }, { upsert: true })
-      .then((res) => console.log(`[MongoDB] syncProfileToMongo(${profile.id}) matched=${res.matchedCount} modified=${res.modifiedCount} upserted=${res.upsertedCount}`))
-      .catch((err) => console.error(`[MongoDB] syncProfileToMongo(${profile.id}) error:`, err));
+    try {
+      const doc: any = {
+        ...profile,
+        categoriesPlayed: Array.from(profile.categoriesPlayed || []),
+        updatedAt: Date.now(),
+      };
+      (profile as any).updatedAt = doc.updatedAt;
+      const res = await col.updateOne({ id: profile.id }, { $set: doc }, { upsert: true });
+      console.log(`[MongoDB] syncProfileToMongo(${profile.id}) matched=${res.matchedCount} modified=${res.modifiedCount} upserted=${res.upsertedCount}`);
+      return true;
+    } catch (err) {
+      console.error(`[MongoDB] syncProfileToMongo(${profile.id}) error:`, err);
+      return false;
+    }
   }
 
   public syncMatchToMongo(match: CompletedMatchRecord): void {
@@ -622,11 +633,15 @@ export class ProfileManager {
   public updateAgeVerification(
     playerId: string,
     isAgeVerified: boolean,
-    isAdult: boolean
+    isAdult: boolean,
+    playerAge?: number
   ): { success: boolean; profile?: PlayerProfile } {
     const profile = this.getOrCreateProfile(playerId);
     (profile as any).isAgeVerified = isAgeVerified;
     (profile as any).isAdult = isAdult;
+    if (typeof playerAge === 'number' && Number.isFinite(playerAge)) {
+      (profile as any).playerAge = playerAge;
+    }
     this.saveProfileToDatabase(profile);
     this.syncProfileToMongo(profile);
     this.saveOfflineCache();
@@ -660,6 +675,8 @@ export class ProfileManager {
       avatarData: (profile as any).avatarData,
       isAgeVerified: Boolean((profile as any).isAgeVerified),
       isAdult: Boolean((profile as any).isAdult),
+      playerAge: (profile as any).playerAge ?? 18,
+      updatedAt: (profile as any).updatedAt ?? Date.now(),
       createdAt: profile.createdAt,
       matchesPlayed: profile.matchesPlayed,
       matchesWon: profile.matchesWon,

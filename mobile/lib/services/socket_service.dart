@@ -13,6 +13,7 @@ import '../main.dart';
 import '../screens/lobby_screen.dart';
 import 'avatar_service.dart';
 import 'auth_service.dart';
+import 'sync_service.dart';
 
 class SocketService {
   static final SocketService _instance = SocketService._internal();
@@ -134,17 +135,10 @@ class SocketService {
       _socket!.off('profile_updated');
       _socket!.on('profile_updated', (data) {
         if (data is Map) {
-          if (data['avatarData'] is String) {
-            AvatarService.instance.syncFromServerAvatar(data['avatarData'] as String);
-          }
-          if (data['isAgeVerified'] == true) {
-            AuthService.instance.isAgeVerifiedNotifier.value = true;
-          }
-          if (data['username'] is String && (data['username'] as String).trim().isNotEmpty) {
-            AuthService.instance.setUsername(data['username'] as String);
-          }
+          SyncService.instance.applyProfile(Map<String, dynamic>.from(data));
         }
       });
+      SyncService.instance.syncAll();
       getPlayerProfile().then((prof) {
         if (prof != null) {
           if (prof['coinBalance'] != null) {
@@ -489,6 +483,22 @@ class SocketService {
       },
     );
 
+    return completer.future.timeout(const Duration(seconds: 5), onTimeout: () => null);
+  }
+
+  Future<Map<String, dynamic>?> emitSyncAll() async {
+    connect();
+    if (!_socket!.connected) await _waitForConnection();
+    final completer = Completer<Map<String, dynamic>?>();
+    _socket!.emitWithAck(
+      'sync_all',
+      {},
+      ack: (response) {
+        if (!completer.isCompleted) {
+          completer.complete(response is Map ? Map<String, dynamic>.from(response) : null);
+        }
+      },
+    );
     return completer.future.timeout(const Duration(seconds: 5), onTimeout: () => null);
   }
 
