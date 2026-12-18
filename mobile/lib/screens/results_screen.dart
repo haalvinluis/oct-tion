@@ -423,7 +423,6 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     final isHost = room != null &&
                         ((mySocketId != null && room.hostId == mySocketId) ||
                             room.players.any((p) => p.isHost && mySocketId != null && p.id == mySocketId));
-                    SocketService.instance.auctionStateNotifier.value = null;
                     Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
