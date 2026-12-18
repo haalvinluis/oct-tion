@@ -392,7 +392,7 @@ class _FriendsScreenState extends State<FriendsScreen>
                       FutureBuilder<Map<String, dynamic>?>(
                         future: SocketService.instance.getOtherPlayerProfile(
                           publicPlayerId: friend.publicPlayerId,
-                          username: friend.username,
+                          username: friend.publicPlayerId.isEmpty ? friend.username : null,
                         ),
                         builder: (context, snap) {
                           final avData = snap.data?['avatarData'] as String?;
