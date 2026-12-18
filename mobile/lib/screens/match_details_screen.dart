@@ -128,8 +128,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> {
                                   Chip(
                                     label: Text(category),
                                     backgroundColor: AppTheme.primary.withValues(alpha: 0.3),
-                                    labelStyle: const TextStyle(
-                                      color: AppTheme.accent,
+                                    labelStyle: TextStyle(
+                                      color: AppTheme.textPrimary,
                                       fontWeight: FontWeight.bold,
                                       fontSize: 11,
                                     ),
@@ -261,8 +261,8 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> {
                                           Chip(
                                             label: Text('$itemsWon Won'),
                                             backgroundColor: AppTheme.primary.withValues(alpha: 0.3),
-                                            labelStyle: const TextStyle(
-                                              color: AppTheme.accent,
+                                            labelStyle: TextStyle(
+                                              color: AppTheme.textPrimary,
                                               fontWeight: FontWeight.bold,
                                               fontSize: 11,
                                             ),
