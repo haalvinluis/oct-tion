@@ -434,13 +434,22 @@ class _FriendsScreenState extends State<FriendsScreen>
                       children: [
                         Row(
                           children: [
-                            Text(
-                              friend.username,
-                              style: TextStyle(
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                                color: AppTheme.textPrimary,
+                            FutureBuilder<Map<String, dynamic>?>(
+                              future: SocketService.instance.getOtherPlayerProfile(
+                                publicPlayerId: friend.publicPlayerId,
+                                username: friend.publicPlayerId.isEmpty ? friend.username : null,
                               ),
+                              builder: (context, snap) {
+                                final liveName = (snap.data?['username'] as String?) ?? friend.username;
+                                return Text(
+                                  liveName,
+                                  style: TextStyle(
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.bold,
+                                    color: AppTheme.textPrimary,
+                                  ),
+                                );
+                              },
                             ),
                             const SizedBox(width: 8),
                             Container(
