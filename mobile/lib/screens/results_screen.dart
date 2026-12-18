@@ -213,7 +213,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                                       child: Text(
                                         '#$rank',
                                         style: TextStyle(
-                                          color: rank == 1 ? Colors.black : Colors.white,
+                                          color: rank == 1 ? Colors.black : AppTheme.textPrimary,
                                           fontSize: 12,
                                           fontWeight: FontWeight.bold,
                                         ),

@@ -233,7 +233,7 @@ class _MatchDetailsScreenState extends State<MatchDetailsScreen> {
                                               child: Text(
                                                 '#$rank',
                                                 style: TextStyle(
-                                                  color: rank == 1 ? Colors.black : Colors.white,
+                                                  color: rank == 1 ? Colors.black : AppTheme.textPrimary,
                                                   fontSize: 11,
                                                   fontWeight: FontWeight.bold,
                                                 ),
