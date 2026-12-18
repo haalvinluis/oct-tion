@@ -585,6 +585,8 @@ class AuthService {
       await prefs.remove(_keyUserEmail);
       await prefs.remove(_keyAccountId);
       await prefs.remove(_keyProfileId);
+      await prefs.remove(_keyAgeVerified);
+      await prefs.remove(_keyPlayerAge);
     } catch (e) {
       debugPrint('[AuthService] Error clearing session from storage: $e');
     }
@@ -598,7 +600,9 @@ class AuthService {
     currentUserEmailNotifier.value = null;
     accountStatusNotifier.value = null;
 
-    // Reset to a fresh random guest name and default avatar
+    // Reset to a fresh random guest name, default avatar, and unverified age
+    isAgeVerifiedNotifier.value = false;
+    playerAgeNotifier.value = 18;
     final randomGuestName = 'Bidder_${1000 + Random().nextInt(9000)}';
     await setUsername(randomGuestName);
     await AvatarService.instance.syncFromServerAvatar('default:gavel');
