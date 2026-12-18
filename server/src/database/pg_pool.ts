@@ -95,12 +95,13 @@ export class DatabasePool {
       }
     } catch (err: any) {
       this.isConnected = false;
-      const isProd = process.env.NODE_ENV === 'production' || process.env.DB_REQUIRED === 'true';
+      const hasMongo = Boolean(process.env.MONGODB_URI && process.env.MONGODB_URI.trim().length > 0);
+      const isProd = (process.env.NODE_ENV === 'production' || process.env.DB_REQUIRED === 'true') && !hasMongo;
       const cleanMsg = `PostgreSQL connection check failed: ${err.message}`;
       if (isProd) {
         throw new Error(`[FATAL DATABASE ERROR] Production requires a persistent PostgreSQL database. ${cleanMsg}`);
       }
-      console.warn(`[Database Warning] ${cleanMsg}. Development mode continuing.`);
+      console.warn(`[Database] ${hasMongo ? 'Running in MongoDB-only mode (PostgreSQL disabled).' : cleanMsg}`);
       return false;
     }
   }
