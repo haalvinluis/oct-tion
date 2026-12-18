@@ -175,7 +175,7 @@ export function registerSocketHandlers(io: Server, roomManager: RoomManager) {
 
           if (incomingUsername && incomingUsername.length >= 3) {
             const sanitized = SecurityMiddleware.sanitizeString(incomingUsername, 20);
-            const isGeneric = sanitized.startsWith('Guest_') || sanitized.startsWith('Player_') || sanitized === 'GuestPlayer';
+            const isGeneric = sanitized.startsWith('Guest_') || sanitized.startsWith('Player_') || sanitized.startsWith('Bidder_') || sanitized === 'GuestPlayer';
             if (!isGeneric) {
               const existing = ProfileManager.getInstance().getProfileById(targetId);
               if (!existing || !existing.username || existing.username.startsWith('Guest_') || existing.username.startsWith('Player_') || existing.username === 'GuestPlayer') {

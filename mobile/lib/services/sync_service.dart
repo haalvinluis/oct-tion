@@ -37,7 +37,8 @@ class SyncService {
       final isGeneric = uname.isEmpty ||
           uname == 'GuestPlayer' ||
           uname.startsWith('Guest_') ||
-          uname.startsWith('Player_');
+          uname.startsWith('Player_') ||
+          uname.startsWith('Bidder_');
       if (!isGeneric) {
         await AuthService.instance.setUsername(uname);
       }
