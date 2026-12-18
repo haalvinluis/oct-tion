@@ -233,18 +233,6 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
                       ),
                     ],
                   ),
-                  TextButton(
-                    onPressed: _isLoading ? null : _showEmailAuthDialog,
-                    child: Text(
-                      'Log In',
-                      style: TextStyle(
-                        fontFamily: AppTheme.fontFamily,
-                        fontSize: 15,
-                        fontWeight: FontWeight.w700,
-                        color: AppTheme.textPrimary,
-                      ),
-                    ),
-                  ),
                 ],
               ),
               const Spacer(),
@@ -328,26 +316,6 @@ class _WelcomeAuthScreenState extends State<WelcomeAuthScreen> {
                     ),
                     Expanded(child: Divider(color: AppTheme.surfaceBorder)),
                   ],
-                ),
-                const SizedBox(height: 14),
-
-                // Continue with Email
-                SizedBox(
-                  width: double.infinity,
-                  height: 54,
-                  child: OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: AppTheme.textPrimary,
-                      side: BorderSide(color: AppTheme.surfaceBorder, width: 1.5),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-                    ),
-                    icon: const Icon(Icons.email_outlined, size: 22),
-                    label: const Text(
-                      'Continue with Email',
-                      style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700),
-                    ),
-                    onPressed: _showEmailAuthDialog,
-                  ),
                 ),
                 const SizedBox(height: 16),
 
