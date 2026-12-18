@@ -423,7 +423,8 @@ class _ResultsScreenState extends State<ResultsScreen> {
                     final isHost = room != null &&
                         ((mySocketId != null && room.hostId == mySocketId) ||
                             room.players.any((p) => p.isHost && mySocketId != null && p.id == mySocketId));
-                    Navigator.pushReplacement(
+                    SocketService.instance.auctionStateNotifier.value = null;
+                    Navigator.pushAndRemoveUntil(
                       context,
                       MaterialPageRoute(
                         builder: (_) => LobbyScreen(
@@ -436,6 +437,7 @@ class _ResultsScreenState extends State<ResultsScreen> {
                           isHost: isHost,
                         ),
                       ),
+                      (route) => route.isFirst,
                     );
                   },
                 ),
