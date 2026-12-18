@@ -389,13 +389,28 @@ class _FriendsScreenState extends State<FriendsScreen>
                 children: [
                   Stack(
                     children: [
-                      CircleAvatar(
-                        radius: 24,
-                        backgroundColor: AppTheme.primary,
-                        child: Text(
-                          friend.avatarText,
-                          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                      FutureBuilder<Map<String, dynamic>?>(
+                        future: SocketService.instance.getOtherPlayerProfile(
+                          publicPlayerId: friend.publicPlayerId,
+                          username: friend.username,
                         ),
+                        builder: (context, snap) {
+                          final avData = snap.data?['avatarData'] as String?;
+                          if (avData != null && avData.startsWith('data:image/')) {
+                            return CircleAvatar(
+                              radius: 24,
+                              backgroundImage: NetworkImage(avData),
+                            );
+                          }
+                          return CircleAvatar(
+                            radius: 24,
+                            backgroundColor: AppTheme.primary,
+                            child: Text(
+                              friend.avatarText,
+                              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                            ),
+                          );
+                        },
                       ),
                       Positioned(
                         right: 0,
