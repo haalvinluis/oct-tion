@@ -567,6 +567,7 @@ export class ProfileManager {
       this.usernameToIdMap.set(username.toLowerCase(), playerId);
     }
     this.saveProfileToDatabase(profile);
+    this.syncProfileToMongo(profile);
     this.saveOfflineCache();
     return profile;
   }
@@ -614,6 +615,7 @@ export class ProfileManager {
       this.usernameToIdMap.set(clean.toLowerCase(), playerId);
     }
     this.saveProfileToDatabase(profile);
+    this.syncProfileToMongo(profile);
     this.saveOfflineCache();
     return { success: true, profile };
   }
