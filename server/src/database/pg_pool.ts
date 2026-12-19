@@ -114,6 +114,9 @@ export class DatabasePool {
    * Executes a database query with parameter binding.
    */
   public async query<T extends QueryResultRow = any>(text: string, params?: any[]): Promise<QueryResult<T>> {
+    if (!this.isConnected && process.env.MONGODB_URI && process.env.MONGODB_URI.trim().length > 0) {
+      return { rows: [], rowCount: 0, command: '', oid: 0, fields: [] } as unknown as QueryResult<T>;
+    }
     if (!this.pool) {
       this.initialize();
     }
