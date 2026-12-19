@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'socket_service.dart';
 import 'auth_service.dart';
+import 'web_mic_stub.dart' if (dart.library.js_interop) 'web_mic_web.dart';
 import '../utils/platform_helper.dart';
 import '../widgets/age_verification_dialog.dart';
 
@@ -318,14 +319,25 @@ class VoiceChatService {
       isMicMutedNotifier.value = false;
       permissionDeniedNotifier.value = false;
       try {
-        await _voiceChannel.invokeMethod('startVoiceCapture');
+        if (kIsWeb) {
+          final ok = await startWebMic();
+          if (!ok) {
+            return {'success': false, 'error': 'Microphone permission denied in browser.'};
+          }
+        } else {
+          await _voiceChannel.invokeMethod('startVoiceCapture');
+        }
       } catch (_) {}
       _broadcastMicState(isMuted: false, isSpeaking: false);
       return {'success': true, 'isMuted': false, 'message': 'Microphone Live 🎙️'};
     } else {
       isMicMutedNotifier.value = true;
       try {
-        await _voiceChannel.invokeMethod('stopVoiceCapture');
+        if (kIsWeb) {
+          await stopWebMic();
+        } else {
+          await _voiceChannel.invokeMethod('stopVoiceCapture');
+        }
       } catch (_) {}
       _broadcastMicState(isMuted: true, isSpeaking: false);
       return {'success': true, 'isMuted': true, 'message': 'Microphone Muted 🔇'};
