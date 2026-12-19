@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'avatar_widget.dart';
+import '../services/socket_service.dart';
 import '../models/player_model.dart';
 import '../services/socket_service.dart';
 
@@ -88,24 +89,40 @@ class PlayerTile extends StatelessWidget {
                 ),
                 child: (!isEmpty && isMe == true)
                     ? const AvatarWidget(radius: 18)
-                    : CircleAvatar(
-                        radius: 18,
-                        backgroundColor: isEmpty ? AppTheme.surfaceLight : AppTheme.primary.withValues(alpha: 0.2),
-                        child: isEmpty
-                            ? Icon(
-                                Icons.person_outline,
-                                color: AppTheme.textSecondary,
-                                size: 20,
-                              )
-                            : Text(
-                                (name?.isNotEmpty == true) ? name![0].toUpperCase() : '?',
-                                style: TextStyle(
-                                  color: AppTheme.primary,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
+                    : (!isEmpty
+                        ? FutureBuilder<Map<String, dynamic>?>(
+                            future: SocketService.instance.getOtherPlayerProfile(username: name),
+                            builder: (context, snap) {
+                              final avData = snap.data?['avatarData'] as String?;
+                              if (avData != null && avData.startsWith('data:image/')) {
+                                return CircleAvatar(
+                                  radius: 18,
+                                  backgroundImage: NetworkImage(avData),
+                                );
+                              }
+                              return CircleAvatar(
+                                radius: 18,
+                                backgroundColor: AppTheme.primary.withValues(alpha: 0.2),
+                                child: Text(
+                                  (name?.isNotEmpty == true) ? name![0].toUpperCase() : '?',
+                                  style: TextStyle(
+                                    color: AppTheme.primary,
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 15,
+                                  ),
                                 ),
-                              ),
-                      ),
+                              );
+                            },
+                          )
+                        : CircleAvatar(
+                            radius: 18,
+                            backgroundColor: AppTheme.surfaceLight,
+                            child: Icon(
+                              Icons.person_outline,
+                              color: AppTheme.textSecondary,
+                              size: 20,
+                            ),
+                          )),
               ),
               if (speaking)
                 Positioned(
