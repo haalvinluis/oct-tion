@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
 import 'socket_service.dart';
 import 'auth_service.dart';
 import 'web_mic_stub.dart' if (dart.library.js_interop) 'web_mic_web.dart';
