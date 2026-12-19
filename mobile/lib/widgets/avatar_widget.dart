@@ -260,20 +260,6 @@ void showAvatarPreviewDialog(
             ),
           ),
           Positioned(
-            top: 8,
-            left: 12,
-            right: 48,
-            child: Text(
-              playerName,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
-              overflow: TextOverflow.ellipsis,
-            ),
-          ),
-          Positioned(
             top: 0,
             right: 0,
             child: IconButton(
