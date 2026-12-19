@@ -5,6 +5,7 @@ import '../services/socket_service.dart';
 import '../services/settings_service.dart';
 import '../models/friend_model.dart';
 import '../widgets/responsive_shell.dart';
+import '../widgets/avatar_widget.dart';
 
 class FriendsScreen extends StatefulWidget {
   final int initialTab;
@@ -396,19 +397,27 @@ class _FriendsScreenState extends State<FriendsScreen>
                         ),
                         builder: (context, snap) {
                           final avData = snap.data?['avatarData'] as String?;
-                          if (avData != null && avData.startsWith('data:image/')) {
-                            return CircleAvatar(
-                              radius: 24,
-                              backgroundImage: NetworkImage(avData),
-                            );
-                          }
-                          return CircleAvatar(
-                            radius: 24,
-                            backgroundColor: AppTheme.primary,
-                            child: Text(
-                              friend.avatarText,
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                          final liveName = (snap.data?['username'] as String?) ?? friend.username;
+                          final Widget avatarWidget = (avData != null && avData.startsWith('data:image/'))
+                              ? CircleAvatar(
+                                  radius: 24,
+                                  backgroundImage: NetworkImage(avData),
+                                )
+                              : CircleAvatar(
+                                  radius: 24,
+                                  backgroundColor: AppTheme.primary,
+                                  child: Text(
+                                    friend.avatarText,
+                                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                                  ),
+                                );
+                          return GestureDetector(
+                            onTap: () => showAvatarPreviewDialog(
+                              context,
+                              avatarData: avData,
+                              playerName: liveName,
                             ),
+                            child: avatarWidget,
                           );
                         },
                       ),
