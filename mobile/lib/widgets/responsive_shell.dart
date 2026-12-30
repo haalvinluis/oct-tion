@@ -105,7 +105,7 @@ class ResponsiveShell extends StatelessWidget {
                             borderRadius: BorderRadius.circular(10),
                             border: Border.all(color: Colors.white, width: 1.5),
                           ),
-                          child: const Icon(Icons.gavel_rounded, color: AppTheme.arcadeRed, size: 22),
+                          child: const Icon(Icons.gavel_rounded, color: Colors.white, size: 22),
                         ),
                         const SizedBox(width: 10),
                         Text(
