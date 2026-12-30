@@ -8,69 +8,78 @@ class AppTheme {
   // Dynamic Theme State
   static bool get isDark => SettingsService().isDarkMode;
 
-  // OCT-TION Core Palette: Soft Mustard Yellow (#F8D366), Arcade Red, and Accents (Consistent across themes)
-  static const Color softMustardYellow = Color(0xFFF8D366); // RGB(248, 211, 102) Soft Mustard Yellow
-  static const Color arcadeRed = Color(0xFFE53935); // Vibrant Arcade Red
-  static const Color arcadeRedDark = Color(0xFFB71C1C); // 3D Bottom Bevel / Lip
-  static const Color arcadeRedLight = Color(0xFFFF5252); // Top Highlight
-  static const Color arcadeRedShadow = Color(0x40E53935); // Ambient Red Glow
+  // Minimal Premium Gaming Palette: Modern Violet + White + Soft Lavender
+  static const Color violetLight = Color(0xFF635BFF);
+  static const Color violetDark = Color(0xFF8178FF);
+  static const Color violetDeep = Color(0xFF4B44D6);
+  static const Color softLavenderLight = Color(0xFFE8E9F5);
+  static const Color softLavenderDark = Color(0xFF292D3D);
+  static const Color successLight = Color(0xFF16B894);
+  static const Color successDark = Color(0xFF25CBA7);
+
+  // Legacy aliases mapped to new Violet / Lavender tokens (const-safe)
+  static const Color softMustardYellow = violetLight;
+  static const Color arcadeRed = violetLight;
+  static const Color arcadeRedDark = violetDeep;
+  static const Color arcadeRedLight = Color(0xFF7A73FF);
+  static const Color arcadeRedShadow = Color(0x40635BFF);
 
   // Dynamic Surfaces & Backgrounds
-  static Color get mainBackground => isDark ? const Color(0xFF0F172A) : const Color(0xFFF8F9FA); // Dark slate vs Crisp canvas
+  static Color get mainBackground => isDark ? const Color(0xFF11131C) : const Color(0xFFF5F6FA);
   static Color get darkMaroonBg => mainBackground;
   static Color get maroonBackground => mainBackground;
   static Color get deepNavyBg => mainBackground;
   static Color get background => mainBackground;
 
-  static Color get surface => isDark ? const Color(0xFF1E293B) : const Color(0xFFFFFFFF); // Dark card vs Pure white
+  static Color get surface => isDark ? const Color(0xFF1B1E2B) : const Color(0xFFFFFFFF);
   static Color get cardBackground => surface;
   static Color get maroonSurface => surface;
   static Color get navySurface => surface;
-  static Color get pureWhite => isDark ? const Color(0xFF1E293B) : const Color(0xFFFFFFFF);
+  static Color get pureWhite => isDark ? const Color(0xFF1B1E2B) : const Color(0xFFFFFFFF);
   static Color get appScreenSurface => pureWhite;
 
-  static Color get secondaryBackground => isDark ? const Color(0xFF1E293B) : const Color(0xFFF1F5F9); // Slate container
-  static Color get secondarySurface => isDark ? const Color(0xFF334155) : const Color(0xFFFFFBEA); // Highlighted surface
-  static Color get surfaceLight => isDark ? const Color(0xFF334155) : const Color(0xFFFFFBEA);
-  static Color get selectedCard => isDark ? const Color(0xFF334155) : const Color(0xFFFFF3C4); // Selected item chip
+  static Color get secondaryBackground => isDark ? softLavenderDark : softLavenderLight;
+  static Color get secondarySurface => isDark ? softLavenderDark : softLavenderLight;
+  static Color get surfaceLight => isDark ? softLavenderDark : softLavenderLight;
+  static Color get selectedCard => isDark ? const Color(0xFF32374D) : const Color(0xFFDCDDF2);
 
   // Borders & Accents
-  static Color get surfaceBorder => isDark ? const Color(0xFF334155) : const Color(0xFFE2E8F0);
-  static const Color goldBorder = softMustardYellow;
-  static const Color goldBorderGlow = Color(0x66F8D366);
-  static const Color goldHighlight = softMustardYellow;
-  static const Color champagneGold = softMustardYellow;
-  static const Color trueChampagneGold = softMustardYellow;
-  static const Color accentGold = softMustardYellow;
-  static const Color goldAccent = softMustardYellow;
-  static const Color softAntiqueGold = softMustardYellow;
-  static const Color accent = softMustardYellow;
-  static const Color gold = softMustardYellow;
-  static const Color electricBlue = arcadeRed;
+  static Color get surfaceBorder => isDark ? const Color(0xFF292D3D) : const Color(0xFFE2E4F0);
+  static const Color goldBorder = violetLight;
+  static const Color goldBorderGlow = Color(0x40635BFF);
+  static const Color goldHighlight = violetLight;
+  static const Color champagneGold = violetLight;
+  static const Color trueChampagneGold = violetLight;
+  static const Color accentGold = violetLight;
+  static const Color goldAccent = violetLight;
+  static const Color softAntiqueGold = violetLight;
+  static const Color accent = violetLight;
+  static const Color gold = violetLight;
+  static const Color electricBlue = violetLight;
 
   // Typography Tokens
-  static Color get textPrimary => isDark ? const Color(0xFFF8FAFC) : const Color(0xFF0F172A); // White vs Deep Slate
+  static Color get textPrimary => isDark ? const Color(0xFFF5F6FA) : const Color(0xFF20243A);
   static Color get primaryText => textPrimary;
   static Color get warmCream => textPrimary;
   static Color get creamText => textPrimary;
-  static Color get textSecondary => isDark ? const Color(0xFF94A3B8) : const Color(0xFF64748B); // Slate-400 vs Slate-500
+  static Color get textSecondary => isDark ? const Color(0xFF9EA3B8) : const Color(0xFF646982);
   static Color get mutedText => textSecondary;
   static Color get secondaryText => textSecondary;
 
-  static Color get warmIvory => isDark ? const Color(0xFFFFFFFF) : const Color(0xFF0F172A);
-  static Color get darkMaroonText => isDark ? const Color(0xFFFFFFFF) : const Color(0xFF0F172A);
-  static Color get deepBlackBurgundy => isDark ? const Color(0xFF0B0F19) : const Color(0xFFF8F9FA);
-  static Color get darkCharcoalBurgundy => isDark ? const Color(0xFF1E293B) : const Color(0xFFFFFFFF);
+  static Color get warmIvory => isDark ? const Color(0xFFF5F6FA) : const Color(0xFF20243A);
+  static Color get darkMaroonText => isDark ? const Color(0xFFF5F6FA) : const Color(0xFF20243A);
+  static Color get deepBlackBurgundy => isDark ? const Color(0xFF11131C) : const Color(0xFFF5F6FA);
+  static Color get darkCharcoalBurgundy => isDark ? const Color(0xFF1B1E2B) : const Color(0xFFFFFFFF);
 
   // Backwards compatibility aliases
-  static const Color blueAccent = arcadeRed;
-  static const Color purpleAccent = softMustardYellow;
-  static const Color maroonAccent = arcadeRed;
-  static const Color primary = arcadeRed;
+  static const Color blueAccent = violetLight;
+  static const Color purpleAccent = violetLight;
+  static const Color maroonAccent = violetLight;
+  static const Color primary = violetLight;
   static const Color silver = Color(0xFF94A3B8);
   static const Color silverLight = Color(0xFFCBD5E1);
   static const Color error = Color(0xFFEF4444);
-  static const Color success = Color(0xFF10B981);
+  static const Color success = successLight;
   static const Color warning = Color(0xFFF59E0B);
 
   // 3D Red Arcade Button Gradient
